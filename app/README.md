@@ -31,7 +31,8 @@ You need [Node.js](https://nodejs.org) (LTS). In a terminal, from this `app/` fo
 | `index.html`      | The single page the app loads into                           |
 | `src/main.tsx`    | Starting point: puts the app on the page                     |
 | `src/App.tsx`     | The home screen: family, leftovers, and suggestions per meal |
-| `src/components/` | Pieces of the screen, like `DishCard.tsx`                    |
+| `src/components/` | Pieces of the screen: `DishCard.tsx`, `LeftoversPanel.tsx`   |
+| `src/leftovers.ts` | Add/remove leftovers and save them in the browser            |
 | `src/engine/`     | The suggestion engine (`suggest.ts`), data types and tests   |
 | `src/data.ts`     | Loads the family, dishes and leftovers from `../data/`       |
 | `package.json`    | The app's name, commands and the packages it uses            |

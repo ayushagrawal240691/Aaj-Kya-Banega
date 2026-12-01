@@ -1,9 +1,11 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { DishCard } from './components/DishCard'
-import { dishes, family, leftovers } from './data'
+import { LeftoversPanel } from './components/LeftoversPanel'
+import { dishes, family } from './data'
+import { loadLeftovers, saveLeftovers } from './leftovers'
 import { suggest } from './engine/suggest'
 import { MEALS } from './engine/types'
-import type { Leftover, Meal } from './engine/types'
+import type { Meal } from './engine/types'
 import './App.css'
 
 const MEAL_LABELS: Record<Meal, string> = {
@@ -12,27 +14,12 @@ const MEAL_LABELS: Record<Meal, string> = {
   dinner: '🌙 Dinner',
 }
 
-const LEFTOVER_EMOJI: Record<string, string> = {
-  rice: '🍚',
-  dal: '🥣',
-  'boiled potatoes': '🥔',
-  roti: '🫓',
-}
-
-function leftoverDateLabel(leftover: Leftover, today: Date): string {
-  const [y, m, d] = leftover.useBy.split('-').map(Number)
-  const useBy = new Date(y, m - 1, d)
-  const start = new Date(today.getFullYear(), today.getMonth(), today.getDate())
-  const days = Math.round((useBy.getTime() - start.getTime()) / 86_400_000)
-  if (days < 0) return 'past its date'
-  if (days === 0) return 'use today'
-  if (days === 1) return 'use by tomorrow'
-  return `use by ${useBy.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}`
-}
-
 function App() {
   // Read the date once, when the screen first appears.
   const [today] = useState(() => new Date())
+  // Leftovers are saved in this browser, so they're still there next time you open the app.
+  const [leftovers, setLeftovers] = useState(() => loadLeftovers(localStorage))
+  useEffect(() => saveLeftovers(localStorage, leftovers), [leftovers])
 
   return (
     <main className="app">
@@ -55,17 +42,7 @@ function App() {
         </ul>
       </section>
 
-      <section className="panel">
-        <h2>🥡 Leftovers to use up</h2>
-        <ul className="chips">
-          {leftovers.map((l) => (
-            <li key={l.item} className="chip leftover">
-              <span className="chip-emoji">{LEFTOVER_EMOJI[l.item] ?? '🥡'}</span> {l.item} · {l.quantity}
-              <small> · {leftoverDateLabel(l, today)}</small>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <LeftoversPanel leftovers={leftovers} onChange={setLeftovers} dishes={dishes} today={today} />
 
       {MEALS.map((meal) => {
         const suggestions = suggest(meal, family, dishes, leftovers, today)

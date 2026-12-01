@@ -76,6 +76,9 @@ still suits them and the card shows a tip, e.g. *"For Dadu: use sugar-free sweet
 
 ## 2. Leftover — `data/sample-leftovers.json`
 
+In the app you add leftovers on the home screen. They're saved in the browser (`localStorage`),
+on that device only.
+
 | Field      | Meaning                                  | Example        |
 |------------|------------------------------------------|----------------|
 | `item`     | What it is                               | `"rice"`       |

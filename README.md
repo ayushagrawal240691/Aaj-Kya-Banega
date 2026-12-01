@@ -66,5 +66,5 @@ Open http://localhost:5173. More commands are in [app/README.md](app/README.md).
 
 ## Status
 
-🚧 Early stage: the home screen shows today's suggestions from sample data. Next up is adding
-and editing family members and leftovers in the app.
+🚧 Early stage: add today's leftovers and the home screen suggests breakfast, lunch and dinner.
+Leftovers are saved in your browser. Next up is adding and editing family members in the app.

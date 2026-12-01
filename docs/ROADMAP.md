@@ -10,7 +10,7 @@
 
 ## Phase 2 — Core app (MVP)
 - [ ] Add / edit family members and their preferences
-- [ ] Add / remove leftovers
+- [x] Add / remove leftovers (saved in the browser for now)
 - [ ] Dish catalogue (common Indian home dishes)
 - [x] Suggestion engine: score dishes by how many members they suit and leftovers they use (with tests)
 - [x] Show breakfast / lunch / dinner suggestions

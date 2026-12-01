@@ -3,7 +3,7 @@
 Sample data, following the shape described in [docs/DATA_MODEL.md](../docs/DATA_MODEL.md):
 
 - `sample-family.json`: a **made-up** family (the Sharmas) that tests every kind of rule
-- `sample-leftovers.json`: what's left over from yesterday
+- `sample-leftovers.json`: example leftovers for the tests (in the app, you add your own)
 - `sample-dishes.json`: a small catalogue of dishes, each rated on spice, texture, oil, lactose,
   fermentation, cholesterol and how heavy it is on the gut
 
