@@ -27,6 +27,12 @@ public by design: the database's security rules protect the data, not those valu
 5. **Authentication → Sign In / Providers → Google**: copy the **Callback URL** shown there
    (it looks like `https://abcdefgh.supabase.co/auth/v1/callback`). Keep this tab open.
 
+Later additions to the database come as extra files in `supabase/`, numbered in order.
+Run each one once, the same way:
+
+- [`supabase/002_meal_history.sql`](../supabase/002_meal_history.sql): remembers what was cooked
+  (for Cook this and This week)
+
 ## B. Create the Google sign-in client
 
 6. Go to [console.cloud.google.com](https://console.cloud.google.com) and create a new project
@@ -59,5 +65,6 @@ public by design: the database's security rules protect the data, not those valu
 14. Click **Invite** next to the family code and send it to your family. They open the link,
     sign in with Google, and enter the code.
 
-Changed `my-family.json` later? Run the app on your computer and click
-**Update family from private file**.
+To change the family, sign in as the owner and click **✏️ Edit family**. (Or edit
+`my-family.json`, run the app on your computer and click **Update family from private file**,
+which replaces anything changed in the app.)

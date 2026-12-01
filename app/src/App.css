@@ -548,3 +548,158 @@ button:disabled {
     font-size: 0.85rem;
   }
 }
+
+/* Family editor */
+.editor {
+  display: grid;
+  gap: 14px;
+}
+
+.editor h2 {
+  margin-bottom: 0;
+}
+
+.field {
+  display: grid;
+  gap: 4px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.field input,
+.field select,
+.field textarea,
+.limits select,
+.swap-row input {
+  font: inherit;
+  font-weight: 400;
+  padding: 8px 10px;
+  border: 2px solid #ecd9c6;
+  border-radius: 10px;
+  background: white;
+  min-width: 0;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus,
+.limits select:focus,
+.swap-row input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.field .hint {
+  font-weight: 400;
+}
+
+.limits {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 8px;
+}
+
+.limits.two {
+  grid-template-columns: 1fr;
+}
+
+.limit-row {
+  display: grid;
+  grid-template-columns: 130px 1fr 1fr;
+  align-items: center;
+  gap: 8px;
+  font-weight: 400;
+}
+
+.member-editor {
+  border: 2px solid var(--accent-soft);
+  border-radius: 14px;
+  padding: 10px 14px;
+  background: white;
+}
+
+.member-editor[open] {
+  border-color: var(--accent);
+}
+
+.member-editor summary {
+  cursor: pointer;
+  padding: 4px 0;
+}
+
+.member-editor summary small {
+  color: var(--muted);
+}
+
+.member-fields {
+  display: grid;
+  gap: 14px;
+  padding-top: 12px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 2fr 0.7fr 1fr 1.6fr;
+  gap: 10px;
+}
+
+.check {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 0.9rem;
+}
+
+.swap-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto;
+  align-items: center;
+  gap: 8px;
+}
+
+.day-rule {
+  display: grid;
+  gap: 8px;
+  background: var(--bg);
+  border-radius: 10px;
+  padding: 10px;
+  justify-items: start;
+}
+
+.day-rule .field {
+  justify-self: stretch;
+}
+
+.pick.small {
+  padding: 3px 10px;
+  font-size: 0.85rem;
+}
+
+.field .link,
+.member-fields > .link {
+  justify-self: start;
+  font-weight: 400;
+}
+
+.link.danger {
+  color: var(--red);
+}
+
+ul.error {
+  display: grid;
+  gap: 4px;
+}
+
+@media (max-width: 620px) {
+  .row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .limit-row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .limit-row > span {
+    grid-column: 1 / -1;
+  }
+}

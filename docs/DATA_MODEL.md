@@ -118,3 +118,18 @@ For each meal (breakfast, lunch, dinner), the suggestion engine will:
 
 The engine lives in [`app/src/engine/suggest.ts`](../app/src/engine/suggest.ts), and the
 scoring numbers are in `POINTS` at the top of that file.
+
+## Variety: not the same dish again
+
+Tapping **Cook this** on a dish records it as that meal's choice for the day (a **meal log**:
+date, meal, dish). [`app/src/engine/variety.ts`](../app/src/engine/variety.ts) then plans the
+whole day:
+
+- A dish cooked in the last week scores lower: **−2** if it was yesterday, a little less for
+  each day further back, nothing after 7 days.
+- A dish that's already today's pick for one meal goes **below the other options** for the other
+  meals, so lunch and dinner don't get the same top pick.
+- The dish you chose for a meal shows **first**, with a ✅.
+
+Signed in, the meal log is shared with the family (table `meal_log`); signed out, it's saved in
+the browser. The app keeps the last 14 days.

@@ -31,6 +31,10 @@ export function AccountBar({ session, household, onFamilyUpdated }: Props) {
   }
 
   async function reupload(id: string) {
+    const ok = confirm(
+      'Replace your family online with data/private/my-family.json? Any changes made with "Edit family" will be lost.',
+    )
+    if (!ok) return
     try {
       await updateFamily(id, localFamily)
       setNote('Family updated from your private file.')

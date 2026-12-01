@@ -1,16 +1,17 @@
 import { useCallback, useEffect, useState } from 'react'
 import type { Session } from '@supabase/supabase-js'
 import { AccountBar } from './components/AccountBar'
+import { FamilyEditor } from './components/FamilyEditor'
 import { JoinFamily } from './components/JoinFamily'
-import { Planner } from './components/Planner'
+import { FamilyPanel, Planner } from './components/Planner'
 import { SignInCard } from './components/SignInCard'
 import {
-  errorText, fetchHistory, fetchLeftovers, loadMyHousehold, saveLeftoverChanges, saveMealChoice,
+  errorText, fetchHistory, fetchLeftovers, loadMyHousehold, saveLeftoverChanges, saveMealChoice, updateFamily,
 } from './cloud/households'
 import type { Household } from './cloud/households'
 import { supabase } from './cloud/supabase'
 import { useSession } from './cloud/useSession'
-import { family as localFamily } from './data'
+import { dishes, family as localFamily } from './data'
 import { isoDate } from './engine/dates'
 import type { Leftover, Meal } from './engine/types'
 import type { MealLogEntry } from './engine/variety'
@@ -43,6 +44,7 @@ function CloudPlanner({ session, today }: { session: Session; today: Date }) {
   const [household, setHousehold] = useState<Household | null | undefined>(undefined)
   const [leftovers, setLeftovers] = useState<Leftover[]>([])
   const [history, setHistory] = useState<MealLogEntry[]>([])
+  const [editing, setEditing] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const userId = session.user.id
 
@@ -106,6 +108,33 @@ function CloudPlanner({ session, today }: { session: Session; today: Date }) {
           history={history}
           onChooseMeal={chooseTodaysMeal}
           today={today}
+          familyPanel={
+            editing ? (
+              <FamilyEditor
+                family={household.family}
+                dishes={dishes}
+                onCancel={() => setEditing(false)}
+                onSave={async (family) => {
+                  await updateFamily(household.id, family)
+                  setHousehold({ ...household, family })
+                  setEditing(false)
+                }}
+              />
+            ) : (
+              <FamilyPanel
+                family={household.family}
+                action={
+                  household.role === 'owner' ? (
+                    <button type="button" className="link" onClick={() => setEditing(true)}>
+                      ✏️ Edit family
+                    </button>
+                  ) : (
+                    <small className="hint">Only the family's owner can edit it</small>
+                  )
+                }
+              />
+            )
+          }
         />
       )}
     </>

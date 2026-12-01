@@ -9,7 +9,7 @@
 - [x] Pick the tech stack: React + TypeScript + Vite, tested with Vitest
 
 ## Phase 2 — Core app (MVP)
-- [ ] Add / edit family members and their preferences
+- [x] Add / edit family members and their preferences (family owner, in the app)
 - [x] Add / remove leftovers (saved in the browser for now)
 - [x] Say (or type) what's left in one sentence, in English, Hinglish or Hindi
 - [x] Live online with GitHub Pages (sample family until sign-in exists)
@@ -21,7 +21,7 @@
 - [ ] Visual, card-based UI with emojis and colours
 - [ ] "Why this dish?" explanation on each suggestion
 - [x] Sign in with Google; families join with a family code and share leftovers (Supabase)
-- [ ] Weekly view so the same dish doesn't repeat too often
+- [x] Weekly view so the same dish doesn't repeat too often (Cook this + This week)
 
 ## Later ideas
 - [ ] Fasting days and festivals (e.g. Navratri, Ekadashi)

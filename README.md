@@ -45,7 +45,8 @@ That's a lot to juggle, and the easy fallback is cooking 2–3 separate things, 
 - **Leftovers tracker** — quickly add what's left from yesterday or what's in the fridge, or just
   say it: *"2 bowls of chawal, half katori dal and 5 rotis"* (English, Hinglish or Hindi).
 - **Daily suggestions** — common options for breakfast, lunch and dinner, with a clear
-  "suits everyone" score.
+  "suits everyone" score. Tap **Cook this** and the app avoids repeating dishes through the week.
+- **Edit the family in the app** — the family's owner can add members and change their needs.
 - **Visual, playful UI** — big cards, emojis, minimal typing.
 
 ## Roadmap
