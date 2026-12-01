@@ -703,3 +703,74 @@ ul.error {
     grid-column: 1 / -1;
   }
 }
+
+/* Leftovers: which dish uses what */
+.leftovers-used {
+  background: var(--green-soft);
+  color: var(--green);
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-weight: 600;
+  display: grid;
+  gap: 4px;
+}
+
+.leftovers-used ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  color: var(--text);
+  font-weight: 500;
+}
+
+.leftovers-used small {
+  color: var(--muted);
+}
+
+.dish-card.for-leftover {
+  border-color: var(--green);
+  border-style: dashed;
+}
+
+.leftover-badge {
+  background: var(--green);
+}
+
+.usage ul {
+  display: grid;
+  gap: 6px;
+}
+
+.usage li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  align-items: baseline;
+  padding: 6px 10px;
+  border-radius: 10px;
+}
+
+.usage li.used {
+  background: var(--green-soft);
+}
+
+.usage li.unused {
+  background: #fff3bf;
+}
+
+.usage li.expired {
+  opacity: 0.55;
+}
+
+.usage-item {
+  min-width: 150px;
+}
+
+.usage-dish {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+
+.usage-dish small {
+  color: var(--muted);
+}

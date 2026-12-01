@@ -2,15 +2,13 @@ import { useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import type { Dish, Leftover } from '../engine/types'
 import { addLeftover, dateInDays, daysUntil, removeLeftover, usableLeftovers } from '../leftovers'
+import { emojiFor, normalizeItem } from '../leftoverItems'
 import { VoiceLeftovers } from './VoiceLeftovers'
 
-const EMOJI: Record<string, string> = {
-  rice: '🍚',
-  dal: '🥣',
-  'boiled potatoes': '🥔',
-  roti: '🫓',
-}
-const emojiFor = (item: string) => EMOJI[item] ?? '🥡'
+// The most common leftovers, offered as one-tap buttons. Anything else can be typed or said.
+const QUICK_PICKS = [
+  'rice', 'roti', 'dal', 'curd', 'mixed vegetables', 'boiled potatoes', 'beans', 'paneer', 'bread', 'rajma', 'chicken',
+]
 
 const USE_BY_CHOICES = [
   { days: 0, label: 'Today' },
@@ -42,8 +40,8 @@ export function LeftoversPanel({ leftovers, onChange, dishes, today }: Props) {
   const quantityInput = useRef<HTMLInputElement>(null)
 
   const known = usableLeftovers(dishes)
-  const quickPicks = known.filter((k) => !leftovers.some((l) => l.item === k))
-  const typed = item.trim().toLowerCase()
+  const quickPicks = QUICK_PICKS.filter((k) => known.includes(k) && !leftovers.some((l) => l.item === k))
+  const typed = normalizeItem(item)
   const noDishUsesIt = typed !== '' && !known.includes(typed)
 
   function pick(name: string) {

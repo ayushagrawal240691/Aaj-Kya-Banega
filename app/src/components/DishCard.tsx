@@ -1,5 +1,6 @@
 import type { Member, Meal } from '../engine/types'
 import type { PlannedSuggestion } from '../engine/variety'
+import { emojiFor } from '../leftoverItems'
 
 interface Props {
   suggestion: PlannedSuggestion
@@ -17,15 +18,21 @@ function lastCookedText(daysAgo: number): string {
 
 /** One suggested dish: who it suits, which leftovers it uses, tips, and "Cook this". */
 export function DishCard({ suggestion, rank, familySize, onChoose }: Props) {
-  const { dish, suits, notFor, leftoversUsed, tips, chosen, lastCookedDaysAgo, alsoToday } = suggestion
+  const { dish, suits, notFor, leftoversUsed, tips, chosen, lastCookedDaysAgo, alsoToday, forLeftover } = suggestion
   const everyone = suits.length === familySize
 
   return (
-    <article className={`dish-card ${chosen ? 'chosen' : rank === 1 ? 'top-pick' : ''}`}>
+    <article className={`dish-card ${chosen ? 'chosen' : rank === 1 ? 'top-pick' : forLeftover ? 'for-leftover' : ''}`}>
       {chosen ? (
         <span className="badge chosen-badge">✅ Cooking this</span>
+      ) : rank === 1 ? (
+        <span className="badge">⭐ Top pick</span>
       ) : (
-        rank === 1 && <span className="badge">⭐ Top pick</span>
+        forLeftover && (
+          <span className="badge leftover-badge">
+            ♻️ Uses your {emojiFor(forLeftover)} {forLeftover}
+          </span>
+        )
       )}
       <h3>{dish.name}</h3>
       <p className="meta">⏱️ {dish.minutes} min</p>
@@ -42,7 +49,17 @@ export function DishCard({ suggestion, rank, familySize, onChoose }: Props) {
       </div>
 
       {leftoversUsed.length > 0 && (
-        <p className="leftovers-used">♻️ Uses up {leftoversUsed.map((l) => l.item).join(', ')}</p>
+        <div className="leftovers-used">
+          <span>♻️ Uses up your leftovers:</span>
+          <ul>
+            {leftoversUsed.map((l) => (
+              <li key={l.item}>
+                {emojiFor(l.item)} {l.item}
+                {l.quantity && <small> ({l.quantity})</small>}
+              </li>
+            ))}
+          </ul>
+        </div>
       )}
 
       {(lastCookedDaysAgo || alsoToday) && (

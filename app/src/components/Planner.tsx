@@ -1,11 +1,13 @@
 import type { ReactNode } from 'react'
 import { DishCard } from './DishCard'
+import { LeftoverUsage } from './LeftoverUsage'
 import { LeftoversPanel } from './LeftoversPanel'
 import { WeekView } from './WeekView'
 import { dishes } from '../data'
 import { MEALS } from '../engine/types'
 import type { Family, Leftover, Meal } from '../engine/types'
-import { planDay } from '../engine/variety'
+import { leftoverUsage, planDay } from '../engine/variety'
+import { ITEM_KINDS } from '../leftoverItems'
 import type { MealLogEntry } from '../engine/variety'
 
 const MEAL_LABELS: Record<Meal, string> = {
@@ -29,13 +31,15 @@ interface Props {
 
 /** The main planning screen: family, leftovers, the day's suggestions and the week. Where the data comes from is up to the parent. */
 export function Planner({ family, leftovers, onLeftoversChange, history, onChooseMeal, today, familyPanel }: Props) {
-  const plan = planDay(family, dishes, leftovers, today, history)
+  const plan = planDay(family, dishes, leftovers, today, history, { itemKinds: ITEM_KINDS })
 
   return (
     <>
       {familyPanel ?? <FamilyPanel family={family} />}
 
       <LeftoversPanel leftovers={leftovers} onChange={onLeftoversChange} dishes={dishes} today={today} />
+
+      {leftovers.length > 0 && <LeftoverUsage usage={leftoverUsage(plan, leftovers, today)} />}
 
       {MEALS.map((meal) => (
         <section key={meal} className="meal">

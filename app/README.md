@@ -66,6 +66,8 @@ same sentence instead of speaking.
 | `src/App.tsx`     | The home screen: family, leftovers, and suggestions per meal |
 | `src/components/` | Pieces of the screen: `DishCard.tsx`, `LeftoversPanel.tsx`   |
 | `src/leftovers.ts` | Add/remove leftovers and save them in the browser            |
+| `src/leftoverItems.ts` | The leftovers dictionary: everyday names → the dishes' names, types, emojis |
+| `src/components/LeftoverUsage.tsx` | "Your leftovers today": which dish uses up each leftover |
 | `src/voice/`      | Voice: `useSpeech.ts` (speech to text) and `parseLeftovers.ts` (sentence to leftovers) |
 | `src/engine/`     | The suggestion engine (`suggest.ts`), data types and tests   |
 | `src/data.ts`     | Loads the family, dishes and leftovers from `../data/`       |
