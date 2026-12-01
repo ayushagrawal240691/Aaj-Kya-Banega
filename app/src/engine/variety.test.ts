@@ -19,7 +19,8 @@ const cooked = (daysAgo: number, dishId: string, meal: MealLogEntry['meal'] = 'l
   dishId,
 })
 
-const plainScore = (id: string) => scoreDish(dishes.find((d) => d.id === id)!, family, leftovers, WEDNESDAY).score
+// Without leftovers, so only the "cooked recently" rule changes the score.
+const plainScore = (id: string) => scoreDish(dishes.find((d) => d.id === id)!, family, [], WEDNESDAY).score
 const planned = (plan: ReturnType<typeof planDay>, meal: 'breakfast' | 'lunch' | 'dinner', id: string) =>
   plan[meal].find((s) => s.dish.id === id)
 
@@ -32,7 +33,7 @@ describe('dates', () => {
 
 describe('planDay', () => {
   it('takes most points off a dish cooked yesterday, fewer for older ones, none after a week', () => {
-    const plan = (history: MealLogEntry[]) => planDay(family, dishes, leftovers, WEDNESDAY, history, 99)
+    const plan = (history: MealLogEntry[]) => planDay(family, dishes, [], WEDNESDAY, history, { top: 99 })
     const base = plainScore('rajma-chawal')
     expect(planned(plan([cooked(1, 'rajma-chawal')]), 'dinner', 'rajma-chawal')).toMatchObject({
       score: base - 2,
@@ -43,7 +44,7 @@ describe('planDay', () => {
   })
 
   it("doesn't make the same dish the top pick for lunch and dinner", () => {
-    const plan = planDay(family, dishes, leftovers, WEDNESDAY, [], 99)
+    const plan = planDay(family, dishes, leftovers, WEDNESDAY, [], { top: 99 })
     expect(plan.lunch[0].dish.id).toBe('khichdi')
     expect(plan.dinner[0].dish.id).not.toBe('khichdi')
     expect(plan.dinner.find((s) => s.dish.id === 'khichdi')?.alsoToday).toBe('lunch')
@@ -51,7 +52,7 @@ describe('planDay', () => {
 
   it('puts the dish you chose first, and counts it as taken for the other meals', () => {
     const chose = [{ date: '2026-12-02', meal: 'dinner' as const, dishId: 'aloo-paratha' }]
-    const plan = planDay(family, dishes, leftovers, WEDNESDAY, chose, 99)
+    const plan = planDay(family, dishes, leftovers, WEDNESDAY, chose, { top: 99 })
     expect(plan.dinner[0]).toMatchObject({ chosen: true, dish: { id: 'aloo-paratha' } })
     expect(plan.breakfast.find((s) => s.dish.id === 'aloo-paratha')).toMatchObject({
       chosen: false,

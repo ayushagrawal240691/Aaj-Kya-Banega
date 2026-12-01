@@ -76,8 +76,20 @@ still suits them and the card shows a tip, e.g. *"For Dadu: use sugar-free sweet
 
 ## 2. Leftover — `data/sample-leftovers.json`
 
-In the app you add leftovers on the home screen. They're saved in the browser (`localStorage`),
-on that device only.
+In the app you add leftovers on the home screen (typed, tapped or spoken). Signed in, they're
+shared with your family; signed out, they're saved in the browser.
+
+### The leftovers dictionary — `data/leftover-items.json`
+
+Every leftover the app knows, with its emoji, its **type** (`grain`, `dal`, `dairy`, `vegetable`,
+`protein`) and the names people use for it, in English, Hinglish and Hindi:
+
+```json
+{ "item": "curd", "emoji": "🥛", "kind": "dairy", "names": ["curd", "dahi", "yogurt", "दही"] }
+```
+
+Whatever you type or say is turned into the dictionary's name ("dahi" → `curd`), so it matches the
+dishes. Names that aren't in the dictionary are kept as typed, marked "?" if no dish uses them.
 
 | Field      | Meaning                                  | Example        |
 |------------|------------------------------------------|----------------|
@@ -95,10 +107,13 @@ on that device only.
 | `diet`          | Strictest diet it fits                        | `"veg"`                        |
 | `ingredients`   | Main ingredients                              | `["rice", "lemon", "peanuts"]` |
 | `usesLeftovers` | Leftover items it can use up                  | `["rice"]`                     |
+| `usesLeftoverKinds` | Optional: types of leftover it takes      | `["vegetable"]` (any vegetable) |
 | `minutes`       | Rough cooking time                            | `15`                           |
 | `spice`, `texture`, `oil`, `lactose`, `fermentation`, `cholesterol`, `gutLoad` | Its level on each scale | `"low"` |
 
-Ingredient and leftover names are matched exactly, so `"coconut milk"` is not `"milk"`.
+Ingredient and leftover names are matched exactly, so `"coconut milk"` is not `"milk"`. A dish uses
+a leftover if it names it in `usesLeftovers`, or if the leftover's type is in `usesLeftoverKinds`
+(so Veg Pulao uses leftover beans, cabbage or any other vegetable).
 
 ## How they fit together
 
@@ -130,6 +145,17 @@ whole day:
 - A dish that's already today's pick for one meal goes **below the other options** for the other
   meals, so lunch and dinner don't get the same top pick.
 - The dish you chose for a meal shows **first**, with a ✅.
+
+## Every leftover gets used
+
+- A leftover already used by one meal's top pick counts for less (**−1.5**) in the other meals, so
+  leftovers spread across the day instead of every meal using the rice.
+- If none of the suggested dishes uses a leftover, the best dish that does (for any meal) is
+  **added** to that meal, marked "♻️ Uses your …".
+- The **♻️ Your leftovers today** panel lists each leftover and the dish that uses it, or says that
+  no dish the family can eat uses it yet.
+- `app/src/engine/leftoverCoverage.test.ts` checks this for every leftover on its own, every pair of
+  leftovers, and bigger mixes.
 
 Signed in, the meal log is shared with the family (table `meal_log`); signed out, it's saved in
 the browser. The app keeps the last 14 days.
