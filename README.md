@@ -15,9 +15,11 @@ Instead of cooking a different dish for every person, the app finds the options 
 
 Every morning someone has to answer "Aaj kya banega?". Doing that well means remembering:
 
-- Papa doesn't eat onion-garlic on Tuesdays.
-- Dadi needs low-sugar food.
-- The kids won't touch karela.
+- Dadu is diabetic, so no sugar, and his needs come first.
+- Papa doesn't eat non-veg on Tuesdays.
+- Rohan has a peanut allergy.
+- The toddler needs soft, easy-to-chew food.
+- Nobody wants it too spicy.
 - There's leftover rice and half a bowl of dal from last night.
 
 That's a lot to juggle, and the easy fallback is cooking 2–3 separate things, which means more work.
@@ -33,8 +35,10 @@ That's a lot to juggle, and the easy fallback is cooking 2–3 separate things, 
 
 ## Core features (v1)
 
-- **Family profiles** — add each member with their diet type (veg, Jain, eggetarian, non-veg),
-  allergies, dislikes, favourites and health notes.
+- **Family profiles** — each user has their own family. Add each member with their diet type
+  (veg, Jain, eggetarian, non-veg), things they must avoid, health needs (like low oil, low
+  lactose or soft food), dislikes and favourites. Mark whose needs come first.
+  Family details are private: they never go in this public repository.
 - **Leftovers tracker** — quickly add what's left from yesterday or what's in the fridge.
 - **Daily suggestions** — common options for breakfast, lunch and dinner, with a clear
   "suits everyone" score.

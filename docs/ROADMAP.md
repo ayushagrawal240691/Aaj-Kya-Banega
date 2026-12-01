@@ -4,6 +4,8 @@
 - [x] Project vision and README
 - [x] Folder structure
 - [x] Data model for family members, leftovers and dishes
+- [x] Health needs, strict vs. soft rules, swaps and day rules in the data model
+- [x] Keep real family data private (git-ignored `data/private/`)
 - [ ] Pick the tech stack for the app
 
 ## Phase 2 — Core app (MVP)
@@ -16,6 +18,7 @@
 ## Phase 3 — Make it delightful
 - [ ] Visual, card-based UI with emojis and colours
 - [ ] "Why this dish?" explanation on each suggestion
+- [ ] Sign-in, so each user keeps their own family profiles
 - [ ] Weekly view so the same dish doesn't repeat too often
 
 ## Later ideas
