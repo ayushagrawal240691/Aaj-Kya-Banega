@@ -4,6 +4,7 @@
 Aaj-Kya-Banega/
 ├── app/              The app: screens + suggestion engine (React, TypeScript, Vite)
 ├── data/             Sample data for testing (real family goes in data/private/, never in Git)
+├── supabase/         Database tables and security rules (schema.sql)
 ├── docs/             Plans and documentation (roadmap, this file)
 ├── .github/          GitHub settings: workflows/deploy.yml puts the app online on every push
 ├── .gitignore        Files Git should never save (secrets, downloads, build output)
