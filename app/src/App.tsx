@@ -6,25 +6,24 @@ import { JoinFamily } from './components/JoinFamily'
 import { FamilyPanel, Planner } from './components/Planner'
 import { SignInCard } from './components/SignInCard'
 import {
-  errorText, fetchHistory, fetchLeftovers, loadMyHousehold, saveLeftoverChanges, saveMealChoice, updateFamily,
+  errorText, fetchHistory, fetchLeftovers, loadMyHousehold, saveLeftoverChanges, updateFamily,
 } from './cloud/households'
 import type { Household } from './cloud/households'
 import { supabase } from './cloud/supabase'
 import { useSession } from './cloud/useSession'
 import { dishes, family as localFamily } from './data'
-import { isoDate } from './engine/dates'
-import type { Leftover, Meal } from './engine/types'
+import type { Leftover } from './engine/types'
 import type { MealLogEntry } from './engine/variety'
-import { chooseMeal, HISTORY_DAYS, loadHistory, recentOnly, saveHistory } from './history'
+import { HISTORY_DAYS, loadHistory, recentOnly } from './history'
 import { dateInDays, loadLeftovers, saveLeftovers } from './leftovers'
 import './App.css'
 
 /** Not signed in: the family from data/ (the made-up one online); leftovers and meals saved in this browser. */
 function LocalPlanner({ today }: { today: Date }) {
   const [leftovers, setLeftovers] = useState(() => loadLeftovers(localStorage))
-  const [history, setHistory] = useState(() => recentOnly(loadHistory(localStorage), today))
+  // Meals chosen earlier (before "Cook this" opened recipes) still help with variety.
+  const [history] = useState(() => recentOnly(loadHistory(localStorage), today))
   useEffect(() => saveLeftovers(localStorage, leftovers), [leftovers])
-  useEffect(() => saveHistory(localStorage, history), [history])
 
   return (
     <Planner
@@ -32,7 +31,6 @@ function LocalPlanner({ today }: { today: Date }) {
       leftovers={leftovers}
       onLeftoversChange={setLeftovers}
       history={history}
-      onChooseMeal={(meal, dishId) => setHistory(chooseMeal(history, isoDate(today), meal, dishId))}
       today={today}
     />
   )
@@ -84,16 +82,6 @@ function CloudPlanner({ session, today }: { session: Session; today: Date }) {
     })
   }
 
-  function chooseTodaysMeal(meal: Meal, dishId: string | null) {
-    if (!household) return
-    const date = isoDate(today)
-    setHistory(chooseMeal(history, date, meal, dishId))
-    saveMealChoice(household.id, date, meal, dishId).catch((e) => {
-      setError(`Couldn't save: ${errorText(e)}`)
-      refresh()
-    })
-  }
-
   return (
     <>
       <AccountBar session={session} household={household ?? null} onFamilyUpdated={loadHousehold} />
@@ -106,7 +94,6 @@ function CloudPlanner({ session, today }: { session: Session; today: Date }) {
           leftovers={leftovers}
           onLeftoversChange={changeLeftovers}
           history={history}
-          onChooseMeal={chooseTodaysMeal}
           today={today}
           familyPanel={
             editing ? (

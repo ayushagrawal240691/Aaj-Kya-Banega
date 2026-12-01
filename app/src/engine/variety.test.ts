@@ -60,3 +60,36 @@ describe('planDay', () => {
     })
   })
 })
+
+describe('planDay: hearts and more options', () => {
+  const ids = (plan: ReturnType<typeof planDay>, meal: 'breakfast' | 'lunch' | 'dinner') =>
+    plan[meal].map((s) => s.dish.id)
+
+  it('shows fresh dishes in place of ones already seen', () => {
+    const first = ids(planDay(family, dishes, [], WEDNESDAY, []), 'lunch')
+    const next = ids(planDay(family, dishes, [], WEDNESDAY, [], { skip: { lunch: first } }), 'lunch')
+    expect(next).toHaveLength(3)
+    expect(next.some((id) => first.includes(id))).toBe(false)
+  })
+
+  it('keeps a hearted dish, first, even if it was seen before', () => {
+    const first = ids(planDay(family, dishes, [], WEDNESDAY, []), 'lunch')
+    const hearted = first[2]
+    const plan = planDay(family, dishes, [], WEDNESDAY, [], { keep: { lunch: [hearted] }, skip: { lunch: first } })
+    expect(plan.lunch[0]).toMatchObject({ kept: true, dish: { id: hearted } })
+    expect(ids(plan, 'lunch').filter((id) => first.includes(id))).toEqual([hearted])
+  })
+
+  it('shows already-seen dishes again when nothing fresh is left', () => {
+    const all = planDay(family, dishes, [], WEDNESDAY, [], { top: 99 }).lunch.map((s) => s.dish.id)
+    const plan = planDay(family, dishes, [], WEDNESDAY, [], { skip: { lunch: all.slice(0, -1) } })
+    expect(ids(plan, 'lunch')[0]).toBe(all.at(-1))
+    expect(plan.lunch).toHaveLength(3)
+  })
+
+  it('shows every hearted dish, even more than three', () => {
+    const all = planDay(family, dishes, [], WEDNESDAY, [], { top: 99 }).lunch.map((s) => s.dish.id)
+    const plan = planDay(family, dishes, [], WEDNESDAY, [], { keep: { lunch: all.slice(0, 4) } })
+    expect(plan.lunch).toHaveLength(4)
+  })
+})

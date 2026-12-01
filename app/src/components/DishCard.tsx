@@ -6,8 +6,10 @@ interface Props {
   suggestion: PlannedSuggestion
   rank: number
   familySize: number
-  /** Choose this dish for the meal, or (with null) undo the choice */
-  onChoose: (dishId: string | null) => void
+  /** Heart or un-heart the dish (hearted dishes stay when you ask for more options) */
+  onToggleKeep: () => void
+  /** Open the recipe */
+  onCook: () => void
 }
 
 const MEAL_NAMES: Record<Meal, string> = { breakfast: 'breakfast', lunch: 'lunch', dinner: 'dinner' }
@@ -16,15 +18,25 @@ function lastCookedText(daysAgo: number): string {
   return daysAgo === 1 ? '🔁 Had it yesterday' : `🔁 Had it ${daysAgo} days ago`
 }
 
-/** One suggested dish: who it suits, which leftovers it uses, tips, and "Cook this". */
-export function DishCard({ suggestion, rank, familySize, onChoose }: Props) {
-  const { dish, suits, notFor, leftoversUsed, tips, chosen, lastCookedDaysAgo, alsoToday, forLeftover } = suggestion
+/** One suggested dish: who it suits, which leftovers it uses, tips, a heart, and "Cook this" (opens the recipe). */
+export function DishCard({ suggestion, rank, familySize, onToggleKeep, onCook }: Props) {
+  const { dish, suits, notFor, leftoversUsed, tips, kept, lastCookedDaysAgo, alsoToday, forLeftover } = suggestion
   const everyone = suits.length === familySize
 
   return (
-    <article className={`dish-card ${chosen ? 'chosen' : rank === 1 ? 'top-pick' : forLeftover ? 'for-leftover' : ''}`}>
-      {chosen ? (
-        <span className="badge chosen-badge">✅ Cooking this</span>
+    <article className={`dish-card ${kept ? 'kept' : rank === 1 ? 'top-pick' : forLeftover ? 'for-leftover' : ''}`}>
+      <button
+        type="button"
+        className={`heart ${kept ? 'on' : ''}`}
+        aria-pressed={kept}
+        aria-label={kept ? `Un-heart ${dish.name}` : `Heart ${dish.name} to keep it`}
+        title={kept ? 'Kept: stays when you ask for more options' : 'Keep this one when you ask for more options'}
+        onClick={onToggleKeep}
+      >
+        {kept ? '❤️' : '🤍'}
+      </button>
+      {kept ? (
+        <span className="badge kept-badge">❤️ Kept</span>
       ) : rank === 1 ? (
         <span className="badge">⭐ Top pick</span>
       ) : (
@@ -88,15 +100,9 @@ export function DishCard({ suggestion, rank, familySize, onChoose }: Props) {
         </ul>
       )}
 
-      {chosen ? (
-        <button type="button" className="link" onClick={() => onChoose(null)}>
-          Undo
-        </button>
-      ) : (
-        <button type="button" className="cook" onClick={() => onChoose(dish.id)}>
-          🍳 Cook this
-        </button>
-      )}
+      <button type="button" className="cook" onClick={onCook}>
+        🍳 Cook this
+      </button>
     </article>
   )
 }

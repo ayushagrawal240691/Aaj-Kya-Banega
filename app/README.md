@@ -36,7 +36,9 @@ Setup steps: [docs/SIGN_IN_SETUP.md](../docs/SIGN_IN_SETUP.md).
 |-----------------|----------------------------------------------------------------|
 | `src/cloud/`    | Supabase connection, who's signed in, family, leftovers and meals in the database |
 | `src/components/FamilyEditor.tsx` | The owner's family editor (`src/familyEdit.ts` has its helpers) |
-| `src/components/WeekView.tsx` | What was cooked this week; `src/history.ts` keeps the meal log |
+| `src/components/RecipeView.tsx` | The recipe screen that opens from Cook this (`src/recipes.ts` loads the recipes) |
+| `src/picks.ts` | Today's hearts and More options swaps, saved in the browser |
+| `src/history.ts` | The meal log, used for variety |
 | `src/components/SignInCard.tsx`, `JoinFamily.tsx`, `AccountBar.tsx` | Sign in, join with a code, family code and sign out |
 | `../supabase/schema.sql` | Tables and the security rules that keep each family private |
 

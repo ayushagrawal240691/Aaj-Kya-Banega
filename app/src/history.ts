@@ -1,4 +1,4 @@
-// Meal history: which dish was chosen for each meal. Used for variety and the "This week" view.
+// Meal history: which dish was chosen for each meal. Used for variety.
 // When not signed in it's saved in the browser, like leftovers.
 
 import { daysBetween } from './engine/dates'

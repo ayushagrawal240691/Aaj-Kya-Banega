@@ -31,7 +31,7 @@ Later additions to the database come as extra files in `supabase/`, numbered in 
 Run each one once, the same way:
 
 - [`supabase/002_meal_history.sql`](../supabase/002_meal_history.sql): remembers what was cooked
-  (for Cook this and This week)
+  (it helps with variety; Cook this now opens the recipe instead)
 
 ## B. Create the Google sign-in client
 

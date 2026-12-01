@@ -136,15 +136,43 @@ scoring numbers are in `POINTS` at the top of that file.
 
 ## Variety: not the same dish again
 
-Tapping **Cook this** on a dish records it as that meal's choice for the day (a **meal log**:
-date, meal, dish). [`app/src/engine/variety.ts`](../app/src/engine/variety.ts) then plans the
-whole day:
+Meals chosen for a day are kept in a **meal log** (date, meal, dish).
+[`app/src/engine/variety.ts`](../app/src/engine/variety.ts) uses it to plan the whole day.
+(**Cook this** used to add to the log; now it opens the recipe, so the log only holds older
+choices. It's kept so we can bring "what we cooked" back later.)
 
 - A dish cooked in the last week scores lower: **−2** if it was yesterday, a little less for
   each day further back, nothing after 7 days.
 - A dish that's already today's pick for one meal goes **below the other options** for the other
   meals, so lunch and dinner don't get the same top pick.
-- The dish you chose for a meal shows **first**, with a ✅.
+- The dish you chose for a meal shows **first**.
+
+## Hearts and More options
+
+Each suggested dish has a heart (🤍 → ❤️). Under each meal, **🔄 More options** swaps the
+dishes on screen for new ones:
+
+- **Hearted** dishes stay, shown first, however many there are.
+- Dishes you've already seen go to the **back of the line**, so fresh ones come up next.
+- Once every dish for that meal has been seen, **More options** starts again from the best.
+
+These picks are saved in the browser for today only (`app/src/picks.ts`), so tomorrow starts
+fresh.
+
+## Recipes
+
+[`data/recipes.json`](../data/recipes.json) has a recipe for every dish, keyed by the dish's
+`id`: how many it serves, the ingredients, and the steps. Recipes are written mild and low-oil,
+and the recipe screen also shows the family's cooking tips and who the dish isn't for. A test
+checks every dish has a recipe.
+
+```json
+"khichdi": {
+  "serves": 4,
+  "ingredients": ["1/2 cup rice", "1/2 cup yellow moong dal", "..."],
+  "steps": ["Wash the rice and dal together.", "..."]
+}
+```
 
 ## Every leftover gets used
 

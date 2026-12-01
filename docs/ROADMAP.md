@@ -21,7 +21,10 @@
 - [ ] Visual, card-based UI with emojis and colours
 - [ ] "Why this dish?" explanation on each suggestion
 - [x] Sign in with Google; families join with a family code and share leftovers (Supabase)
-- [x] Weekly view so the same dish doesn't repeat too often (Cook this + This week)
+- [x] Variety: the same dish doesn't repeat too often
+- [x] Heart the dishes you like and get more options for the rest
+- [x] Recipes: Cook this shows how to make the dish
+- [ ] Bring back "what we cooked this week" (removed for now to keep the screen simple)
 
 ## Later ideas
 - [ ] Fasting days and festivals (e.g. Navratri, Ekadashi)

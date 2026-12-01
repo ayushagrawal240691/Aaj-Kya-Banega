@@ -1,0 +1,452 @@
+{
+  "poha": {
+    "serves": 4,
+    "ingredients": ["2 cups thick poha", "1 onion, chopped", "1 boiled potato, cubed (or a handful of peas)", "2 tbsp peanuts", "1 tsp mustard seeds", "8–10 curry leaves", "1/2 tsp turmeric", "1 tsp oil", "Salt and a little sugar", "Lemon juice and coriander to finish"],
+    "steps": [
+      "Rinse the poha in a sieve under running water for a few seconds until soft but not mushy. Mix in the salt, sugar and turmeric and leave it for 5 minutes.",
+      "Dry-roast the peanuts in a pan until crunchy, then keep them aside.",
+      "Heat the oil, add the mustard seeds and let them crackle. Add the curry leaves and onion and cook on low heat until soft.",
+      "Add the potato or peas and stir for 2 minutes.",
+      "Add the poha and mix gently. Cover and cook on low heat for 2–3 minutes.",
+      "Finish with the peanuts, lemon juice and coriander. Serve warm."
+    ]
+  },
+  "vegetable-upma": {
+    "serves": 4,
+    "ingredients": ["1 cup suji (semolina)", "1 onion, chopped", "1 carrot, finely chopped", "1/2 cup peas", "1 tsp mustard seeds", "8 curry leaves", "1 tsp oil or ghee", "2.5 cups water", "Salt"],
+    "steps": [
+      "Dry-roast the suji on low heat for 5 minutes until it smells nutty. Keep it aside.",
+      "Heat the oil, add the mustard seeds and curry leaves, then the onion. Cook until soft.",
+      "Add the carrot and peas (or any leftover vegetables) and cook for 3 minutes.",
+      "Pour in the water and salt and bring to a boil.",
+      "Lower the heat and add the suji slowly, stirring all the time so no lumps form.",
+      "Cover and cook for 2 minutes until fluffy. Serve hot."
+    ]
+  },
+  "idli-sambar": {
+    "serves": 4,
+    "ingredients": ["16 idlis (from batter, or leftover idlis)", "1/2 cup toor dal", "1 cup mixed vegetables (lauki, carrot, beans)", "1 tomato, chopped", "1 tbsp sambar powder (a mild one)", "1 tsp tamarind paste", "1 tsp oil, mustard seeds, curry leaves", "Salt and turmeric"],
+    "steps": [
+      "Pressure-cook the toor dal with turmeric and 2 cups water for 3 whistles. Mash it well.",
+      "Boil the vegetables and tomato in 1 cup water until soft.",
+      "Add the mashed dal, sambar powder, tamarind and salt. Simmer for 10 minutes.",
+      "Heat the oil, crackle the mustard seeds and curry leaves, and pour this over the sambar.",
+      "Steam fresh idlis for 10–12 minutes, or warm leftover idlis in a steamer.",
+      "Serve the idlis with hot sambar."
+    ]
+  },
+  "moong-dal-cheela": {
+    "serves": 4,
+    "ingredients": ["1 cup yellow moong dal, soaked 3–4 hours", "1 small onion, finely chopped", "1 tomato, finely chopped", "Small piece of ginger", "Salt and a pinch of turmeric", "A few drops of oil for the pan"],
+    "steps": [
+      "Drain the dal and grind it with the ginger and a little water into a smooth, pourable batter.",
+      "Mix in the salt, turmeric, onion and tomato.",
+      "Heat a non-stick tawa and wipe it with a drop of oil.",
+      "Pour a ladle of batter and spread it into a thin circle.",
+      "Cook on medium heat until the edges lift, then flip and cook the other side for a minute.",
+      "Serve hot with green chutney or curd."
+    ]
+  },
+  "sweet-dalia": {
+    "serves": 4,
+    "ingredients": ["1/2 cup broken wheat (dalia)", "2 cups milk", "1.5 cups water", "3–4 tbsp jaggery, grated", "1 tsp ghee", "A pinch of cardamom powder", "A few chopped almonds (optional)"],
+    "steps": [
+      "Roast the dalia in the ghee on low heat for 3–4 minutes until golden.",
+      "Add the water and pressure-cook for 3 whistles, or simmer covered until soft.",
+      "Add the milk and simmer for 5–7 minutes, stirring now and then.",
+      "Turn off the heat and let it cool for a minute, then stir in the jaggery (adding it off the heat stops the milk splitting).",
+      "Add the cardamom and almonds. Serve warm."
+    ]
+  },
+  "aloo-paratha": {
+    "serves": 4,
+    "ingredients": ["2 cups atta", "3 boiled potatoes, mashed", "1/2 tsp roasted cumin powder", "Coriander, chopped", "Salt", "Ghee for cooking (as little as you like)"],
+    "steps": [
+      "Knead the atta with water and a pinch of salt into a soft dough. Rest it for 15 minutes.",
+      "Mix the mashed potato with salt, cumin and coriander.",
+      "Roll a ball of dough into a small circle, put a spoon of filling in the middle, and close it like a pouch.",
+      "Dust with flour and roll it gently into a paratha.",
+      "Cook on a hot tawa, flipping until both sides have brown spots. Brush with a little ghee.",
+      "Serve with curd or pickle."
+    ]
+  },
+  "egg-bhurji": {
+    "serves": 4,
+    "ingredients": ["6 eggs", "1 onion, chopped", "1 tomato, chopped", "1/4 tsp turmeric", "Salt", "1 tsp oil", "Coriander, chopped"],
+    "steps": [
+      "Beat the eggs with salt and turmeric.",
+      "Heat the oil, add the onion and cook until soft.",
+      "Add the tomato and cook until mushy.",
+      "Pour in the eggs and stir slowly on low heat until just set and soft.",
+      "Top with coriander. Serve with roti or toast."
+    ]
+  },
+  "lemon-rice": {
+    "serves": 4,
+    "ingredients": ["3 cups cooked rice (leftover rice is perfect)", "2 tbsp peanuts", "1 tsp mustard seeds", "1 tsp chana dal", "8–10 curry leaves", "1/2 tsp turmeric", "Juice of 1 lemon", "1 tsp oil", "Salt"],
+    "steps": [
+      "If using leftover rice, break up any lumps with your fingers.",
+      "Heat the oil, add the mustard seeds, chana dal and peanuts, and fry until golden.",
+      "Add the curry leaves and turmeric.",
+      "Add the rice and salt and mix gently until warm all through.",
+      "Turn off the heat, add the lemon juice and mix. Serve warm."
+    ]
+  },
+  "dal-paratha": {
+    "serves": 4,
+    "ingredients": ["2 cups atta", "1 cup leftover dal (thick)", "1/2 tsp ajwain", "Salt", "A little ghee for cooking"],
+    "steps": [
+      "Mix the atta, ajwain and salt. Knead into a dough using the dal instead of water, adding water only if needed.",
+      "Rest the dough for 10 minutes.",
+      "Roll out parathas the size of your hand.",
+      "Cook on a hot tawa, flipping until both sides are spotted brown. Brush lightly with ghee.",
+      "Serve with curd or sabzi."
+    ]
+  },
+  "curd-rice": {
+    "serves": 4,
+    "ingredients": ["3 cups cooked rice, soft", "1.5 cups curd", "1/4 cup milk (stops it turning sour)", "1 tsp mustard seeds", "8 curry leaves", "1 tsp oil", "Salt", "Grated carrot or cucumber (optional)"],
+    "steps": [
+      "Mash the rice lightly while it's warm, then let it cool down.",
+      "Mix in the curd, milk and salt.",
+      "Heat the oil, crackle the mustard seeds and curry leaves, and pour over the rice.",
+      "Add the carrot or cucumber if you like. Serve at room temperature."
+    ]
+  },
+  "khichdi": {
+    "serves": 4,
+    "ingredients": ["1/2 cup rice", "1/2 cup yellow moong dal", "1/2 tsp turmeric", "1 tsp cumin seeds", "1 tsp ghee", "Salt", "4 cups water"],
+    "steps": [
+      "Wash the rice and dal together.",
+      "Heat the ghee in a pressure cooker and add the cumin seeds.",
+      "Add the rice, dal, turmeric, salt and water.",
+      "Pressure-cook for 4 whistles, until soft and mushy.",
+      "Stir well, adding hot water if it's too thick. Serve with curd or papad."
+    ]
+  },
+  "rajma-chawal": {
+    "serves": 4,
+    "ingredients": ["1 cup rajma, soaked overnight", "1 onion, chopped", "2 tomatoes, puréed", "1 tsp ginger paste", "1/2 tsp cumin seeds", "1 tsp coriander powder, 1/2 tsp turmeric", "1 tsp oil", "Salt", "Cooked rice to serve"],
+    "steps": [
+      "Pressure-cook the soaked rajma with salt for 6–7 whistles, until very soft.",
+      "Heat the oil, add the cumin, then the onion and ginger. Cook until golden.",
+      "Add the tomato purée and spices and cook until thick.",
+      "Add the rajma with its water. Mash a few beans to thicken the gravy.",
+      "Simmer for 10–15 minutes. Serve over hot rice."
+    ]
+  },
+  "chicken-stew": {
+    "serves": 4,
+    "ingredients": ["500 g chicken pieces", "2 potatoes, cubed", "1 carrot, cubed", "1 onion, sliced", "1 cup thin coconut milk + 1/2 cup thick", "1 tsp ginger, chopped", "2 cloves, 1 small cinnamon stick, 4 peppercorns", "8 curry leaves", "1 tsp oil", "Salt"],
+    "steps": [
+      "Heat the oil, add the whole spices and curry leaves, then the onion and ginger. Cook until soft.",
+      "Add the chicken and stir for 3–4 minutes.",
+      "Add the potato, carrot, salt and the thin coconut milk. Cover and simmer for 20 minutes, until the chicken is cooked.",
+      "Stir in the thick coconut milk and warm through on low heat (don't let it boil).",
+      "Serve with rice or appam."
+    ]
+  },
+  "mutton-curry": {
+    "serves": 4,
+    "ingredients": ["500 g mutton", "2 onions, sliced", "2 tomatoes, chopped", "1 tbsp ginger-garlic paste", "1/2 cup curd", "1 tsp each of coriander powder, garam masala; 1/2 tsp turmeric", "1 tbsp oil", "Salt"],
+    "steps": [
+      "Marinate the mutton in curd, salt and turmeric for 30 minutes.",
+      "Heat the oil and fry the onions until golden brown.",
+      "Add the ginger-garlic paste, then the tomatoes and spices. Cook until the oil separates.",
+      "Add the mutton and cook on high for 5 minutes, stirring.",
+      "Add 1.5 cups water and pressure-cook for 5–6 whistles, until tender.",
+      "Simmer to the thickness you like. Serve with rice or roti."
+    ]
+  },
+  "roti-noodles": {
+    "serves": 4,
+    "ingredients": ["6 leftover rotis", "1 onion, sliced", "1 capsicum, sliced", "1 cup shredded cabbage (or other vegetables)", "1 tbsp soy sauce", "1 tbsp tomato ketchup", "1 tsp oil", "Salt"],
+    "steps": [
+      "Roll up the rotis and cut them into thin strips, like noodles.",
+      "Heat the oil and stir-fry the onion, capsicum and cabbage on high for 2–3 minutes.",
+      "Add the soy sauce, ketchup and a little salt.",
+      "Add the roti strips and toss for 2 minutes until coated and warm.",
+      "Serve straight away."
+    ]
+  },
+  "kadhi-chawal": {
+    "serves": 4,
+    "ingredients": ["1 cup curd (a little sour is best)", "3 tbsp besan", "3 cups water", "1/2 tsp turmeric", "1 tsp cumin seeds, 1/2 tsp methi seeds", "8 curry leaves", "1 tsp ghee", "Salt", "Cooked rice to serve"],
+    "steps": [
+      "Whisk the curd, besan, turmeric and water until there are no lumps.",
+      "Bring it to a boil on medium heat, stirring all the time so it doesn't split.",
+      "Lower the heat and simmer for 15–20 minutes until it thickens slightly. Add salt.",
+      "Heat the ghee, add the cumin, methi and curry leaves, and pour over the kadhi.",
+      "Serve hot over rice."
+    ]
+  },
+  "curd-sandwich": {
+    "serves": 4,
+    "ingredients": ["8 slices of bread", "1 cup thick curd (hang it in a cloth for 15 minutes)", "1/2 cup finely chopped vegetables (carrot, capsicum, cabbage)", "Salt and a pinch of pepper", "A little butter or oil for toasting"],
+    "steps": [
+      "Mix the thick curd with the vegetables, salt and pepper.",
+      "Spread it on 4 slices of bread and cover with the other 4.",
+      "Toast on a tawa or in a sandwich maker with a little butter until golden.",
+      "Cut and serve straight away."
+    ]
+  },
+  "oats-porridge": {
+    "serves": 4,
+    "ingredients": ["1 cup rolled oats", "2 cups milk", "1 cup water", "2 tbsp jaggery or honey", "A pinch of cardamom", "Chopped banana or apple (optional)"],
+    "steps": [
+      "Bring the milk and water to a boil.",
+      "Add the oats and cook on low heat for 5 minutes, stirring, until creamy.",
+      "Turn off the heat and stir in the jaggery or honey and cardamom.",
+      "Top with fruit. Serve warm."
+    ]
+  },
+  "paneer-bhurji": {
+    "serves": 4,
+    "ingredients": ["250 g paneer, crumbled", "1 onion, chopped", "2 tomatoes, chopped", "1/4 tsp turmeric", "1/2 tsp cumin seeds", "1 tsp oil", "Salt", "Coriander"],
+    "steps": [
+      "Heat the oil, add the cumin, then the onion. Cook until soft.",
+      "Add the tomatoes, turmeric and salt and cook until mushy.",
+      "Add the paneer and mix gently for 2–3 minutes (cooking it longer makes it rubbery).",
+      "Top with coriander. Serve with roti or toast."
+    ]
+  },
+  "paneer-paratha": {
+    "serves": 4,
+    "ingredients": ["2 cups atta", "200 g paneer, grated", "Coriander, chopped", "1/2 tsp roasted cumin powder", "Salt", "A little ghee for cooking"],
+    "steps": [
+      "Knead the atta into a soft dough and rest it for 15 minutes.",
+      "Mix the paneer with salt, cumin and coriander.",
+      "Roll a ball of dough into a small circle, put the filling in the middle, close it and roll it out gently.",
+      "Cook on a hot tawa until both sides have brown spots. Brush lightly with ghee.",
+      "Serve with curd or chutney."
+    ]
+  },
+  "beans-sabzi-roti": {
+    "serves": 4,
+    "ingredients": ["300 g beans, finely chopped (or leftover beans)", "1/2 tsp cumin seeds", "1/4 tsp turmeric", "1/2 tsp coriander powder", "1 tsp oil", "Salt", "Rotis to serve"],
+    "steps": [
+      "Heat the oil and add the cumin seeds.",
+      "Add the beans, turmeric, coriander powder and salt.",
+      "Sprinkle a little water, cover and cook on low heat for 10–12 minutes until soft. (Leftover beans only need warming through.)",
+      "Serve with hot or warmed-up rotis."
+    ]
+  },
+  "veg-pulao": {
+    "serves": 4,
+    "ingredients": ["1.5 cups basmati rice, soaked 20 minutes (or 4 cups cooked rice)", "1.5 cups mixed vegetables (peas, carrot, beans)", "1 onion, sliced", "1 bay leaf, 2 cloves, 1 small cinnamon stick", "1 tsp ghee", "Salt", "3 cups water"],
+    "steps": [
+      "Heat the ghee, add the whole spices and onion, and cook until light golden.",
+      "Add the vegetables and stir for 2 minutes.",
+      "Add the soaked rice, salt and water. Bring to a boil, then cover and cook on low for 12–15 minutes.",
+      "With cooked rice instead: add it after the vegetables with a splash of water, and cover for 5 minutes.",
+      "Fluff with a fork. Serve with raita."
+    ]
+  },
+  "veg-fried-rice": {
+    "serves": 4,
+    "ingredients": ["4 cups cooked rice, cold (leftover is best)", "2 cups vegetables (cabbage, carrot, beans, capsicum), finely chopped", "2 spring onions", "1.5 tbsp soy sauce", "1/2 tsp pepper", "1 tbsp oil", "Salt"],
+    "steps": [
+      "Heat the oil in a wide pan until very hot.",
+      "Stir-fry the vegetables on high heat for 2–3 minutes so they stay crunchy.",
+      "Add the rice, soy sauce, pepper and salt.",
+      "Toss on high heat for 3 minutes, breaking up any lumps.",
+      "Top with spring onion greens. Serve hot."
+    ]
+  },
+  "mixed-veg-paratha": {
+    "serves": 4,
+    "ingredients": ["2 cups atta", "1.5 cups grated or mashed vegetables (cauliflower, cabbage, carrot, spinach, or leftover sabzi)", "1/2 tsp ajwain", "Salt", "A little ghee for cooking"],
+    "steps": [
+      "Squeeze the water out of the grated vegetables.",
+      "Mix the atta, vegetables, ajwain and salt, and knead into a soft dough with very little water.",
+      "Rest for 10 minutes, then roll out parathas.",
+      "Cook on a hot tawa until both sides are spotted brown. Brush lightly with ghee.",
+      "Serve with curd."
+    ]
+  },
+  "vegetable-soup": {
+    "serves": 4,
+    "ingredients": ["2 cups mixed vegetables (carrot, tomato, spinach, beans, or leftovers)", "1 small onion", "2 cloves garlic (optional)", "1 tsp butter or oil", "4 cups water", "Salt and pepper", "A spoon of leftover dal, for body (optional)"],
+    "steps": [
+      "Heat the butter and cook the onion and garlic for 2 minutes.",
+      "Add the vegetables and water and boil for 15 minutes until soft.",
+      "Blend until smooth, or mash lightly if you like it chunky. Stir in the dal if using.",
+      "Add salt and pepper, and simmer for 2 more minutes. Serve hot."
+    ]
+  },
+  "roti-wrap": {
+    "serves": 4,
+    "ingredients": ["4–6 rotis (leftover is fine)", "1.5 cups vegetables or leftover sabzi", "Green chutney or a spoon of curd", "1 onion, sliced", "A few drops of oil"],
+    "steps": [
+      "Warm the rotis on a tawa with a few drops of oil.",
+      "Warm the leftover sabzi, or quickly stir-fry fresh vegetables with salt.",
+      "Spread chutney or curd on each roti, add the filling and onion.",
+      "Roll up tightly, wrap the bottom in foil or paper, and serve."
+    ]
+  },
+  "aloo-sabzi-roti": {
+    "serves": 4,
+    "ingredients": ["4 boiled potatoes, cubed", "2 tomatoes, chopped", "1/2 tsp cumin seeds", "1/4 tsp turmeric", "1 tsp coriander powder", "1 tsp oil", "Salt", "Coriander", "Rotis to serve"],
+    "steps": [
+      "Heat the oil and add the cumin seeds.",
+      "Add the tomatoes and spices and cook until soft.",
+      "Add the potatoes and 1/2 cup water. Mash a few pieces to thicken.",
+      "Simmer for 5 minutes. Top with coriander and serve with roti."
+    ]
+  },
+  "gobi-paratha": {
+    "serves": 4,
+    "ingredients": ["2 cups atta", "2 cups cauliflower, grated", "1/2 tsp ajwain", "Coriander, chopped", "Salt (add just before stuffing)", "A little ghee for cooking"],
+    "steps": [
+      "Knead the atta into a soft dough and rest it for 15 minutes.",
+      "Mix the grated cauliflower with ajwain and coriander. Add salt just before stuffing, then squeeze out the water.",
+      "Roll a ball of dough into a small circle, add filling, close and roll gently.",
+      "Cook on a hot tawa until both sides are spotted brown. Brush lightly with ghee.",
+      "Serve with curd."
+    ]
+  },
+  "dal-palak-rice": {
+    "serves": 4,
+    "ingredients": ["1/2 cup toor or moong dal (or 2 cups leftover dal)", "2 cups spinach, chopped", "1 tomato, chopped", "1/2 tsp cumin seeds", "1/4 tsp turmeric", "1 tsp ghee", "Salt", "Cooked rice to serve"],
+    "steps": [
+      "Pressure-cook the dal with turmeric and 2 cups water for 3 whistles. (Skip this with leftover dal.)",
+      "Heat the ghee, add the cumin, then the tomato. Cook until soft.",
+      "Add the spinach and cook for 2 minutes until it wilts.",
+      "Add the dal, salt and water as needed. Simmer for 5 minutes.",
+      "Serve with hot rice."
+    ]
+  },
+  "chole-chawal": {
+    "serves": 4,
+    "ingredients": ["2–3 cups leftover chole", "1/2 cup water", "Lemon juice", "Onion and coriander to serve", "Cooked rice"],
+    "steps": [
+      "Warm the chole in a pan with a little water, stirring, until it bubbles.",
+      "Mash a few chickpeas to thicken the gravy if needed.",
+      "Warm the rice (sprinkle water and cover, or steam it).",
+      "Serve the chole over rice with onion, coriander and a squeeze of lemon."
+    ]
+  },
+  "rajma-roti-roll": {
+    "serves": 4,
+    "ingredients": ["2 cups leftover rajma (thick)", "4–6 rotis", "1 onion, finely chopped", "Coriander", "A spoon of curd (optional)"],
+    "steps": [
+      "Warm the rajma in a pan and cook until the gravy is thick. Mash lightly.",
+      "Warm the rotis on a tawa.",
+      "Spread a line of rajma on each roti, add onion, coriander and curd.",
+      "Roll up tightly and serve warm."
+    ]
+  },
+  "sambar-rice": {
+    "serves": 4,
+    "ingredients": ["2 cups leftover sambar", "3 cups cooked rice", "1 tsp ghee", "Water as needed"],
+    "steps": [
+      "Warm the sambar with a little water until it bubbles.",
+      "Add the rice and mash lightly so it soaks up the sambar.",
+      "Simmer for 3–4 minutes until soft and porridge-like.",
+      "Finish with a spoon of ghee. Serve with papad."
+    ]
+  },
+  "bread-upma": {
+    "serves": 4,
+    "ingredients": ["8 slices of bread, cut into small cubes", "1 onion, chopped", "1 tomato, chopped", "1 tsp mustard seeds, 8 curry leaves", "1/4 tsp turmeric", "1 tsp oil", "Salt", "Lemon juice"],
+    "steps": [
+      "Heat the oil, crackle the mustard seeds and curry leaves.",
+      "Add the onion and cook until soft, then the tomato, turmeric and salt.",
+      "Add the bread cubes and a sprinkle of water, and toss gently for 2–3 minutes.",
+      "Finish with lemon juice. Serve warm."
+    ]
+  },
+  "veg-sandwich": {
+    "serves": 4,
+    "ingredients": ["8 slices of bread", "2 boiled potatoes, sliced", "1 cucumber and 1 tomato, sliced", "Green chutney", "Butter (a thin layer)", "Salt and chaat masala (a pinch)"],
+    "steps": [
+      "Spread butter and chutney on the bread slices.",
+      "Layer the potato, cucumber and tomato on 4 slices, and sprinkle salt and chaat masala.",
+      "Cover with the other slices.",
+      "Serve as it is, or toast on a tawa until golden."
+    ]
+  },
+  "fried-idli": {
+    "serves": 4,
+    "ingredients": ["10–12 leftover idlis, cut into quarters", "1 onion, chopped", "1 tsp mustard seeds", "10 curry leaves", "1 tsp oil", "Salt and a pinch of turmeric"],
+    "steps": [
+      "Heat the oil in a wide pan, crackle the mustard seeds and curry leaves.",
+      "Add the onion and cook until soft.",
+      "Add the idli pieces, turmeric and salt.",
+      "Toss on medium heat for 4–5 minutes until lightly crisp. Serve with chutney."
+    ]
+  },
+  "uttapam": {
+    "serves": 4,
+    "ingredients": ["3 cups dosa batter", "1 onion, finely chopped", "1 tomato, finely chopped", "Grated carrot or other vegetables (optional)", "Coriander", "A few drops of oil"],
+    "steps": [
+      "Heat a tawa and wipe it with a drop of oil.",
+      "Pour a ladle of batter and spread it into a thick circle.",
+      "Sprinkle the onion, tomato, vegetables and coriander on top and press lightly.",
+      "Cover and cook on medium heat for 2–3 minutes, then flip and cook 1 more minute.",
+      "Serve with chutney or sambar."
+    ]
+  },
+  "bread-omelette": {
+    "serves": 4,
+    "ingredients": ["4 eggs", "8 slices of bread", "1 onion, finely chopped", "Coriander", "Salt and pepper", "A little butter"],
+    "steps": [
+      "Beat the eggs with onion, coriander, salt and pepper.",
+      "Melt a little butter on a tawa and pour in a quarter of the egg.",
+      "Straight away, press two slices of bread side by side onto the egg.",
+      "When the egg sets, flip it all over and fold the egg edges over the bread.",
+      "Toast both sides until golden. Repeat for the rest."
+    ]
+  },
+  "egg-curry-rice": {
+    "serves": 4,
+    "ingredients": ["6 boiled eggs, peeled", "1 onion, chopped", "2 tomatoes, puréed", "1 tsp ginger paste", "1/2 tsp turmeric, 1 tsp coriander powder, 1/2 tsp garam masala", "1 tsp oil", "Salt", "Cooked rice"],
+    "steps": [
+      "Make small cuts on the eggs so they soak up the gravy.",
+      "Heat the oil, cook the onion and ginger until golden.",
+      "Add the tomato purée and spices and cook until thick.",
+      "Add 1 cup water and the eggs. Simmer for 8–10 minutes.",
+      "Serve with rice."
+    ]
+  },
+  "egg-fried-rice": {
+    "serves": 4,
+    "ingredients": ["4 cups cooked rice, cold", "3 eggs", "1.5 cups vegetables, finely chopped", "1.5 tbsp soy sauce", "1/2 tsp pepper", "1 tbsp oil", "Salt", "Spring onion"],
+    "steps": [
+      "Heat half the oil, scramble the eggs with a pinch of salt, and keep them aside.",
+      "Heat the rest of the oil and stir-fry the vegetables on high for 2 minutes.",
+      "Add the rice, soy sauce, pepper and salt, and toss for 3 minutes.",
+      "Mix in the eggs and spring onion. Serve hot."
+    ]
+  },
+  "chicken-fried-rice": {
+    "serves": 4,
+    "ingredients": ["4 cups cooked rice, cold", "1.5 cups cooked chicken, shredded (leftover is fine)", "1.5 cups vegetables, finely chopped", "1.5 tbsp soy sauce", "1/2 tsp pepper", "1 tbsp oil", "Salt", "Spring onion"],
+    "steps": [
+      "Heat the oil and stir-fry the vegetables on high for 2 minutes.",
+      "Add the chicken and toss for 2 minutes until hot.",
+      "Add the rice, soy sauce, pepper and salt.",
+      "Toss on high heat for 3 minutes. Top with spring onion and serve."
+    ]
+  },
+  "chicken-roti-wrap": {
+    "serves": 4,
+    "ingredients": ["4–6 rotis", "1.5 cups cooked chicken, shredded", "1 onion, sliced", "Green chutney or curd", "Salt and pepper", "1 tsp oil"],
+    "steps": [
+      "Heat the oil and warm the chicken with half the onion, salt and pepper for 3–4 minutes.",
+      "Warm the rotis on a tawa.",
+      "Spread chutney or curd on each roti, add the chicken and the rest of the onion.",
+      "Roll up tightly and serve."
+    ]
+  },
+  "chicken-soup": {
+    "serves": 4,
+    "ingredients": ["250 g chicken (with bones for flavour, or leftover cooked chicken)", "1.5 cups vegetables (carrot, beans, corn)", "1 small onion", "2 cloves garlic, 1 small piece ginger", "5 cups water", "Salt and pepper"],
+    "steps": [
+      "Put the chicken, onion, garlic, ginger and water in a pot. Simmer for 20 minutes (10 for cooked chicken).",
+      "Take out the chicken, shred the meat and throw away the bones.",
+      "Add the vegetables to the broth and cook for 8–10 minutes until soft.",
+      "Add the chicken back, with salt and pepper. Serve hot."
+    ]
+  }
+}

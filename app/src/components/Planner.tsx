@@ -1,14 +1,17 @@
+import { useCallback, useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 import { DishCard } from './DishCard'
 import { LeftoverUsage } from './LeftoverUsage'
 import { LeftoversPanel } from './LeftoversPanel'
-import { WeekView } from './WeekView'
+import { RecipeView } from './RecipeView'
 import { dishes } from '../data'
+import { isoDate } from '../engine/dates'
 import { MEALS } from '../engine/types'
 import type { Family, Leftover, Meal } from '../engine/types'
 import { leftoverUsage, planDay } from '../engine/variety'
 import { ITEM_KINDS } from '../leftoverItems'
-import type { MealLogEntry } from '../engine/variety'
+import type { MealLogEntry, PlannedSuggestion } from '../engine/variety'
+import { loadPicks, moreOptions, savePicks, toggleKeep } from '../picks'
 
 const MEAL_LABELS: Record<Meal, string> = {
   breakfast: '🌅 Breakfast',
@@ -22,16 +25,36 @@ interface Props {
   onLeftoversChange: (leftovers: Leftover[]) => void
   /** Meals chosen recently */
   history: MealLogEntry[]
-  /** Choose a dish for one of today's meals, or (with null) undo it */
-  onChooseMeal: (meal: Meal, dishId: string | null) => void
   today: Date
   /** Shown in place of the family panel, e.g. an Edit button or the family editor */
   familyPanel?: ReactNode
 }
 
-/** The main planning screen: family, leftovers, the day's suggestions and the week. Where the data comes from is up to the parent. */
-export function Planner({ family, leftovers, onLeftoversChange, history, onChooseMeal, today, familyPanel }: Props) {
-  const plan = planDay(family, dishes, leftovers, today, history, { itemKinds: ITEM_KINDS })
+/** The main planning screen: family, leftovers and the day's suggestions. Where the data comes from is up to the parent. */
+export function Planner({ family, leftovers, onLeftoversChange, history, today, familyPanel }: Props) {
+  // Hearts and "More options" swaps are kept in this browser for today.
+  const [picks, setPicks] = useState(() => loadPicks(localStorage, isoDate(today)))
+  useEffect(() => savePicks(localStorage, picks), [picks])
+
+  const plan = planDay(family, dishes, leftovers, today, history, {
+    itemKinds: ITEM_KINDS,
+    keep: picks.keep,
+    skip: picks.skip,
+  })
+
+  // The recipe being shown. Opening it adds a step to the browser history, so the phone's
+  // Back button closes the recipe instead of leaving the app.
+  const [recipe, setRecipe] = useState<PlannedSuggestion | null>(null)
+  useEffect(() => {
+    const onBack = () => setRecipe(null)
+    window.addEventListener('popstate', onBack)
+    return () => window.removeEventListener('popstate', onBack)
+  }, [])
+  function openRecipe(s: PlannedSuggestion) {
+    window.history.pushState({ recipe: s.dish.id }, '')
+    setRecipe(s)
+  }
+  const closeRecipe = useCallback(() => window.history.back(), [])
 
   return (
     <>
@@ -47,22 +70,35 @@ export function Planner({ family, leftovers, onLeftoversChange, history, onChoos
           {plan[meal].length === 0 ? (
             <p className="empty">No dish suits enough of the family. Time to add more dishes!</p>
           ) : (
-            <div className="cards">
-              {plan[meal].map((s, i) => (
-                <DishCard
-                  key={s.dish.id}
-                  suggestion={s}
-                  rank={i + 1}
-                  familySize={family.members.length}
-                  onChoose={(dishId) => onChooseMeal(meal, dishId)}
-                />
-              ))}
-            </div>
+            <>
+              <div className="cards">
+                {plan[meal].map((s, i) => (
+                  <DishCard
+                    key={s.dish.id}
+                    suggestion={s}
+                    rank={i + 1}
+                    familySize={family.members.length}
+                    onToggleKeep={() => setPicks((p) => toggleKeep(p, meal, s.dish.id))}
+                    onCook={() => openRecipe(s)}
+                  />
+                ))}
+              </div>
+              <div className="more-row">
+                <button
+                  type="button"
+                  className="more"
+                  onClick={() => setPicks((p) => moreOptions(p, meal, plan[meal].map((s) => s.dish.id)))}
+                >
+                  🔄 More options
+                </button>
+                <small className="hint">Tap 🤍 on the ones you like and they'll stay</small>
+              </div>
+            </>
           )}
         </section>
       ))}
 
-      <WeekView history={history} dishes={dishes} today={today} />
+      {recipe && <RecipeView suggestion={recipe} onClose={closeRecipe} />}
     </>
   )
 }

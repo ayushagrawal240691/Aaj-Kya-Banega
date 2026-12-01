@@ -5,6 +5,8 @@
 // - A leftover already used by another meal's top pick counts for less, so leftovers spread across the day.
 // - Every leftover is used by at least one suggestion: if none of the top dishes uses it, the best
 //   dish that does is added to that meal.
+// - Dishes you hearted (keep) stay in the list; dishes you've already seen and asked to swap
+//   (skip, from "More options") go to the back, so fresh ones show up first.
 
 import { daysBetween, isoDate } from './dates'
 import { scoreDish } from './suggest'
@@ -38,6 +40,8 @@ export interface PlannedSuggestion extends Suggestion {
   alsoToday?: Meal
   /** Added so that this leftover gets used (no top dish used it) */
   forLeftover?: string
+  /** You hearted it, so it stays when you ask for more options */
+  kept: boolean
 }
 
 export interface PlanOptions {
@@ -45,6 +49,10 @@ export interface PlanOptions {
   top?: number
   /** Leftover item → its type, so dishes that take "any vegetable" can use beans */
   itemKinds?: ItemKinds
+  /** Per meal: hearted dish ids, always shown */
+  keep?: Partial<Record<Meal, string[]>>
+  /** Per meal: dish ids already seen and swapped out, shown only when nothing fresh is left */
+  skip?: Partial<Record<Meal, string[]>>
 }
 
 /** Suggestions for breakfast, lunch and dinner on `date`, taking recent meals and leftovers into account. */
@@ -54,7 +62,7 @@ export function planDay(
   leftovers: Leftover[],
   date: Date,
   history: MealLogEntry[],
-  { top = 3, itemKinds = {} }: PlanOptions = {},
+  { top = 3, itemKinds = {}, keep = {}, skip = {} }: PlanOptions = {},
 ): Record<Meal, PlannedSuggestion[]> {
   const today = isoDate(date)
   const chosenToday = new Map(history.filter((h) => h.date === today).map((h) => [h.meal, h.dishId]))
@@ -83,7 +91,9 @@ export function planDay(
     const otherMeal = pickedToday.get(s.dish.id)
     const alsoToday = !chosen && otherMeal && otherMeal !== meal ? otherMeal : undefined
 
-    return { ...s, score, chosen, lastCookedDaysAgo, alsoToday }
+    const kept = keep[meal]?.includes(s.dish.id) ?? false
+
+    return { ...s, score, chosen, lastCookedDaysAgo, alsoToday, kept }
   }
 
   function claim(s: PlannedSuggestion | undefined, meal: Meal) {
@@ -110,14 +120,19 @@ export function planDay(
     if (chosen) claim(withVariety(chosen, meal), meal)
   }
 
+  const skipped = (meal: Meal, s: PlannedSuggestion) => !s.kept && (skip[meal]?.includes(s.dish.id) ?? false)
+
   const ranked = {} as Record<Meal, PlannedSuggestion[]>
   for (const meal of MEALS) {
     ranked[meal] = scored[meal]
       .map((s) => withVariety(s, meal))
-      // Your choice first; dishes already picked for another meal today last; then by score, then quickest.
+      // Your choice first, then hearted dishes; already-seen dishes and dishes already picked for
+      // another meal today last; then by score, then quickest.
       .sort(
         (a, b) =>
           Number(b.chosen) - Number(a.chosen) ||
+          Number(b.kept) - Number(a.kept) ||
+          Number(skipped(meal, a)) - Number(skipped(meal, b)) ||
           Number(Boolean(a.alsoToday)) - Number(Boolean(b.alsoToday)) ||
           b.score - a.score ||
           a.dish.minutes - b.dish.minutes,
@@ -125,7 +140,10 @@ export function planDay(
     claim(ranked[meal][0], meal)
   }
 
-  const plan = Object.fromEntries(MEALS.map((meal) => [meal, ranked[meal].slice(0, top)])) as Record<
+  // Hearted dishes are always shown, even if there are more of them than `top`.
+  const plan = Object.fromEntries(
+    MEALS.map((meal) => [meal, ranked[meal].slice(0, Math.max(top, ranked[meal].filter((s) => s.kept).length))]),
+  ) as Record<
     Meal,
     PlannedSuggestion[]
   >
@@ -139,7 +157,7 @@ export function planDay(
       ranked[meal]
         .filter((s) => !plan[meal].includes(s) && s.leftoversUsed.some((l) => l.item === leftover.item))
         .map((s) => ({ meal, s })),
-    ).sort((a, b) => b.s.score - a.s.score)[0]
+    ).sort((a, b) => Number(skipped(a.meal, a.s)) - Number(skipped(b.meal, b.s)) || b.s.score - a.s.score)[0]
     if (best) plan[best.meal].push({ ...best.s, forLeftover: leftover.item })
   }
 
