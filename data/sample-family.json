@@ -1,42 +1,94 @@
-[
-  {
-    "id": "papa",
-    "name": "Papa",
-    "emoji": "👨",
-    "diet": "veg",
-    "avoid": [],
-    "dislikes": ["lauki"],
-    "favourites": ["rajma-chawal"],
-    "notes": "No onion-garlic on Tuesdays"
+{
+  "family": "The Sharmas (made-up sample family)",
+  "common": {
+    "hardLimits": { "spice": "medium" },
+    "notes": "Nothing too spicy"
   },
-  {
-    "id": "mummy",
-    "name": "Mummy",
-    "emoji": "👩",
-    "diet": "veg",
-    "avoid": [],
-    "dislikes": [],
-    "favourites": ["poha"],
-    "notes": ""
-  },
-  {
-    "id": "dadi",
-    "name": "Dadi",
-    "emoji": "👵",
-    "diet": "veg",
-    "avoid": ["sugar"],
-    "dislikes": ["very spicy food"],
-    "favourites": ["khichdi"],
-    "notes": "Low sugar, soft food preferred"
-  },
-  {
-    "id": "chintu",
-    "name": "Chintu",
-    "emoji": "👦",
-    "diet": "eggetarian",
-    "avoid": ["peanuts"],
-    "dislikes": ["karela", "lauki"],
-    "favourites": ["egg-bhurji", "aloo-paratha"],
-    "notes": "Peanut allergy"
-  }
-]
+  "members": [
+    {
+      "id": "dadu",
+      "name": "Dadu",
+      "emoji": "👴",
+      "ageGroup": "adult",
+      "diet": "veg",
+      "priority": "high",
+      "avoid": ["sugar", "jaggery"],
+      "dislikes": [],
+      "favourites": ["khichdi"],
+      "hardLimits": {},
+      "softLimits": { "oil": "low", "cholesterol": "low" },
+      "swaps": { "sugar": "sugar-free sweetener", "jaggery": "sugar-free sweetener" },
+      "cookingTips": ["Use less oil"],
+      "dayRules": [],
+      "notes": "Diabetic: no sugar"
+    },
+    {
+      "id": "papa",
+      "name": "Papa",
+      "emoji": "👨",
+      "ageGroup": "adult",
+      "diet": "non-veg",
+      "priority": "normal",
+      "avoid": [],
+      "dislikes": ["lauki"],
+      "favourites": ["rajma-chawal"],
+      "hardLimits": {},
+      "softLimits": {},
+      "swaps": {},
+      "cookingTips": [],
+      "dayRules": [{ "days": ["tue"], "avoid": ["chicken", "mutton", "eggs"] }],
+      "notes": "No non-veg on Tuesdays"
+    },
+    {
+      "id": "mummy",
+      "name": "Mummy",
+      "emoji": "👩",
+      "ageGroup": "adult",
+      "diet": "veg",
+      "priority": "normal",
+      "avoid": [],
+      "dislikes": ["karela"],
+      "favourites": ["poha"],
+      "hardLimits": {},
+      "softLimits": {},
+      "swaps": {},
+      "cookingTips": [],
+      "dayRules": [],
+      "notes": ""
+    },
+    {
+      "id": "rohan",
+      "name": "Rohan",
+      "emoji": "👦",
+      "ageGroup": "child",
+      "diet": "eggetarian",
+      "priority": "normal",
+      "avoid": ["peanuts"],
+      "dislikes": ["karela", "lauki"],
+      "favourites": ["egg-bhurji", "aloo-paratha"],
+      "hardLimits": {},
+      "softLimits": {},
+      "swaps": {},
+      "cookingTips": [],
+      "dayRules": [],
+      "notes": "Peanut allergy"
+    },
+    {
+      "id": "mini",
+      "name": "Mini",
+      "emoji": "👶",
+      "ageGroup": "toddler",
+      "diet": "veg",
+      "priority": "normal",
+      "avoid": [],
+      "dislikes": [],
+      "favourites": [],
+      "hardLimits": { "texture": "regular" },
+      "softLimits": { "texture": "soft" },
+      "swaps": {},
+      "cookingTips": [],
+      "dayRules": [],
+      "notes": "Toddler: soft, easy-to-chew food"
+    }
+  ]
+}

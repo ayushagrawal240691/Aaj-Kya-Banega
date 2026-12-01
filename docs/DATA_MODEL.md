@@ -2,20 +2,77 @@
 
 The app works with three kinds of information. Sample files live in [`data/`](../data).
 
-## 1. Family member — `data/sample-family.json`
+Each user of the app has **their own family**. The family in
+[`data/sample-family.json`](../data/sample-family.json) is made up, for testing. Real families
+stay private and never go in this repository (see [`data/README.md`](../data/README.md)).
 
-| Field         | Meaning                                         | Example                          |
-|---------------|-------------------------------------------------|----------------------------------|
-| `id`          | Unique short name                               | `"dadi"`                         |
-| `name`        | Display name                                    | `"Dadi"`                         |
-| `emoji`       | Avatar shown on cards                           | `"👵"`                           |
-| `diet`        | `veg`, `jain`, `eggetarian` or `non-veg`        | `"veg"`                          |
-| `avoid`       | Ingredients they must not have (allergy, rule)  | `["sugar"]`                      |
-| `dislikes`    | Ingredients they'd rather not have              | `["karela"]`                     |
-| `favourites`  | Dishes they love (boosts the score)             | `["poha"]`                       |
-| `notes`       | Anything else                                   | `"No onion-garlic on Tuesdays"`  |
+## Scales
 
-`avoid` is a hard rule (the dish is ruled out for that person); `dislikes` is soft (lowers the score).
+Many rules compare a dish against a level, like "oil should be at most *low*". Every scale is
+ordered from lightest to strongest:
+
+| Scale          | Levels (lightest → strongest)   | What it describes                         |
+|----------------|---------------------------------|-------------------------------------------|
+| `spice`        | `mild` → `medium` → `hot`       | Mildest the dish can be cooked and still taste right |
+| `texture`      | `soft` → `regular` → `hard`     | How easy it is to chew                    |
+| `oil`          | `low` → `medium` → `high`       | How oily it is                            |
+| `lactose`      | `none` → `low` → `high`         | Lactose content                           |
+| `fermentation` | `none` → `mild` → `high`        | How fermented it is                       |
+| `cholesterol`  | `low` → `medium` → `high`       | Cholesterol content                       |
+| `gutLoad`      | `light` → `moderate` → `heavy`  | How hard it is on the gut (heaviness, bloating) |
+
+## Diets, strictest first
+
+`jain` → `veg` → `eggetarian` → `non-veg`
+
+A person can eat a dish if the dish's diet is the **same as theirs or stricter**. Khichdi is
+`jain`, so everyone can eat it. Egg Bhurji is `eggetarian`, so a `veg` or `jain` member can't.
+
+## 1. Family — `data/sample-family.json`
+
+```json
+{ "family": "...", "common": { ... }, "members": [ ... ] }
+```
+
+### `common`: rules for the whole family
+
+| Field        | Meaning                                       | Example                 |
+|--------------|-----------------------------------------------|-------------------------|
+| `hardLimits` | Limits that apply to every member (strict)    | `{ "spice": "mild" }`   |
+| `notes`      | Anything else                                 | `"Nothing too spicy"`   |
+
+### `members`: one entry per person
+
+| Field         | Meaning                                                        | Example                                  |
+|---------------|----------------------------------------------------------------|------------------------------------------|
+| `id`          | Unique short name                                              | `"dadu"`                                 |
+| `name`        | Display name                                                   | `"Dadu"`                                 |
+| `emoji`       | Avatar shown on cards                                          | `"👴"`                                   |
+| `ageGroup`    | Optional: `toddler`, `child` or `adult`                        | `"toddler"`                              |
+| `diet`        | `jain`, `veg`, `eggetarian` or `non-veg`                       | `"veg"`                                  |
+| `priority`    | `high` or `normal` (see scoring below)                         | `"high"`                                 |
+| `avoid`       | Ingredients they must not have (strict)                        | `["sugar", "jaggery"]`                   |
+| `dislikes`    | Ingredients they'd rather not have (lowers the score)          | `["karela"]`                             |
+| `favourites`  | Dish ids they love (raises the score)                          | `["khichdi"]`                            |
+| `hardLimits`  | Highest level allowed on a scale (strict)                      | `{ "texture": "regular" }`               |
+| `softLimits`  | Preferred highest level (going over lowers the score)          | `{ "oil": "low" }`                       |
+| `swaps`       | Ingredient → what to use instead                               | `{ "jaggery": "sugar-free sweetener" }`  |
+| `cookingTips` | Shown on the suggestion card                                   | `["Use less oil"]`                       |
+| `dayRules`    | Extra rules on certain days                                    | see below                                |
+| `notes`       | Anything else (for people, not used for scoring)               | `"Diabetic: no sugar"`                   |
+
+**Strict vs. soft.** `avoid` and `hardLimits` are strict: if a dish breaks one, it doesn't suit
+that person. `dislikes` and `softLimits` are soft: the dish still suits them, it just scores lower.
+
+**Swaps.** If a dish has an ingredient someone avoids, and they have a swap for it, the dish
+still suits them and the card shows a tip, e.g. *"For Dadu: use sugar-free sweetener"*.
+
+**Day rules.** Rules that only apply on some days, such as fasting or no onion-garlic. Days are
+`mon`, `tue`, `wed`, `thu`, `fri`, `sat`, `sun`:
+
+```json
+"dayRules": [ { "days": ["tue"], "avoid": ["onion", "garlic"] } ]
+```
 
 ## 2. Leftover — `data/sample-leftovers.json`
 
@@ -27,21 +84,30 @@ The app works with three kinds of information. Sample files live in [`data/`](..
 
 ## 3. Dish — `data/sample-dishes.json`
 
-| Field         | Meaning                                         | Example                       |
-|---------------|-------------------------------------------------|-------------------------------|
-| `id`          | Unique short name                               | `"lemon-rice"`                |
-| `name`        | Display name                                    | `"Lemon Rice"`                |
-| `meals`       | When it can be eaten                            | `["breakfast", "lunch"]`      |
-| `diet`        | Strictest diet it fits                          | `"veg"`                       |
-| `ingredients` | Main ingredients                                | `["rice", "lemon", "peanuts"]`|
-| `usesLeftovers` | Leftover items it can use up                  | `["rice"]`                    |
-| `minutes`     | Rough cooking time                              | `15`                          |
+| Field           | Meaning                                       | Example                        |
+|-----------------|-----------------------------------------------|--------------------------------|
+| `id`            | Unique short name                             | `"lemon-rice"`                 |
+| `name`          | Display name                                  | `"Lemon Rice"`                 |
+| `meals`         | When it can be eaten                          | `["breakfast", "lunch"]`       |
+| `diet`          | Strictest diet it fits                        | `"veg"`                        |
+| `ingredients`   | Main ingredients                              | `["rice", "lemon", "peanuts"]` |
+| `usesLeftovers` | Leftover items it can use up                  | `["rice"]`                     |
+| `minutes`       | Rough cooking time                            | `15`                           |
+| `spice`, `texture`, `oil`, `lactose`, `fermentation`, `cholesterol`, `gutLoad` | Its level on each scale | `"low"` |
+
+Ingredient and leftover names are matched exactly, so `"coconut milk"` is not `"milk"`.
 
 ## How they fit together
 
-For each meal, the suggestion engine will:
+For each meal (breakfast, lunch, dinner), the suggestion engine will:
 
-1. Drop dishes that break anyone's `diet` or `avoid` rules.
-2. Score the rest: **+** for each member it suits, **+** for favourites, **+** for leftovers used
-   (more if the `useBy` date is close), **−** for dislikes.
-3. Show the top few dishes as cards.
+1. **Check each member against each dish.** A member is *not suited* if the dish breaks their
+   diet, an `avoid` without a swap, a `hardLimit`, a `common` hard limit, or today's `dayRules`.
+2. **Drop the dish** if it doesn't suit a `high`-priority member, or suits fewer than half the family.
+3. **Score the rest** (starting values, to tune later):
+   - **+1** for each suited member, **+3** for a `high`-priority member
+   - **−0.5** per level over a soft limit (×3 for `high` priority), **−0.5** per disliked ingredient
+   - **+1** if it's someone's favourite
+   - **+2** per leftover used, **+1** more if that leftover's `useBy` is today or tomorrow
+4. **Show the top few dishes as cards**, with who it suits, who it doesn't, and any swaps or
+   cooking tips.

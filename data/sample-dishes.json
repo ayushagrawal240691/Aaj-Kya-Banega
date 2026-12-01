@@ -6,16 +6,64 @@
     "diet": "veg",
     "ingredients": ["poha", "onion", "peanuts", "potato"],
     "usesLeftovers": ["boiled potatoes"],
-    "minutes": 20
+    "minutes": 20,
+    "spice": "mild", "texture": "soft", "oil": "low", "lactose": "none",
+    "fermentation": "none", "cholesterol": "low", "gutLoad": "light"
+  },
+  {
+    "id": "vegetable-upma",
+    "name": "Vegetable Upma",
+    "meals": ["breakfast"],
+    "diet": "veg",
+    "ingredients": ["suji", "carrot", "peas", "onion"],
+    "usesLeftovers": [],
+    "minutes": 20,
+    "spice": "mild", "texture": "soft", "oil": "low", "lactose": "none",
+    "fermentation": "none", "cholesterol": "low", "gutLoad": "light"
+  },
+  {
+    "id": "idli-sambar",
+    "name": "Idli Sambar",
+    "meals": ["breakfast"],
+    "diet": "veg",
+    "ingredients": ["rice", "urad dal", "toor dal", "vegetables"],
+    "usesLeftovers": [],
+    "minutes": 30,
+    "spice": "mild", "texture": "soft", "oil": "low", "lactose": "none",
+    "fermentation": "mild", "cholesterol": "low", "gutLoad": "light"
+  },
+  {
+    "id": "moong-dal-cheela",
+    "name": "Moong Dal Cheela",
+    "meals": ["breakfast"],
+    "diet": "veg",
+    "ingredients": ["moong dal", "onion", "tomato"],
+    "usesLeftovers": [],
+    "minutes": 20,
+    "spice": "mild", "texture": "regular", "oil": "low", "lactose": "none",
+    "fermentation": "none", "cholesterol": "low", "gutLoad": "light"
+  },
+  {
+    "id": "sweet-dalia",
+    "name": "Sweet Dalia (porridge)",
+    "meals": ["breakfast"],
+    "diet": "veg",
+    "ingredients": ["broken wheat", "milk", "jaggery"],
+    "usesLeftovers": [],
+    "minutes": 20,
+    "spice": "mild", "texture": "soft", "oil": "low", "lactose": "high",
+    "fermentation": "none", "cholesterol": "low", "gutLoad": "light"
   },
   {
     "id": "aloo-paratha",
     "name": "Aloo Paratha",
     "meals": ["breakfast", "dinner"],
     "diet": "veg",
-    "ingredients": ["atta", "potato", "spices"],
+    "ingredients": ["atta", "potato", "ghee"],
     "usesLeftovers": ["boiled potatoes"],
-    "minutes": 30
+    "minutes": 30,
+    "spice": "mild", "texture": "regular", "oil": "high", "lactose": "none",
+    "fermentation": "none", "cholesterol": "medium", "gutLoad": "heavy"
   },
   {
     "id": "egg-bhurji",
@@ -24,7 +72,9 @@
     "diet": "eggetarian",
     "ingredients": ["eggs", "onion", "tomato"],
     "usesLeftovers": [],
-    "minutes": 15
+    "minutes": 15,
+    "spice": "mild", "texture": "soft", "oil": "medium", "lactose": "none",
+    "fermentation": "none", "cholesterol": "high", "gutLoad": "moderate"
   },
   {
     "id": "lemon-rice",
@@ -33,25 +83,31 @@
     "diet": "veg",
     "ingredients": ["rice", "lemon", "peanuts", "curry leaves"],
     "usesLeftovers": ["rice"],
-    "minutes": 15
+    "minutes": 15,
+    "spice": "mild", "texture": "soft", "oil": "medium", "lactose": "none",
+    "fermentation": "none", "cholesterol": "low", "gutLoad": "light"
   },
   {
     "id": "dal-paratha",
     "name": "Dal Paratha",
     "meals": ["breakfast", "lunch"],
     "diet": "veg",
-    "ingredients": ["atta", "dal", "spices"],
+    "ingredients": ["atta", "dal"],
     "usesLeftovers": ["dal"],
-    "minutes": 25
+    "minutes": 25,
+    "spice": "mild", "texture": "regular", "oil": "medium", "lactose": "none",
+    "fermentation": "none", "cholesterol": "low", "gutLoad": "moderate"
   },
   {
-    "id": "rajma-chawal",
-    "name": "Rajma Chawal",
-    "meals": ["lunch", "dinner"],
+    "id": "curd-rice",
+    "name": "Curd Rice",
+    "meals": ["lunch"],
     "diet": "veg",
-    "ingredients": ["rajma", "rice", "onion", "tomato"],
+    "ingredients": ["rice", "curd"],
     "usesLeftovers": ["rice"],
-    "minutes": 45
+    "minutes": 10,
+    "spice": "mild", "texture": "soft", "oil": "low", "lactose": "low",
+    "fermentation": "mild", "cholesterol": "low", "gutLoad": "light"
   },
   {
     "id": "khichdi",
@@ -60,15 +116,52 @@
     "diet": "jain",
     "ingredients": ["rice", "moong dal", "ghee"],
     "usesLeftovers": ["rice", "dal"],
-    "minutes": 25
+    "minutes": 25,
+    "spice": "mild", "texture": "soft", "oil": "low", "lactose": "none",
+    "fermentation": "none", "cholesterol": "low", "gutLoad": "light"
+  },
+  {
+    "id": "rajma-chawal",
+    "name": "Rajma Chawal",
+    "meals": ["lunch", "dinner"],
+    "diet": "veg",
+    "ingredients": ["rajma", "rice", "onion", "tomato"],
+    "usesLeftovers": ["rice"],
+    "minutes": 45,
+    "spice": "mild", "texture": "regular", "oil": "medium", "lactose": "none",
+    "fermentation": "none", "cholesterol": "low", "gutLoad": "heavy"
+  },
+  {
+    "id": "chicken-stew",
+    "name": "Chicken Stew",
+    "meals": ["lunch", "dinner"],
+    "diet": "non-veg",
+    "ingredients": ["chicken", "potato", "carrot", "coconut milk"],
+    "usesLeftovers": ["boiled potatoes"],
+    "minutes": 40,
+    "spice": "mild", "texture": "soft", "oil": "low", "lactose": "none",
+    "fermentation": "none", "cholesterol": "medium", "gutLoad": "light"
+  },
+  {
+    "id": "mutton-curry",
+    "name": "Mutton Curry",
+    "meals": ["lunch", "dinner"],
+    "diet": "non-veg",
+    "ingredients": ["mutton", "onion", "tomato", "spices"],
+    "usesLeftovers": [],
+    "minutes": 75,
+    "spice": "medium", "texture": "regular", "oil": "high", "lactose": "none",
+    "fermentation": "none", "cholesterol": "high", "gutLoad": "heavy"
   },
   {
     "id": "roti-noodles",
     "name": "Leftover Roti Noodles",
     "meals": ["breakfast", "dinner"],
     "diet": "veg",
-    "ingredients": ["roti", "onion", "capsicum", "sauces"],
+    "ingredients": ["roti", "onion", "capsicum", "soy sauce"],
     "usesLeftovers": ["roti"],
-    "minutes": 15
+    "minutes": 15,
+    "spice": "mild", "texture": "regular", "oil": "medium", "lactose": "none",
+    "fermentation": "mild", "cholesterol": "low", "gutLoad": "moderate"
   }
 ]
