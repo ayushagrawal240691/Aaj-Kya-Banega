@@ -14,6 +14,9 @@ export default defineConfig(({ command }) => {
   const useRealFamily = command === 'serve' && existsSync(privateFamily)
 
   return {
+    // Where the app lives on the website. GitHub Pages serves it at /Aaj-Kya-Banega/,
+    // so the deploy workflow sets BASE_PATH; on your computer it's just /.
+    base: process.env.BASE_PATH ?? '/',
     plugins: [react()],
     resolve: {
       alias: { '@family': useRealFamily ? privateFamily : sampleFamily },

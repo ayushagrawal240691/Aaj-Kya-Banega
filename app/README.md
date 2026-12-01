@@ -24,6 +24,14 @@ You need [Node.js](https://nodejs.org) (LTS). In a terminal, from this `app/` fo
 - **`npm run build`, and anything put online:** always the made-up sample family. Real health
   details never end up in a built file. This is set in `vite.config.ts`.
 
+## Going online
+
+Every push to `main` runs [.github/workflows/deploy.yml](../.github/workflows/deploy.yml) on
+GitHub: it installs the packages, runs the tests (a failing test stops it), builds the app and
+publishes it with GitHub Pages at https://ayushagrawal240691.github.io/Aaj-Kya-Banega/.
+Watch it in the repository's **Actions** tab. The online app always shows the made-up sample
+family, because `data/private/` is never in Git.
+
 ## Voice
 
 Tap **🎤 Tell me what's left** and say something like *"2 bowls of chawal, half katori dal and

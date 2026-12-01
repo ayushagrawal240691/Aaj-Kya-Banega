@@ -5,6 +5,7 @@ Aaj-Kya-Banega/
 ├── app/              The app: screens + suggestion engine (React, TypeScript, Vite)
 ├── data/             Sample data for testing (real family goes in data/private/, never in Git)
 ├── docs/             Plans and documentation (roadmap, this file)
+├── .github/          GitHub settings: workflows/deploy.yml puts the app online on every push
 ├── .gitignore        Files Git should never save (secrets, downloads, build output)
 ├── .gitattributes    Keeps line endings consistent across Windows / Mac / Linux
 └── README.md         What the app is — the first thing people see on GitHub

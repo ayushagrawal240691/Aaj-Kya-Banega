@@ -12,6 +12,7 @@
 - [ ] Add / edit family members and their preferences
 - [x] Add / remove leftovers (saved in the browser for now)
 - [x] Say (or type) what's left in one sentence, in English, Hinglish or Hindi
+- [x] Live online with GitHub Pages (sample family until sign-in exists)
 - [ ] Dish catalogue (common Indian home dishes)
 - [x] Suggestion engine: score dishes by how many members they suit and leftovers they use (with tests)
 - [x] Show breakfast / lunch / dinner suggestions

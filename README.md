@@ -11,6 +11,9 @@ what to cook for **breakfast, lunch and dinner** by looking at two things:
 Instead of cooking a different dish for every person, the app finds the options that suit
 **the most people at once**, while making good use of the leftovers.
 
+**Try it:** https://ayushagrawal240691.github.io/Aaj-Kya-Banega/
+(shows a made-up sample family; leftovers you add are saved on your own device)
+
 ## The problem
 
 Every morning someone has to answer "Aaj kya banega?". Doing that well means remembering:
