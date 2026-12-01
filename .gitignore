@@ -1,0 +1,25 @@
+# Files Git should never save in this repository.
+
+# Dependencies (re-downloaded with an install command, never committed)
+node_modules/
+.venv/
+venv/
+__pycache__/
+
+# Build output (generated from the source code)
+dist/
+build/
+
+# Secrets and local settings — NEVER commit API keys or passwords
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# Editor and OS clutter
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,20 @@
+# Project structure
+
+```
+Aaj-Kya-Banega/
+├── app/              Application code (screens + suggestion engine)
+├── data/             Data model and sample data for testing
+├── docs/             Plans and documentation (roadmap, this file)
+├── .gitignore        Files Git should never save (secrets, downloads, build output)
+├── .gitattributes    Keeps line endings consistent across Windows / Mac / Linux
+└── README.md         What the app is — the first thing people see on GitHub
+```
+
+## Why split it like this?
+
+- **app/** changes the most, so keeping it separate makes its history easy to follow.
+- **data/** lets us design and test the information first, before any screens exist.
+- **docs/** keeps decisions written down, so future-you remembers why things are the way they are.
+
+Git doesn't track empty folders, so each folder has a small README.md to keep it in the repo
+and explain what goes there.
