@@ -24,6 +24,20 @@ You need [Node.js](https://nodejs.org) (LTS). In a terminal, from this `app/` fo
 - **`npm run build`, and anything put online:** always the made-up sample family. Real health
   details never end up in a built file. This is set in `vite.config.ts`.
 
+## Sign-in and your real family
+
+With `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` set (in `app/.env.local` on your
+computer, and in the deploy workflow), the app offers **Sign in with Google**. Signed in, you
+see your family from the database and share leftovers with everyone in it; signed out, you see
+the demo. Without those settings, the app works on its own as before.
+Setup steps: [docs/SIGN_IN_SETUP.md](../docs/SIGN_IN_SETUP.md).
+
+| Path            | What it is                                                     |
+|-----------------|----------------------------------------------------------------|
+| `src/cloud/`    | Supabase connection, who's signed in, family and leftovers in the database |
+| `src/components/SignInCard.tsx`, `JoinFamily.tsx`, `AccountBar.tsx` | Sign in, join with a code, family code and sign out |
+| `../supabase/schema.sql` | Tables and the security rules that keep each family private |
+
 ## Going online
 
 Every push to `main` runs [.github/workflows/deploy.yml](../.github/workflows/deploy.yml) on

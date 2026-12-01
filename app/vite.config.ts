@@ -18,6 +18,8 @@ export default defineConfig(({ command }) => {
     // so the deploy workflow sets BASE_PATH; on your computer it's just /.
     base: process.env.BASE_PATH ?? '/',
     plugins: [react()],
+    // Lets the screen know whether it may offer "create my family from my private file".
+    define: { __HAS_REAL_FAMILY__: JSON.stringify(useRealFamily) },
     resolve: {
       alias: { '@family': useRealFamily ? privateFamily : sampleFamily },
     },

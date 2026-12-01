@@ -372,3 +372,94 @@ h2 {
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
+
+/* Sign-in and family */
+.account {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+}
+
+.account h2 {
+  margin-bottom: 0;
+}
+
+.google {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: white;
+  color: #3c4043;
+  border: 2px solid #dadce0;
+  border-radius: 999px;
+  padding: 10px 20px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.google:hover {
+  border-color: var(--accent);
+}
+
+.google-g {
+  font-weight: 800;
+  color: #4285f4;
+}
+
+.join {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.join input {
+  font: inherit;
+  letter-spacing: 0.1em;
+  padding: 10px 12px;
+  border: 2px solid #ecd9c6;
+  border-radius: 12px;
+  min-width: 220px;
+}
+
+.join input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.owner-setup {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  background: var(--bg);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.account-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.family-code code {
+  background: var(--accent-soft);
+  color: var(--text);
+  border-radius: 6px;
+  padding: 2px 8px;
+  margin: 0 6px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.note {
+  color: var(--green);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}

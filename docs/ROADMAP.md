@@ -20,7 +20,7 @@
 ## Phase 3 — Make it delightful
 - [ ] Visual, card-based UI with emojis and colours
 - [ ] "Why this dish?" explanation on each suggestion
-- [ ] Sign-in, so each user keeps their own family profiles
+- [x] Sign in with Google; families join with a family code and share leftovers (Supabase)
 - [ ] Weekly view so the same dish doesn't repeat too often
 
 ## Later ideas
