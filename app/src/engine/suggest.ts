@@ -3,7 +3,7 @@
 
 import { daysBetween } from './dates'
 import { DAYS, DIETS, SCALES } from './types'
-import type { Dish, Family, Leftover, Limits, Meal, Member, Scale } from './types'
+import type { Dish, Family, Leftover, LeftoverKind, Limits, Meal, Member, Scale } from './types'
 
 /** One suggested dish, with everything the screen needs to explain it. */
 export interface Suggestion {
@@ -61,6 +61,15 @@ export function dietAllows(memberDiet: Member['diet'], dishDiet: Dish['diet']): 
   return DIETS.indexOf(dishDiet) <= DIETS.indexOf(memberDiet)
 }
 
+/** Leftover item → its type (from data/leftover-items.json). */
+export type ItemKinds = Record<string, LeftoverKind>
+
+/** Can this dish use up this leftover? Yes if it names it, or takes any leftover of its type. */
+export function dishUsesLeftover(dish: Dish, item: string, itemKinds: ItemKinds = {}): boolean {
+  const kind = itemKinds[item]
+  return dish.usesLeftovers.includes(item) || (kind !== undefined && (dish.usesLeftoverKinds ?? []).includes(kind))
+}
+
 /** Checks one member against one dish (step 1 of the rules). */
 function checkMember(dish: Dish, member: Member, family: Family, date: Date) {
   const reasons: string[] = []
@@ -89,7 +98,13 @@ function checkMember(dish: Dish, member: Member, family: Family, date: Date) {
 }
 
 /** Scores one dish for the family on a given date. */
-export function scoreDish(dish: Dish, family: Family, leftovers: Leftover[], date: Date): Suggestion {
+export function scoreDish(
+  dish: Dish,
+  family: Family,
+  leftovers: Leftover[],
+  date: Date,
+  itemKinds: ItemKinds = {},
+): Suggestion {
   const suits: Member[] = []
   const notFor: Suggestion['notFor'] = []
   const tips: string[] = []
@@ -120,7 +135,7 @@ export function scoreDish(dish: Dish, family: Family, leftovers: Leftover[], dat
 
   // Leftovers: points for using them up, more if they need using soon. Expired ones don't count.
   const leftoversUsed = leftovers.filter(
-    (l) => dish.usesLeftovers.includes(l.item) && daysBetween(date, l.useBy) >= 0,
+    (l) => dishUsesLeftover(dish, l.item, itemKinds) && daysBetween(date, l.useBy) >= 0,
   )
   for (const leftover of leftoversUsed) {
     score += POINTS.perLeftoverUsed
@@ -138,10 +153,11 @@ export function suggest(
   leftovers: Leftover[],
   date: Date,
   top = 3,
+  itemKinds: ItemKinds = {},
 ): Suggestion[] {
   return dishes
     .filter((dish) => dish.meals.includes(meal))
-    .map((dish) => scoreDish(dish, family, leftovers, date))
+    .map((dish) => scoreDish(dish, family, leftovers, date, itemKinds))
     .filter((s) => !s.dropped)
     .sort((a, b) => b.score - a.score || a.dish.minutes - b.dish.minutes)
     .slice(0, top)

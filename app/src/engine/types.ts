@@ -58,6 +58,18 @@ export interface Family {
   members: Member[]
 }
 
+/** Types of leftover. A dish can take any leftover of a type, e.g. any vegetable. */
+export const LEFTOVER_KINDS = ['grain', 'dal', 'dairy', 'vegetable', 'protein'] as const
+export type LeftoverKind = (typeof LEFTOVER_KINDS)[number]
+
+/** One entry in data/leftover-items.json: a leftover, its type and the names people use for it. */
+export interface LeftoverItem {
+  item: string
+  emoji: string
+  kind: LeftoverKind
+  names: string[]
+}
+
 export interface Leftover {
   item: string
   quantity: string
@@ -72,5 +84,7 @@ export type Dish = {
   diet: Diet
   ingredients: string[]
   usesLeftovers: string[]
+  /** Types of leftover it can take, e.g. ['vegetable'] for a pulao that takes any leftover vegetable */
+  usesLeftoverKinds?: LeftoverKind[]
   minutes: number
 } & { [S in Scale]: Level<S> }

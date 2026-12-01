@@ -2,6 +2,8 @@
 // into a list of leftovers. Works for English, Hinglish and Hindi (Devanagari).
 // No AI or internet needed: it looks for known words. See parseLeftovers.test.ts for examples.
 
+import { LEFTOVER_ITEMS } from '../leftoverItems'
+
 export interface HeardLeftover {
   item: string
   quantity: string
@@ -9,19 +11,6 @@ export interface HeardLeftover {
   useByDays: number
   /** True if at least one dish knows how to use this item */
   known: boolean
-}
-
-/** Different ways people say each leftover. The first name is the one the dishes use. */
-export const SYNONYMS: Record<string, string[]> = {
-  rice: ['rice', 'chawal', 'chaawal', 'chaval', 'chawel', 'bhaat', 'चावल', 'भात'],
-  dal: ['dal', 'daal', 'dhal', 'lentils', 'दाल'],
-  'boiled potatoes': [
-    'boiled potatoes', 'boiled potato', 'potatoes', 'potato', 'aloo', 'alu', 'उबले आलू', 'आलू',
-  ],
-  roti: [
-    'rotis', 'roti', 'chapatis', 'chapati', 'chapattis', 'chapatti', 'phulkas', 'phulka',
-    'रोटियां', 'रोटियाँ', 'रोटी',
-  ],
 }
 
 const NUMBERS: Record<string, string> = {
@@ -65,10 +54,10 @@ const USE_BY: [RegExp, (m: RegExpMatchArray) => number][] = [
   [/ (?:today|tonight|aaj|आज) /, () => 0],
 ]
 
-// Longest names first, so "boiled potatoes" wins over "potatoes".
-const ALL_NAMES = Object.entries(SYNONYMS)
-  .flatMap(([item, names]) => names.map((name) => ({ item, name })))
-  .sort((a, b) => b.name.length - a.name.length)
+// Every name from data/leftover-items.json, longest first, so "boiled potatoes" wins over "potatoes".
+const ALL_NAMES = LEFTOVER_ITEMS.flatMap(({ item, names }) => names.map((name) => ({ item, name }))).sort(
+  (a, b) => b.name.length - a.name.length,
+)
 
 /** Splits a sentence into parts, one per leftover (roughly): at commas, "and", "aur", "और"... */
 function splitParts(text: string): string[] {

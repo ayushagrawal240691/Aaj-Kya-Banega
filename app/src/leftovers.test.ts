@@ -39,6 +39,11 @@ describe('adding and removing', () => {
     expect(updated).toEqual([{ item: 'rice', quantity: '1 bowl', useBy: '2027-01-02' }])
   })
 
+  it('uses the name the dishes use', () => {
+    expect(addLeftover([], { item: 'Dahi', quantity: '', useBy: '2027-01-01' })[0].item).toBe('curd')
+    expect(addLeftover([], { item: ' chawal ', quantity: '', useBy: '2027-01-01' })[0].item).toBe('rice')
+  })
+
   it('ignores an empty name', () => {
     expect(addLeftover([rice], { item: '  ', quantity: '', useBy: '2027-01-01' })).toEqual([rice])
   })
@@ -49,9 +54,12 @@ describe('adding and removing', () => {
 })
 
 describe('usableLeftovers', () => {
-  it('lists each leftover the dishes can use, once, A to Z', () => {
+  it('lists each leftover the dishes can use, by name or by type, once', () => {
     const dishes = [{ usesLeftovers: ['roti', 'dal'] }, { usesLeftovers: ['dal'] }] as Dish[]
-    expect(usableLeftovers(dishes)).toEqual(['dal', 'roti'])
+    expect(usableLeftovers(dishes)).toEqual(['roti', 'dal'])
+    const anyVegetable = [{ usesLeftovers: [], usesLeftoverKinds: ['vegetable'] }] as unknown as Dish[]
+    expect(usableLeftovers(anyVegetable)).toContain('beans')
+    expect(usableLeftovers(anyVegetable)).not.toContain('curd')
   })
 })
 

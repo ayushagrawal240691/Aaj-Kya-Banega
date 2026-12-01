@@ -4,8 +4,10 @@ Sample data, following the shape described in [docs/DATA_MODEL.md](../docs/DATA_
 
 - `sample-family.json`: a **made-up** family (the Sharmas) that tests every kind of rule
 - `sample-leftovers.json`: example leftovers for the tests (in the app, you add your own)
-- `sample-dishes.json`: a small catalogue of dishes, each rated on spice, texture, oil, lactose,
-  fermentation, cholesterol and how heavy it is on the gut
+- `sample-dishes.json`: the dish catalogue (42 dishes), each rated on spice, texture, oil, lactose,
+  fermentation, cholesterol and how heavy it is on the gut, with the leftovers it uses up
+- `leftover-items.json`: every leftover the app knows, its type and the names people use for it
+  (dahi → curd, chawal → rice)
 
 ## Your real family stays private
 
