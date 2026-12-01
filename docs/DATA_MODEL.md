@@ -109,5 +109,9 @@ For each meal (breakfast, lunch, dinner), the suggestion engine will:
    - **−0.5** per level over a soft limit (×3 for `high` priority), **−0.5** per disliked ingredient
    - **+1** if it's someone's favourite
    - **+2** per leftover used, **+1** more if that leftover's `useBy` is today or tomorrow
+     (leftovers past their `useBy` date are ignored)
 4. **Show the top few dishes as cards**, with who it suits, who it doesn't, and any swaps or
-   cooking tips.
+   cooking tips. If two dishes score the same, the quicker one comes first.
+
+The engine lives in [`app/src/engine/suggest.ts`](../app/src/engine/suggest.ts), and the
+scoring numbers are in `POINTS` at the top of that file.
