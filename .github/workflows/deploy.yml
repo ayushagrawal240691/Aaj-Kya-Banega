@@ -36,6 +36,10 @@ jobs:
       - run: npm run build
         env:
           BASE_PATH: /Aaj-Kya-Banega/
+          # Supabase (sign-in + database). Both values are public by design: the
+          # security rules in supabase/schema.sql are what keep each family private.
+          VITE_SUPABASE_URL: https://tffuanvqfqwlrycgpzwn.supabase.co
+          VITE_SUPABASE_PUBLISHABLE_KEY: sb_publishable_Od0RWFe5zZ7chRQ9p5OHRA_XDXboPUm
       - uses: actions/upload-pages-artifact@v4
         with:
           path: app/dist
