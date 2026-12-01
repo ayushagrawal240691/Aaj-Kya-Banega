@@ -24,6 +24,15 @@ You need [Node.js](https://nodejs.org) (LTS). In a terminal, from this `app/` fo
 - **`npm run build`, and anything put online:** always the made-up sample family. Real health
   details never end up in a built file. This is set in `vite.config.ts`.
 
+## Voice
+
+Tap **🎤 Tell me what's left** and say something like *"2 bowls of chawal, half katori dal and
+5 rotis, use the rice today"*. Speech is turned into text by the browser's built-in speech
+recognition: free, but it works in Chrome, Edge and Safari (not Firefox), and Chrome and Edge
+send the audio to Google / Microsoft to do it. The text is then read by `parseLeftovers.ts` on
+your device, and you check what it understood before anything is added. You can also type the
+same sentence instead of speaking.
+
 ## What's in here
 
 | Path              | What it is                                                   |
@@ -33,6 +42,7 @@ You need [Node.js](https://nodejs.org) (LTS). In a terminal, from this `app/` fo
 | `src/App.tsx`     | The home screen: family, leftovers, and suggestions per meal |
 | `src/components/` | Pieces of the screen: `DishCard.tsx`, `LeftoversPanel.tsx`   |
 | `src/leftovers.ts` | Add/remove leftovers and save them in the browser            |
+| `src/voice/`      | Voice: `useSpeech.ts` (speech to text) and `parseLeftovers.ts` (sentence to leftovers) |
 | `src/engine/`     | The suggestion engine (`suggest.ts`), data types and tests   |
 | `src/data.ts`     | Loads the family, dishes and leftovers from `../data/`       |
 | `package.json`    | The app's name, commands and the packages it uses            |

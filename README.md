@@ -39,7 +39,8 @@ That's a lot to juggle, and the easy fallback is cooking 2–3 separate things, 
   (veg, Jain, eggetarian, non-veg), things they must avoid, health needs (like low oil, low
   lactose or soft food), dislikes and favourites. Mark whose needs come first.
   Family details are private: they never go in this public repository.
-- **Leftovers tracker** — quickly add what's left from yesterday or what's in the fridge.
+- **Leftovers tracker** — quickly add what's left from yesterday or what's in the fridge, or just
+  say it: *"2 bowls of chawal, half katori dal and 5 rotis"* (English, Hinglish or Hindi).
 - **Daily suggestions** — common options for breakfast, lunch and dinner, with a clear
   "suits everyone" score.
 - **Visual, playful UI** — big cards, emojis, minimal typing.

@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import type { Dish, Leftover } from '../engine/types'
 import { addLeftover, dateInDays, daysUntil, removeLeftover, usableLeftovers } from '../leftovers'
+import { VoiceLeftovers } from './VoiceLeftovers'
 
 const EMOJI: Record<string, string> = {
   rice: '🍚',
@@ -84,7 +85,14 @@ export function LeftoversPanel({ leftovers, onChange, dishes, today }: Props) {
         </ul>
       )}
 
+      <VoiceLeftovers
+        knownItems={known}
+        today={today}
+        onAdd={(heard) => onChange(heard.reduce((list, l) => addLeftover(list, l), leftovers))}
+      />
+
       <form className="add-leftover" onSubmit={add}>
+        <p className="or">or add one at a time</p>
         {quickPicks.length > 0 && (
           <div className="quick-picks">
             <span className="label">Quick add:</span>

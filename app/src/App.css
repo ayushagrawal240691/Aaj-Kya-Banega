@@ -287,3 +287,88 @@ h2 {
   text-decoration: underline;
   cursor: pointer;
 }
+
+/* Voice: say or type what's left */
+.voice {
+  display: grid;
+  gap: 10px;
+}
+
+.voice-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.mic {
+  background: linear-gradient(135deg, #ff922b, #e8590c);
+  color: white;
+  border: none;
+  border-radius: 999px;
+  padding: 14px 22px;
+  font: inherit;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+}
+
+.mic.listening {
+  background: var(--red);
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(201 42 42 / 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 12px rgb(201 42 42 / 0);
+  }
+}
+
+.voice select,
+.voice textarea {
+  font: inherit;
+  padding: 10px 12px;
+  border: 2px solid #ecd9c6;
+  border-radius: 12px;
+  background: white;
+}
+
+.voice textarea {
+  resize: vertical;
+}
+
+.voice textarea:focus,
+.voice select:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.heard {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+  background: var(--bg);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.chip.unknown {
+  background: #fff3bf;
+}
+
+.error {
+  color: var(--red);
+  font-size: 0.9rem;
+}
+
+.or {
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
