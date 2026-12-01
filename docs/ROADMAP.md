@@ -6,7 +6,7 @@
 - [x] Data model for family members, leftovers and dishes
 - [x] Health needs, strict vs. soft rules, swaps and day rules in the data model
 - [x] Keep real family data private (git-ignored `data/private/`)
-- [ ] Pick the tech stack for the app
+- [x] Pick the tech stack: React + TypeScript + Vite, tested with Vitest
 
 ## Phase 2 — Core app (MVP)
 - [ ] Add / edit family members and their preferences
