@@ -4,20 +4,37 @@ import { AccountBar } from './components/AccountBar'
 import { JoinFamily } from './components/JoinFamily'
 import { Planner } from './components/Planner'
 import { SignInCard } from './components/SignInCard'
-import { errorText, fetchLeftovers, loadMyHousehold, saveLeftoverChanges } from './cloud/households'
+import {
+  errorText, fetchHistory, fetchLeftovers, loadMyHousehold, saveLeftoverChanges, saveMealChoice,
+} from './cloud/households'
 import type { Household } from './cloud/households'
 import { supabase } from './cloud/supabase'
 import { useSession } from './cloud/useSession'
 import { family as localFamily } from './data'
-import { loadLeftovers, saveLeftovers } from './leftovers'
-import type { Leftover } from './engine/types'
+import { isoDate } from './engine/dates'
+import type { Leftover, Meal } from './engine/types'
+import type { MealLogEntry } from './engine/variety'
+import { chooseMeal, HISTORY_DAYS, loadHistory, recentOnly, saveHistory } from './history'
+import { dateInDays, loadLeftovers, saveLeftovers } from './leftovers'
 import './App.css'
 
-/** Not signed in: the family from data/ (the made-up one online) and leftovers saved in this browser. */
+/** Not signed in: the family from data/ (the made-up one online); leftovers and meals saved in this browser. */
 function LocalPlanner({ today }: { today: Date }) {
   const [leftovers, setLeftovers] = useState(() => loadLeftovers(localStorage))
+  const [history, setHistory] = useState(() => recentOnly(loadHistory(localStorage), today))
   useEffect(() => saveLeftovers(localStorage, leftovers), [leftovers])
-  return <Planner family={localFamily} leftovers={leftovers} onLeftoversChange={setLeftovers} today={today} />
+  useEffect(() => saveHistory(localStorage, history), [history])
+
+  return (
+    <Planner
+      family={localFamily}
+      leftovers={leftovers}
+      onLeftoversChange={setLeftovers}
+      history={history}
+      onChooseMeal={(meal, dishId) => setHistory(chooseMeal(history, isoDate(today), meal, dishId))}
+      today={today}
+    />
+  )
 }
 
 /** Signed in: your family and its shared leftovers, from the database. */
@@ -25,6 +42,7 @@ function CloudPlanner({ session, today }: { session: Session; today: Date }) {
   // undefined = still loading, null = not in a family yet
   const [household, setHousehold] = useState<Household | null | undefined>(undefined)
   const [leftovers, setLeftovers] = useState<Leftover[]>([])
+  const [history, setHistory] = useState<MealLogEntry[]>([])
   const [error, setError] = useState<string | null>(null)
   const userId = session.user.id
 
@@ -36,20 +54,23 @@ function CloudPlanner({ session, today }: { session: Session; today: Date }) {
 
   useEffect(loadHousehold, [loadHousehold])
 
-  const refreshLeftovers = useCallback(() => {
+  const refresh = useCallback(() => {
     if (!household) return
     fetchLeftovers(household.id)
       .then(setLeftovers)
       .catch((e) => setError(errorText(e)))
-  }, [household])
+    fetchHistory(household.id, dateInDays(today, 1 - HISTORY_DAYS))
+      .then(setHistory)
+      .catch((e) => setError(`Meal history: ${errorText(e)}`))
+  }, [household, today])
 
-  // Load leftovers, and again whenever you come back to the app, to pick up what others added.
+  // Load leftovers and meals, and again whenever you come back to the app, to pick up what others changed.
   useEffect(() => {
-    refreshLeftovers()
-    const onVisible = () => document.visibilityState === 'visible' && refreshLeftovers()
+    refresh()
+    const onVisible = () => document.visibilityState === 'visible' && refresh()
     document.addEventListener('visibilitychange', onVisible)
     return () => document.removeEventListener('visibilitychange', onVisible)
-  }, [refreshLeftovers])
+  }, [refresh])
 
   function changeLeftovers(next: Leftover[]) {
     if (!household) return
@@ -57,7 +78,17 @@ function CloudPlanner({ session, today }: { session: Session; today: Date }) {
     setLeftovers(next) // show the change straight away...
     saveLeftoverChanges(household.id, before, next).catch((e) => {
       setError(`Couldn't save: ${errorText(e)}`) // ...and put it back if saving failed
-      refreshLeftovers()
+      refresh()
+    })
+  }
+
+  function chooseTodaysMeal(meal: Meal, dishId: string | null) {
+    if (!household) return
+    const date = isoDate(today)
+    setHistory(chooseMeal(history, date, meal, dishId))
+    saveMealChoice(household.id, date, meal, dishId).catch((e) => {
+      setError(`Couldn't save: ${errorText(e)}`)
+      refresh()
     })
   }
 
@@ -68,7 +99,14 @@ function CloudPlanner({ session, today }: { session: Session; today: Date }) {
       {household === undefined && !error && <p className="empty">Loading your family…</p>}
       {household === null && <JoinFamily onDone={loadHousehold} />}
       {household && (
-        <Planner family={household.family} leftovers={leftovers} onLeftoversChange={changeLeftovers} today={today} />
+        <Planner
+          family={household.family}
+          leftovers={leftovers}
+          onLeftoversChange={changeLeftovers}
+          history={history}
+          onChooseMeal={chooseTodaysMeal}
+          today={today}
+        />
       )}
     </>
   )

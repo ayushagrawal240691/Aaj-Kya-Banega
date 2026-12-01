@@ -1,20 +1,32 @@
-import type { Suggestion } from '../engine/suggest'
-import type { Member } from '../engine/types'
+import type { Member, Meal } from '../engine/types'
+import type { PlannedSuggestion } from '../engine/variety'
 
 interface Props {
-  suggestion: Suggestion
+  suggestion: PlannedSuggestion
   rank: number
   familySize: number
+  /** Choose this dish for the meal, or (with null) undo the choice */
+  onChoose: (dishId: string | null) => void
 }
 
-/** One suggested dish: who it suits, which leftovers it uses, and tips. */
-export function DishCard({ suggestion, rank, familySize }: Props) {
-  const { dish, suits, notFor, leftoversUsed, tips } = suggestion
+const MEAL_NAMES: Record<Meal, string> = { breakfast: 'breakfast', lunch: 'lunch', dinner: 'dinner' }
+
+function lastCookedText(daysAgo: number): string {
+  return daysAgo === 1 ? '🔁 Had it yesterday' : `🔁 Had it ${daysAgo} days ago`
+}
+
+/** One suggested dish: who it suits, which leftovers it uses, tips, and "Cook this". */
+export function DishCard({ suggestion, rank, familySize, onChoose }: Props) {
+  const { dish, suits, notFor, leftoversUsed, tips, chosen, lastCookedDaysAgo, alsoToday } = suggestion
   const everyone = suits.length === familySize
 
   return (
-    <article className={`dish-card ${rank === 1 ? 'top-pick' : ''}`}>
-      {rank === 1 && <span className="badge">⭐ Top pick</span>}
+    <article className={`dish-card ${chosen ? 'chosen' : rank === 1 ? 'top-pick' : ''}`}>
+      {chosen ? (
+        <span className="badge chosen-badge">✅ Cooking this</span>
+      ) : (
+        rank === 1 && <span className="badge">⭐ Top pick</span>
+      )}
       <h3>{dish.name}</h3>
       <p className="meta">⏱️ {dish.minutes} min</p>
 
@@ -33,6 +45,14 @@ export function DishCard({ suggestion, rank, familySize }: Props) {
         <p className="leftovers-used">♻️ Uses up {leftoversUsed.map((l) => l.item).join(', ')}</p>
       )}
 
+      {(lastCookedDaysAgo || alsoToday) && (
+        <p className="variety">
+          {lastCookedDaysAgo && lastCookedText(lastCookedDaysAgo)}
+          {lastCookedDaysAgo && alsoToday && ' · '}
+          {alsoToday && `🍽️ Already today's ${MEAL_NAMES[alsoToday]}`}
+        </p>
+      )}
+
       {tips.length > 0 && (
         <ul className="tips">
           {tips.map((tip) => (
@@ -49,6 +69,16 @@ export function DishCard({ suggestion, rank, familySize }: Props) {
             </li>
           ))}
         </ul>
+      )}
+
+      {chosen ? (
+        <button type="button" className="link" onClick={() => onChoose(null)}>
+          Undo
+        </button>
+      ) : (
+        <button type="button" className="cook" onClick={() => onChoose(dish.id)}>
+          🍳 Cook this
+        </button>
       )}
     </article>
   )

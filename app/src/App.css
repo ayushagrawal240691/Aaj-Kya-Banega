@@ -463,3 +463,88 @@ button:disabled {
   opacity: 0.6;
   cursor: wait;
 }
+
+/* Cook this, variety notes and the week */
+.cook {
+  justify-self: start;
+  margin-top: 4px;
+  background: white;
+  color: var(--accent);
+  border: 2px solid var(--accent);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cook:hover {
+  background: var(--accent);
+  color: white;
+}
+
+.dish-card.chosen {
+  border-color: var(--green);
+  background: #f4fbf5;
+}
+
+.chosen-badge {
+  background: var(--green);
+}
+
+.dish-card .link {
+  justify-self: start;
+}
+
+.variety {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.panel-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.week table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.week th,
+.week td {
+  text-align: left;
+  padding: 8px 6px;
+  border-bottom: 1px solid #f1e4d6;
+}
+
+.week thead th {
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.week tbody th {
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.week tr.today {
+  background: var(--accent-soft);
+}
+
+.week .none {
+  color: #d6c4b3;
+}
+
+@media (max-width: 520px) {
+  .week th,
+  .week td {
+    padding: 6px 3px;
+    font-size: 0.85rem;
+  }
+}
