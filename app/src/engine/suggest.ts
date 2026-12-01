@@ -1,6 +1,7 @@
 // The suggestion engine: given a family, dishes and leftovers, which dishes should we cook?
 // The rules are explained in docs/DATA_MODEL.md ("How they fit together").
 
+import { daysBetween } from './dates'
 import { DAYS, DIETS, SCALES } from './types'
 import type { Dish, Family, Leftover, Limits, Meal, Member, Scale } from './types'
 
@@ -58,17 +59,6 @@ export function overLimits(dish: Dish, limits: Limits): { scale: Scale; by: numb
 /** A person can eat a dish if its diet is the same as theirs or stricter. */
 export function dietAllows(memberDiet: Member['diet'], dishDiet: Dish['diet']): boolean {
   return DIETS.indexOf(dishDiet) <= DIETS.indexOf(memberDiet)
-}
-
-/** Parses YYYY-MM-DD as a local date at midnight. */
-function parseDate(text: string): Date {
-  const [y, m, d] = text.split('-').map(Number)
-  return new Date(y, m - 1, d)
-}
-
-function daysBetween(from: Date, to: Date): number {
-  const start = new Date(from.getFullYear(), from.getMonth(), from.getDate())
-  return Math.round((to.getTime() - start.getTime()) / 86_400_000)
 }
 
 /** Checks one member against one dish (step 1 of the rules). */
@@ -130,11 +120,11 @@ export function scoreDish(dish: Dish, family: Family, leftovers: Leftover[], dat
 
   // Leftovers: points for using them up, more if they need using soon. Expired ones don't count.
   const leftoversUsed = leftovers.filter(
-    (l) => dish.usesLeftovers.includes(l.item) && daysBetween(date, parseDate(l.useBy)) >= 0,
+    (l) => dish.usesLeftovers.includes(l.item) && daysBetween(date, l.useBy) >= 0,
   )
   for (const leftover of leftoversUsed) {
     score += POINTS.perLeftoverUsed
-    if (daysBetween(date, parseDate(leftover.useBy)) <= 1) score += POINTS.leftoverUseSoon
+    if (daysBetween(date, leftover.useBy) <= 1) score += POINTS.leftoverUseSoon
   }
 
   return { dish, score, suits, notFor, leftoversUsed, tips, dropped }

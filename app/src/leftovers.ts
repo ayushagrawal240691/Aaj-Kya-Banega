@@ -1,20 +1,17 @@
 // Helpers for the leftovers list: add, remove, dates, and saving in the browser.
 // They don't touch the screen, so they're easy to test (see leftovers.test.ts).
 
+import { daysBetween, isoDate } from './engine/dates'
 import type { Dish, Leftover } from './engine/types'
 
-/** Today + some days, as YYYY-MM-DD in local time (toISOString would use UTC and can be a day off). */
+/** Today + some days, as YYYY-MM-DD in local time. */
 export function dateInDays(today: Date, days: number): string {
-  const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() + days)
-  const pad = (n: number) => String(n).padStart(2, '0')
-  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
+  return isoDate(new Date(today.getFullYear(), today.getMonth(), today.getDate() + days))
 }
 
 /** Whole days from today until a YYYY-MM-DD date (negative = past). */
 export function daysUntil(useBy: string, today: Date): number {
-  const [y, m, d] = useBy.split('-').map(Number)
-  const start = new Date(today.getFullYear(), today.getMonth(), today.getDate())
-  return Math.round((new Date(y, m - 1, d).getTime() - start.getTime()) / 86_400_000)
+  return daysBetween(today, useBy)
 }
 
 /** Adds a leftover. If the item is already there, it's replaced instead of added twice. */
