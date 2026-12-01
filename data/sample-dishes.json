@@ -1,0 +1,74 @@
+[
+  {
+    "id": "poha",
+    "name": "Poha",
+    "meals": ["breakfast"],
+    "diet": "veg",
+    "ingredients": ["poha", "onion", "peanuts", "potato"],
+    "usesLeftovers": ["boiled potatoes"],
+    "minutes": 20
+  },
+  {
+    "id": "aloo-paratha",
+    "name": "Aloo Paratha",
+    "meals": ["breakfast", "dinner"],
+    "diet": "veg",
+    "ingredients": ["atta", "potato", "spices"],
+    "usesLeftovers": ["boiled potatoes"],
+    "minutes": 30
+  },
+  {
+    "id": "egg-bhurji",
+    "name": "Egg Bhurji",
+    "meals": ["breakfast", "dinner"],
+    "diet": "eggetarian",
+    "ingredients": ["eggs", "onion", "tomato"],
+    "usesLeftovers": [],
+    "minutes": 15
+  },
+  {
+    "id": "lemon-rice",
+    "name": "Lemon Rice",
+    "meals": ["breakfast", "lunch"],
+    "diet": "veg",
+    "ingredients": ["rice", "lemon", "peanuts", "curry leaves"],
+    "usesLeftovers": ["rice"],
+    "minutes": 15
+  },
+  {
+    "id": "dal-paratha",
+    "name": "Dal Paratha",
+    "meals": ["breakfast", "lunch"],
+    "diet": "veg",
+    "ingredients": ["atta", "dal", "spices"],
+    "usesLeftovers": ["dal"],
+    "minutes": 25
+  },
+  {
+    "id": "rajma-chawal",
+    "name": "Rajma Chawal",
+    "meals": ["lunch", "dinner"],
+    "diet": "veg",
+    "ingredients": ["rajma", "rice", "onion", "tomato"],
+    "usesLeftovers": ["rice"],
+    "minutes": 45
+  },
+  {
+    "id": "khichdi",
+    "name": "Khichdi",
+    "meals": ["lunch", "dinner"],
+    "diet": "jain",
+    "ingredients": ["rice", "moong dal", "ghee"],
+    "usesLeftovers": ["rice", "dal"],
+    "minutes": 25
+  },
+  {
+    "id": "roti-noodles",
+    "name": "Leftover Roti Noodles",
+    "meals": ["breakfast", "dinner"],
+    "diet": "veg",
+    "ingredients": ["roti", "onion", "capsicum", "sauces"],
+    "usesLeftovers": ["roti"],
+    "minutes": 15
+  }
+]

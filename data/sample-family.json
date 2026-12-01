@@ -1,0 +1,42 @@
+[
+  {
+    "id": "papa",
+    "name": "Papa",
+    "emoji": "👨",
+    "diet": "veg",
+    "avoid": [],
+    "dislikes": ["lauki"],
+    "favourites": ["rajma-chawal"],
+    "notes": "No onion-garlic on Tuesdays"
+  },
+  {
+    "id": "mummy",
+    "name": "Mummy",
+    "emoji": "👩",
+    "diet": "veg",
+    "avoid": [],
+    "dislikes": [],
+    "favourites": ["poha"],
+    "notes": ""
+  },
+  {
+    "id": "dadi",
+    "name": "Dadi",
+    "emoji": "👵",
+    "diet": "veg",
+    "avoid": ["sugar"],
+    "dislikes": ["very spicy food"],
+    "favourites": ["khichdi"],
+    "notes": "Low sugar, soft food preferred"
+  },
+  {
+    "id": "chintu",
+    "name": "Chintu",
+    "emoji": "👦",
+    "diet": "eggetarian",
+    "avoid": ["peanuts"],
+    "dislikes": ["karela", "lauki"],
+    "favourites": ["egg-bhurji", "aloo-paratha"],
+    "notes": "Peanut allergy"
+  }
+]

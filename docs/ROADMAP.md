@@ -3,7 +3,7 @@
 ## Phase 1 — Foundation (now)
 - [x] Project vision and README
 - [x] Folder structure
-- [ ] Data model for family members, leftovers and dishes
+- [x] Data model for family members, leftovers and dishes
 - [ ] Pick the tech stack for the app
 
 ## Phase 2 — Core app (MVP)
