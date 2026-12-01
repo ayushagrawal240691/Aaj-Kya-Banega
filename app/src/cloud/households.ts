@@ -1,7 +1,8 @@
 // Reading and writing your family and its leftovers in the database.
 // The database's security rules (supabase/schema.sql) make sure you only ever get your own family.
 
-import type { Family, Leftover } from '../engine/types'
+import type { Family, Leftover, Meal } from '../engine/types'
+import type { MealLogEntry } from '../engine/variety'
 import { supabase } from './supabase'
 
 export interface Household {
@@ -112,4 +113,32 @@ export async function saveLeftoverChanges(householdId: string, before: Leftover[
     const { error } = await db().from('leftovers').delete().eq('household_id', householdId).in('item', removed)
     if (error) throw error
   }
+}
+
+// ---- Meal history (supabase/002_meal_history.sql) ----
+
+interface MealRow {
+  date: string
+  meal: Meal
+  dish_id: string
+}
+
+/** Meals chosen on or after `since` (YYYY-MM-DD). */
+export async function fetchHistory(householdId: string, since: string): Promise<MealLogEntry[]> {
+  const { data, error } = await db()
+    .from('meal_log')
+    .select('date, meal, dish_id')
+    .eq('household_id', householdId)
+    .gte('date', since)
+  if (error) throw error
+  return (data as MealRow[]).map((r) => ({ date: r.date, meal: r.meal, dishId: r.dish_id }))
+}
+
+/** Sets (or, with dishId null, clears) the dish chosen for one meal on one day. */
+export async function saveMealChoice(householdId: string, date: string, meal: Meal, dishId: string | null) {
+  const query = db().from('meal_log')
+  const { error } = dishId
+    ? await query.upsert({ household_id: householdId, date, meal, dish_id: dishId }, { onConflict: 'household_id,date,meal' })
+    : await query.delete().eq('household_id', householdId).eq('date', date).eq('meal', meal)
+  if (error) throw error
 }
