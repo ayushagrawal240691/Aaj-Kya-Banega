@@ -13,7 +13,7 @@
 - [ ] Add / remove leftovers
 - [ ] Dish catalogue (common Indian home dishes)
 - [x] Suggestion engine: score dishes by how many members they suit and leftovers they use (with tests)
-- [ ] Show breakfast / lunch / dinner suggestions
+- [x] Show breakfast / lunch / dinner suggestions
 
 ## Phase 3 — Make it delightful
 - [ ] Visual, card-based UI with emojis and colours

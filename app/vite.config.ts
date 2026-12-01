@@ -1,7 +1,24 @@
+import { existsSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
+const sampleFamily = fileURLToPath(new URL('../data/sample-family.json', import.meta.url))
+const privateFamily = fileURLToPath(new URL('../data/private/my-family.json', import.meta.url))
+
 // https://vite.dev/config/
-export default defineConfig({
-  plugins: [react()],
+export default defineConfig(({ command }) => {
+  // Your real family (data/private/, never saved by Git) is only used by `npm run dev`
+  // on your own computer. Builds (`npm run build`, and anything put online) always use
+  // the made-up sample family, so real health details can't end up in a built file.
+  const useRealFamily = command === 'serve' && existsSync(privateFamily)
+
+  return {
+    plugins: [react()],
+    resolve: {
+      alias: { '@family': useRealFamily ? privateFamily : sampleFamily },
+    },
+    // The data files live in ../data, outside app/, so let the dev server read them.
+    server: { fs: { allow: ['..'] } },
+  }
 })

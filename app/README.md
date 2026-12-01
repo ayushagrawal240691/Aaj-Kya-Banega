@@ -18,13 +18,22 @@ You need [Node.js](https://nodejs.org) (LTS). In a terminal, from this `app/` fo
 | `npm run build`    | Checks the types and builds the final app into `dist/`          |
 | `npm run lint`     | Looks for common code mistakes                                  |
 
+## Whose family do you see?
+
+- **`npm run dev` on your computer:** your real family, if `data/private/my-family.json` exists.
+- **`npm run build`, and anything put online:** always the made-up sample family. Real health
+  details never end up in a built file. This is set in `vite.config.ts`.
+
 ## What's in here
 
 | Path              | What it is                                                   |
 |-------------------|--------------------------------------------------------------|
 | `index.html`      | The single page the app loads into                           |
 | `src/main.tsx`    | Starting point: puts the app on the page                     |
-| `src/App.tsx`     | The main screen                                              |
+| `src/App.tsx`     | The home screen: family, leftovers, and suggestions per meal |
+| `src/components/` | Pieces of the screen, like `DishCard.tsx`                    |
+| `src/engine/`     | The suggestion engine (`suggest.ts`), data types and tests   |
+| `src/data.ts`     | Loads the family, dishes and leftovers from `../data/`       |
 | `package.json`    | The app's name, commands and the packages it uses            |
 | `package-lock.json` | Exact package versions, so every computer installs the same |
 | `vite.config.ts`  | Vite settings                                                |

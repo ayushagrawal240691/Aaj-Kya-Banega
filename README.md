@@ -52,6 +52,19 @@ See [docs/ROADMAP.md](docs/ROADMAP.md).
 
 See [docs/PROJECT_STRUCTURE.md](docs/PROJECT_STRUCTURE.md).
 
+## Run it
+
+You need [Node.js](https://nodejs.org) (LTS). Then:
+
+```
+cd app
+npm install
+npm run dev
+```
+
+Open http://localhost:5173. More commands are in [app/README.md](app/README.md).
+
 ## Status
 
-🚧 Early stage — setting up the foundation.
+🚧 Early stage: the home screen shows today's suggestions from sample data. Next up is adding
+and editing family members and leftovers in the app.

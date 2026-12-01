@@ -2,8 +2,8 @@
 
 ```
 Aaj-Kya-Banega/
-├── app/              Application code (screens + suggestion engine)
-├── data/             Data model and sample data for testing
+├── app/              The app: screens + suggestion engine (React, TypeScript, Vite)
+├── data/             Sample data for testing (real family goes in data/private/, never in Git)
 ├── docs/             Plans and documentation (roadmap, this file)
 ├── .gitignore        Files Git should never save (secrets, downloads, build output)
 ├── .gitattributes    Keeps line endings consistent across Windows / Mac / Linux
