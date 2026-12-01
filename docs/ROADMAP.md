@@ -1,0 +1,25 @@
+# Roadmap
+
+## Phase 1 — Foundation (now)
+- [x] Project vision and README
+- [ ] Folder structure
+- [ ] Data model for family members, leftovers and dishes
+- [ ] Pick the tech stack for the app
+
+## Phase 2 — Core app (MVP)
+- [ ] Add / edit family members and their preferences
+- [ ] Add / remove leftovers
+- [ ] Dish catalogue (common Indian home dishes)
+- [ ] Suggestion engine: score dishes by how many members they suit and leftovers they use
+- [ ] Show breakfast / lunch / dinner suggestions
+
+## Phase 3 — Make it delightful
+- [ ] Visual, card-based UI with emojis and colours
+- [ ] "Why this dish?" explanation on each suggestion
+- [ ] Weekly view so the same dish doesn't repeat too often
+
+## Later ideas
+- [ ] Fasting days and festivals (e.g. Navratri, Ekadashi)
+- [ ] Grocery list from the chosen meals
+- [ ] AI-powered suggestions for new dishes
+- [ ] Share the day's plan on WhatsApp
