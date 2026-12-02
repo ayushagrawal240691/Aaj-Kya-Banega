@@ -44,7 +44,7 @@ That's a lot to juggle, and the easy fallback is cooking 2–3 separate things, 
   Family details are private: they never go in this public repository.
 - **Leftovers tracker** — quickly add what's left from yesterday or what's in the fridge, or just
   say it: *"2 bowls of chawal, half katori dal and 5 rotis"* (English, Hinglish or Hindi).
-- **Photo of leftovers (AI)** — snap the bowls on the counter and the app lists what's in them.
+- **Photo of leftovers (AI)** — using OpenAI or Claude, snap the bowls on the counter and the app lists what's in them.
   Only for families the owner turns it on for, because each photo costs a little
   ([setup](docs/AI_PHOTOS_SETUP.md)).
 - **Daily suggestions** — common options for breakfast, lunch and dinner, with a clear

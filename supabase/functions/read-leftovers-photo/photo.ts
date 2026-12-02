@@ -1,13 +1,25 @@
 // The parts of reading a photo that don't need the internet: checking what the app sent,
 // the instructions for the AI, and tidying its answer. Tested in photo.test.ts.
 
-/** The only models this function may use. Opus is left out on purpose (cost). */
-export const MODELS = ['claude-haiku-5-5', 'claude-sonnet-5-5'] as const
-export type Model = (typeof MODELS)[number]
+// Which AI reads the photo: OpenAI if the OPENAI_API_KEY secret is set, otherwise Claude
+// (ANTHROPIC_API_KEY). Each has a cheap model (the default) and a smarter one; the most
+// expensive models are left out on purpose.
+export const MODELS = {
+  openai: ['gpt-6-luna', 'gpt-6.1-sol', 'gpt-6.2-sol'],
+  anthropic: ['claude-haiku-5-5', 'claude-sonnet-5-5'],
+} as const
+export type Provider = keyof typeof MODELS
 
-/** Haiku unless the AI_MODEL secret picks Sonnet. Anything else falls back to Haiku. */
-export function pickModel(setting: string | undefined): Model {
-  return MODELS.find((m) => m === setting?.trim()) ?? 'claude-haiku-5-5'
+export function pickProvider(keys: { openai?: string; anthropic?: string }): Provider | null {
+  if (keys.openai?.trim()) return 'openai'
+  if (keys.anthropic?.trim()) return 'anthropic'
+  return null
+}
+
+/** The cheap model unless the AI_MODEL secret picks another allowed one for this provider. */
+export function pickModel(provider: Provider, setting: string | undefined): string {
+  const allowed: readonly string[] = MODELS[provider]
+  return allowed.find((m) => m === setting?.trim()) ?? allowed[0]
 }
 
 /** Photos per family per day, unless the AI_DAILY_LIMIT secret says otherwise. */
