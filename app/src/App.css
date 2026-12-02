@@ -50,10 +50,6 @@ h2 {
   font-weight: 600;
 }
 
-.chip.priority {
-  outline: 2px solid var(--gold);
-}
-
 .chip.leftover {
   background: var(--green-soft);
   font-weight: 500;

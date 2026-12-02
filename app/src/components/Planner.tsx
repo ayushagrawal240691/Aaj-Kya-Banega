@@ -113,9 +113,8 @@ export function FamilyPanel({ family, action }: { family: Family; action?: React
       </div>
       <ul className="chips">
         {family.members.map((m) => (
-          <li key={m.id} className={`chip ${m.priority === 'high' ? 'priority' : ''}`}>
+          <li key={m.id} className="chip">
             <span className="chip-emoji">{m.emoji}</span> {m.name}
-            {m.priority === 'high' && <span title="Their needs come first"> ⭐</span>}
           </li>
         ))}
       </ul>

@@ -151,7 +151,6 @@ function MemberEditor({ member: m, dishes, startOpen, onChange, onRemove }: Memb
     <details className="member-editor" open={startOpen}>
       <summary>
         <span className="chip-emoji">{m.emoji}</span> <strong>{m.name || 'New member'}</strong>
-        {m.priority === 'high' && ' ⭐'}
         <small>
           {' '}
           · {DIET_LABELS[m.diet]} · {ruleCount === 0 ? 'no rules' : `${ruleCount} rule${ruleCount === 1 ? '' : 's'}`}
