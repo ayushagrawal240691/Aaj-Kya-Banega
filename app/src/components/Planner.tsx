@@ -26,12 +26,14 @@ interface Props {
   /** Meals chosen recently */
   history: MealLogEntry[]
   today: Date
+  /** Show "Photo of leftovers" (AI) */
+  photoReading?: boolean
   /** Shown in place of the family panel, e.g. an Edit button or the family editor */
   familyPanel?: ReactNode
 }
 
 /** The main planning screen: family, leftovers and the day's suggestions. Where the data comes from is up to the parent. */
-export function Planner({ family, leftovers, onLeftoversChange, history, today, familyPanel }: Props) {
+export function Planner({ family, leftovers, onLeftoversChange, history, today, familyPanel, photoReading }: Props) {
   // Hearts and "More options" swaps are kept in this browser for today.
   const [picks, setPicks] = useState(() => loadPicks(localStorage, isoDate(today)))
   useEffect(() => savePicks(localStorage, picks), [picks])
@@ -60,7 +62,13 @@ export function Planner({ family, leftovers, onLeftoversChange, history, today, 
     <>
       {familyPanel ?? <FamilyPanel family={family} />}
 
-      <LeftoversPanel leftovers={leftovers} onChange={onLeftoversChange} dishes={dishes} today={today} />
+      <LeftoversPanel
+        leftovers={leftovers}
+        onChange={onLeftoversChange}
+        dishes={dishes}
+        today={today}
+        photoReading={photoReading}
+      />
 
       {leftovers.length > 0 && <LeftoverUsage usage={leftoverUsage(plan, leftovers, today)} />}
 

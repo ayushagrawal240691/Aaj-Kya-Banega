@@ -69,6 +69,12 @@ export async function loadMyHousehold(userId: string): Promise<Household | null>
   return { id: h.id, family: h.family, joinCode: h.join_code, role: data.role as Household['role'] }
 }
 
+/** Is reading leftovers from a photo (AI) turned on for your family? False if not, or if it isn't set up. */
+export async function aiEnabledForMe(): Promise<boolean> {
+  const { data, error } = await db().rpc('ai_enabled_for_me')
+  return !error && data === true
+}
+
 /** Creates a family with you as its owner. */
 export async function createHousehold(family: Family): Promise<void> {
   const { error } = await db().rpc('create_household', { p_family: family })

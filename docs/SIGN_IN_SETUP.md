@@ -32,6 +32,8 @@ Run each one once, the same way:
 
 - [`supabase/002_meal_history.sql`](../supabase/002_meal_history.sql): remembers what was cooked
   (it helps with variety; Cook this now opens the recipe instead)
+- [`supabase/003_ai_photos.sql`](../supabase/003_ai_photos.sql): photo reading with AI, for chosen
+  families only. Follow [AI_PHOTOS_SETUP.md](AI_PHOTOS_SETUP.md), which includes this step.
 
 ## B. Create the Google sign-in client
 

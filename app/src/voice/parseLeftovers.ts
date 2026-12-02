@@ -11,6 +11,8 @@ export interface HeardLeftover {
   useByDays: number
   /** True if at least one dish knows how to use this item */
   known: boolean
+  /** The AI wasn't sure it saw this right (photos only) */
+  unsure?: boolean
 }
 
 const NUMBERS: Record<string, string> = {

@@ -187,3 +187,15 @@ checks every dish has a recipe.
 
 Signed in, the meal log is shared with the family (table `meal_log`); signed out, it's saved in
 the browser. The app keeps the last 14 days.
+
+## Photo reading (AI)
+
+Two tables in [`supabase/003_ai_photos.sql`](../supabase/003_ai_photos.sql), which the app itself
+can't read or change:
+
+- `ai_households`: the families allowed to use photo reading (added by hand in the SQL Editor)
+- `ai_usage`: photos per family per day, for the daily limit
+
+The AI answers with a list of `{ name, quantity, sure }`. Names go through the same dictionary as
+voice (`leftover-items.json`), so "chawal" becomes `rice`. How to set it up:
+[AI_PHOTOS_SETUP.md](AI_PHOTOS_SETUP.md).

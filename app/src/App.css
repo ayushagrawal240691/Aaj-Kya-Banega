@@ -284,8 +284,9 @@ h2 {
   cursor: pointer;
 }
 
-/* Voice: say or type what's left */
-.voice {
+/* Voice and photo: say, type or snap what's left */
+.voice,
+.photo {
   display: grid;
   gap: 10px;
 }
@@ -355,6 +356,10 @@ h2 {
 
 .chip.unknown {
   background: #fff3bf;
+}
+
+.chip.unsure {
+  outline: 2px dashed var(--gold);
 }
 
 .error {

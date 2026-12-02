@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import type { Leftover } from '../engine/types'
+import { HeardList } from './HeardList'
 import { dateInDays } from '../leftovers'
 import { parseLeftovers } from '../voice/parseLeftovers'
 import { useSpeech } from '../voice/useSpeech'
@@ -9,12 +10,6 @@ interface Props {
   knownItems: string[]
   today: Date
   onAdd: (leftovers: Leftover[]) => void
-}
-
-function whenLabel(days: number): string {
-  if (days === 0) return 'use today'
-  if (days === 1) return 'use by tomorrow'
-  return `use in ${days} days`
 }
 
 /** Say (or type) what's left in one sentence, check what was understood, then add it all. */
@@ -68,33 +63,12 @@ export function VoiceLeftovers({ knownItems, today, onAdd }: Props) {
       />
 
       {heard.length > 0 && (
-        <div className="heard">
-          <p className="label">I understood:</p>
-          <ul className="chips">
-            {heard.map((h) => (
-              <li key={h.item} className={`chip leftover ${h.known ? '' : 'unknown'}`}>
-                {h.item}
-                {!h.known && ' ?'}
-                {h.quantity && ` · ${h.quantity}`}
-                <small> · {whenLabel(h.useByDays)}</small>
-                <button
-                  type="button"
-                  className="remove"
-                  onClick={() => setRemoved([...removed, h.item])}
-                  aria-label={`Don't add ${h.item}`}
-                >
-                  ✕
-                </button>
-              </li>
-            ))}
-          </ul>
-          {heard.some((h) => !h.known) && (
-            <p className="hint">Items with a ? aren’t used by any dish yet, so they won’t change the suggestions.</p>
-          )}
-          <button type="button" className="primary" onClick={addAll}>
-            + Add {heard.length === 1 ? 'this' : `these ${heard.length}`}
-          </button>
-        </div>
+        <HeardList
+          heard={heard}
+          label="I understood:"
+          onRemove={(item) => setRemoved([...removed, item])}
+          onAddAll={addAll}
+        />
       )}
 
       {text.trim() !== '' && heard.length === 0 && !speech.listening && (

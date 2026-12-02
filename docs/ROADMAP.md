@@ -29,5 +29,6 @@
 ## Later ideas
 - [ ] Fasting days and festivals (e.g. Navratri, Ekadashi)
 - [ ] Grocery list from the chosen meals
+- [x] Photo of leftovers: AI lists what's in the bowls (chosen families only)
 - [ ] AI-powered suggestions for new dishes
 - [ ] Share the day's plan on WhatsApp

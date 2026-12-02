@@ -3,6 +3,7 @@ import type { FormEvent } from 'react'
 import type { Dish, Leftover } from '../engine/types'
 import { addLeftover, dateInDays, daysUntil, removeLeftover, usableLeftovers } from '../leftovers'
 import { emojiFor, normalizeItem } from '../leftoverItems'
+import { PhotoLeftovers } from './PhotoLeftovers'
 import { VoiceLeftovers } from './VoiceLeftovers'
 
 // The most common leftovers, offered as one-tap buttons. Anything else can be typed or said.
@@ -30,10 +31,12 @@ interface Props {
   onChange: (leftovers: Leftover[]) => void
   dishes: Dish[]
   today: Date
+  /** Show "Photo of leftovers" (AI; only for families that have it turned on) */
+  photoReading?: boolean
 }
 
 /** Shows the leftovers and lets you add or remove them. */
-export function LeftoversPanel({ leftovers, onChange, dishes, today }: Props) {
+export function LeftoversPanel({ leftovers, onChange, dishes, today, photoReading = false }: Props) {
   const [item, setItem] = useState('')
   const [quantity, setQuantity] = useState('')
   const [useByDays, setUseByDays] = useState(1)
@@ -81,6 +84,14 @@ export function LeftoversPanel({ leftovers, onChange, dishes, today }: Props) {
             </li>
           ))}
         </ul>
+      )}
+
+      {photoReading && (
+        <PhotoLeftovers
+          knownItems={known}
+          today={today}
+          onAdd={(found) => onChange(found.reduce((list, l) => addLeftover(list, l), leftovers))}
+        />
       )}
 
       <VoiceLeftovers

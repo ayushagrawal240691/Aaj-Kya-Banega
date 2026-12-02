@@ -59,6 +59,13 @@ send the audio to Google / Microsoft to do it. The text is then read by `parseLe
 your device, and you check what it understood before anything is added. You can also type the
 same sentence instead of speaking.
 
+## Photo of leftovers (AI)
+
+For families that have it turned on, **📷 Photo of leftovers** sends one shrunk photo to our
+server code on Supabase, which asks Claude (Haiku 5.5, or Sonnet 5.5) what leftovers it sees. You
+check the list (guesses are marked 🤔) before anything is added, just like voice. The API key
+stays on Supabase. Setup: [docs/AI_PHOTOS_SETUP.md](../docs/AI_PHOTOS_SETUP.md).
+
 ## What's in here
 
 | Path              | What it is                                                   |
@@ -71,6 +78,9 @@ same sentence instead of speaking.
 | `src/leftoverItems.ts` | The leftovers dictionary: everyday names → the dishes' names, types, emojis |
 | `src/components/LeftoverUsage.tsx` | "Your leftovers today": which dish uses up each leftover |
 | `src/voice/`      | Voice: `useSpeech.ts` (speech to text) and `parseLeftovers.ts` (sentence to leftovers) |
+| `src/photo/`      | Photo: `shrinkPhoto.ts` (makes it small) and `readPhoto.ts` (sends it, reads the answer) |
+| `src/components/HeardList.tsx` | The "check before adding" list, shared by voice and photo |
+| `../supabase/functions/read-leftovers-photo/` | The server code that talks to Claude (`deno test` runs its tests) |
 | `src/engine/`     | The suggestion engine (`suggest.ts`), data types and tests   |
 | `src/data.ts`     | Loads the family, dishes and leftovers from `../data/`       |
 | `package.json`    | The app's name, commands and the packages it uses            |

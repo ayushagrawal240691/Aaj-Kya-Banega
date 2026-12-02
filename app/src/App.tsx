@@ -6,7 +6,7 @@ import { JoinFamily } from './components/JoinFamily'
 import { FamilyPanel, Planner } from './components/Planner'
 import { SignInCard } from './components/SignInCard'
 import {
-  errorText, fetchHistory, fetchLeftovers, loadMyHousehold, saveLeftoverChanges, updateFamily,
+  aiEnabledForMe, errorText, fetchHistory, fetchLeftovers, loadMyHousehold, saveLeftoverChanges, updateFamily,
 } from './cloud/households'
 import type { Household } from './cloud/households'
 import { supabase } from './cloud/supabase'
@@ -43,6 +43,7 @@ function CloudPlanner({ session, today }: { session: Session; today: Date }) {
   const [leftovers, setLeftovers] = useState<Leftover[]>([])
   const [history, setHistory] = useState<MealLogEntry[]>([])
   const [editing, setEditing] = useState(false)
+  const [photoReading, setPhotoReading] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const userId = session.user.id
 
@@ -53,6 +54,11 @@ function CloudPlanner({ session, today }: { session: Session; today: Date }) {
   }, [userId])
 
   useEffect(loadHousehold, [loadHousehold])
+
+  // Photo reading (AI) is only for families that have it turned on (supabase/003_ai_photos.sql).
+  useEffect(() => {
+    if (household) aiEnabledForMe().then(setPhotoReading)
+  }, [household])
 
   const refresh = useCallback(() => {
     if (!household) return
@@ -95,6 +101,7 @@ function CloudPlanner({ session, today }: { session: Session; today: Date }) {
           onLeftoversChange={changeLeftovers}
           history={history}
           today={today}
+          photoReading={photoReading}
           familyPanel={
             editing ? (
               <FamilyEditor
