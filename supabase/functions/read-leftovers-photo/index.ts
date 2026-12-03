@@ -2,9 +2,9 @@
 //
 // The app sends a (shrunk) photo. This code, running on Supabase's servers:
 // 1. checks who is asking (their sign-in),
-// 2. checks their family is in ai_households (supabase/003_ai_photos.sql),
-// 3. counts the photo against the family's daily limit,
-// 4. asks the AI what leftovers it sees, and sends the list back.
+// 2. asks the database, as that person, whether photo reading is on for their family and a photo
+//    is left today, and counts this one (claim_ai_photo in supabase/004_ai_photo_check.sql),
+// 3. asks the AI what leftovers it sees, and sends the list back.
 //
 // The OpenAI API key is a Supabase secret (OPENAI_API_KEY). It never reaches the app.
 // Setup: docs/AI_PHOTOS_SETUP.md
@@ -16,9 +16,15 @@ import type { PhotoRequest } from './photo.ts'
 
 const limit = dailyLimit(Deno.env.get('AI_DAILY_LIMIT'))
 const apiKey = Deno.env.get('OPENAI_API_KEY')?.trim()
-const admin = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, {
-  auth: { persistSession: false },
-})
+const supabaseUrl = Deno.env.get('SUPABASE_URL')!
+const publicKey = Deno.env.get('SUPABASE_ANON_KEY') ?? JSON.parse(Deno.env.get('SUPABASE_PUBLISHABLE_KEYS') ?? '{}').default
+
+/** A database connection acting as the person who sent the photo, so the database's own rules apply. */
+const asUser = (authorization: string) =>
+  createClient(supabaseUrl, publicKey, {
+    auth: { persistSession: false },
+    global: { headers: { Authorization: authorization } },
+  })
 // No retries and at most 70 seconds, so the app (which waits 90) always gets an answer or an error.
 const openai = apiKey ? new OpenAI({ apiKey, maxRetries: 0, timeout: 70_000 }) : null
 
@@ -67,37 +73,31 @@ Deno.serve(async (req) => {
   if (req.method !== 'POST') return reply(405, { error: 'method', message: 'Use POST' })
 
   // 1. Who is asking?
-  const token = req.headers.get('Authorization')?.replace(/^Bearer /, '')
-  const { data: auth } = token ? await admin.auth.getUser(token) : { data: { user: null } }
+  const authorization = req.headers.get('Authorization') ?? ''
+  const db = asUser(authorization)
+  const token = authorization.replace(/^Bearer /, '')
+  const { data: auth, error: authError } = token ? await db.auth.getUser(token) : { data: { user: null }, error: null }
+  if (authError) console.error('Sign-in check failed:', authError.message)
   if (!auth.user) return reply(401, { error: 'signed_out', message: 'Please sign in first' })
 
-  // 2. Is AI on for their family?
-  const { data: families } = await admin.from('household_members').select('household_id').eq('user_id', auth.user.id)
-  const { data: membership } = await admin
-    .from('ai_households')
-    .select('household_id')
-    .in('household_id', (families ?? []).map((f) => f.household_id))
-    .limit(1)
-    .maybeSingle()
-  if (!membership) {
-    return reply(403, { error: 'not_enabled', message: "Photo reading isn't turned on for your family" })
-  }
   if (!openai) return reply(503, { error: 'no_key', message: "Photo reading isn't set up yet (no API key)" })
-
   const request = readRequest(await req.json().catch(() => null))
   if (typeof request === 'string') return reply(400, { error: 'bad_photo', message: request })
 
-  // 3. Count it against today's limit.
-  const { data: allowed, error: countError } = await admin.rpc('use_ai_photo', {
-    h: membership.household_id,
-    daily_limit: limit,
-  })
-  if (countError) return reply(500, { error: 'server', message: 'Could not check the daily limit' })
-  if (!allowed) {
+  // 2. Is it on for their family, and is there a photo left today? (This also counts the photo.)
+  const { data: claim, error: claimError } = await db.rpc('claim_ai_photo', { daily_limit: limit })
+  if (claimError) {
+    console.error('claim_ai_photo failed:', claimError.message)
+    return reply(500, { error: 'server', message: 'Could not check photo reading for your family. Try again.' })
+  }
+  if (claim === 'not_enabled') {
+    return reply(403, { error: 'not_enabled', message: "Photo reading isn't turned on for your family" })
+  }
+  if (claim === 'limit') {
     return reply(429, { error: 'limit', message: `That's all ${limit} photos for today. Try again tomorrow!` })
   }
 
-  // 4. Ask the AI.
+  // 3. Ask the AI.
   const started = Date.now()
   try {
     let answer

@@ -31,6 +31,7 @@ Phone ──photo──▶ Supabase function ──photo──▶ OpenAI
 
 1. Open your project on [supabase.com](https://supabase.com/dashboard) → **SQL Editor** → **New query**.
 2. Paste all of [`supabase/003_ai_photos.sql`](../supabase/003_ai_photos.sql) and click **Run**.
+   Then do the same with [`supabase/004_ai_photo_check.sql`](../supabase/004_ai_photo_check.sql).
 3. New query. Paste the statement below, put **the email you sign in with** between the quotes,
    and click **Run**. It should say "1 row" was added.
 

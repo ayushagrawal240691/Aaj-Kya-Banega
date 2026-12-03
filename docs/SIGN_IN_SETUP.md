@@ -34,6 +34,8 @@ Run each one once, the same way:
   (it helps with variety; Cook this now opens the recipe instead)
 - [`supabase/003_ai_photos.sql`](../supabase/003_ai_photos.sql): photo reading with AI, for chosen
   families only. Follow [AI_PHOTOS_SETUP.md](AI_PHOTOS_SETUP.md), which includes this step.
+- [`supabase/004_ai_photo_check.sql`](../supabase/004_ai_photo_check.sql): the check the photo reader
+  uses (is it on for my family, and is a photo left today?)
 
 ## B. Create the Google sign-in client
 

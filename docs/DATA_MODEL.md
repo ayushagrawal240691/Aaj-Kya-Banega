@@ -196,6 +196,9 @@ can't read or change:
 - `ai_households`: the families allowed to use photo reading (added by hand in the SQL Editor)
 - `ai_usage`: photos per family per day, for the daily limit
 
+The photo reader asks `claim_ai_photo()` ([`004_ai_photo_check.sql`](../supabase/004_ai_photo_check.sql))
+as the signed-in person: it answers `ok` (and counts the photo), `not_enabled` or `limit`.
+
 The AI answers with a list of `{ name, quantity, sure }`. Names go through the same dictionary as
 voice (`leftover-items.json`), so "chawal" becomes `rice`. How to set it up:
 [AI_PHOTOS_SETUP.md](AI_PHOTOS_SETUP.md).
