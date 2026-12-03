@@ -1,11 +1,5 @@
 import type { HeardLeftover } from '../voice/parseLeftovers'
 
-function whenLabel(days: number): string {
-  if (days === 0) return 'use today'
-  if (days === 1) return 'use by tomorrow'
-  return `use in ${days} days`
-}
-
 interface Props {
   heard: HeardLeftover[]
   onRemove: (item: string) => void
@@ -26,7 +20,6 @@ export function HeardList({ heard, onRemove, onAddAll, label }: Props) {
             {h.item}
             {!h.known && ' ?'}
             {h.quantity && ` · ${h.quantity}`}
-            <small> · {whenLabel(h.useByDays)}</small>
             <button type="button" className="remove" onClick={() => onRemove(h.item)} aria-label={`Don't add ${h.item}`}>
               ✕
             </button>

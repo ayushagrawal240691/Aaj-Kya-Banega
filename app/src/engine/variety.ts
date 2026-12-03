@@ -180,3 +180,74 @@ export function leftoverUsage(
     ),
   }))
 }
+
+/**
+ * One fresh dish per meal (plus any hearted ones), chosen together so that, between them, they
+ * use up as many leftovers as possible. Then the best total score, and different dishes per meal.
+ * If three dishes can't use every leftover, a dish is added for each leftover still left over
+ * (marked forLeftover), as long as some dish the family can eat uses it.
+ */
+export function planOnePerMeal(
+  family: Family,
+  dishes: Dish[],
+  leftovers: Leftover[],
+  date: Date,
+  history: MealLogEntry[],
+  options: Omit<PlanOptions, 'top'> = {},
+): Record<Meal, PlannedSuggestion[]> {
+  const ranked = planDay(family, dishes, leftovers, date, history, { ...options, top: Number.MAX_SAFE_INTEGER })
+  const skipped = (meal: Meal, s: PlannedSuggestion) => !s.kept && (options.skip?.[meal]?.includes(s.dish.id) ?? false)
+  const usable = leftovers.filter((l) => daysBetween(date, l.useBy) >= 0).map((l) => l.item)
+  const uses = (s: PlannedSuggestion) => s.leftoversUsed.map((l) => l.item)
+
+  const kept = Object.fromEntries(MEALS.map((meal) => [meal, ranked[meal].filter((s) => s.kept)])) as Record<
+    Meal,
+    PlannedSuggestion[]
+  >
+  // Choices per meal: dishes not seen yet (or, once all have been seen, any). The top few by score,
+  // plus every dish that uses a leftover, so the best mix can't be missed.
+  const choices = Object.fromEntries(
+    MEALS.map((meal) => {
+      const fresh = ranked[meal].filter((s) => !s.kept && !skipped(meal, s))
+      const pool = fresh.length > 0 ? fresh : ranked[meal].filter((s) => !s.kept)
+      const picked = pool.filter((s, i) => i < 5 || uses(s).length > 0)
+      return [meal, picked.length > 0 ? picked : [undefined]]
+    }),
+  ) as Record<Meal, (PlannedSuggestion | undefined)[]>
+
+  let best: { day: (PlannedSuggestion | undefined)[]; covered: number; repeats: number; score: number } | null = null
+  for (const b of choices.breakfast) {
+    for (const l of choices.lunch) {
+      for (const d of choices.dinner) {
+        const day = [b, l, d]
+        const all = [...day, ...MEALS.flatMap((m) => kept[m])].filter((s): s is PlannedSuggestion => Boolean(s))
+        const covered = new Set(all.flatMap(uses).filter((item) => usable.includes(item))).size
+        const ids = day.filter(Boolean).map((s) => s!.dish.id)
+        const repeats = ids.length - new Set(ids).size
+        const score = day.reduce((sum, s) => sum + (s?.score ?? 0), 0)
+        if (
+          !best ||
+          covered > best.covered ||
+          (covered === best.covered && (repeats < best.repeats || (repeats === best.repeats && score > best.score)))
+        ) {
+          best = { day, covered, repeats, score }
+        }
+      }
+    }
+  }
+
+  const plan = Object.fromEntries(
+    MEALS.map((meal, i) => [meal, [...kept[meal], ...(best?.day[i] ? [best.day[i]!] : [])]]),
+  ) as Record<Meal, PlannedSuggestion[]>
+
+  // Leftovers that three dishes couldn't cover: add the best dish that uses each one.
+  for (const item of usable) {
+    if (MEALS.some((meal) => plan[meal].some((s) => uses(s).includes(item)))) continue
+    const extra = MEALS.flatMap((meal) =>
+      ranked[meal].filter((s) => !plan[meal].includes(s) && uses(s).includes(item)).map((s) => ({ meal, s })),
+    ).sort((a, b) => Number(skipped(a.meal, a.s)) - Number(skipped(b.meal, b.s)) || b.s.score - a.s.score)[0]
+    if (extra) plan[extra.meal].push({ ...extra.s, forLeftover: item })
+  }
+
+  return plan
+}

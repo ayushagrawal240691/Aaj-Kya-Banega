@@ -8,7 +8,7 @@ import { dishes } from '../data'
 import { isoDate } from '../engine/dates'
 import { MEALS } from '../engine/types'
 import type { Family, Leftover, Meal } from '../engine/types'
-import { leftoverUsage, planDay } from '../engine/variety'
+import { leftoverUsage, planOnePerMeal } from '../engine/variety'
 import { ITEM_KINDS } from '../leftoverItems'
 import type { MealLogEntry, PlannedSuggestion } from '../engine/variety'
 import { loadPicks, moreOptions, savePicks, toggleKeep } from '../picks'
@@ -38,7 +38,9 @@ export function Planner({ family, leftovers, onLeftoversChange, history, today, 
   const [picks, setPicks] = useState(() => loadPicks(localStorage, isoDate(today)))
   useEffect(() => savePicks(localStorage, picks), [picks])
 
-  const plan = planDay(family, dishes, leftovers, today, history, {
+  // Every leftover in the list is for today, whenever it was added.
+  const todays = leftovers.map((l) => ({ ...l, useBy: isoDate(today) }))
+  const plan = planOnePerMeal(family, dishes, todays, today, history, {
     itemKinds: ITEM_KINDS,
     keep: picks.keep,
     skip: picks.skip,
@@ -70,7 +72,7 @@ export function Planner({ family, leftovers, onLeftoversChange, history, today, 
         photoReading={photoReading}
       />
 
-      {leftovers.length > 0 && <LeftoverUsage usage={leftoverUsage(plan, leftovers, today)} />}
+      {leftovers.length > 0 && <LeftoverUsage usage={leftoverUsage(plan, todays, today)} />}
 
       {MEALS.map((meal) => (
         <section key={meal} className="meal">
@@ -99,7 +101,7 @@ export function Planner({ family, leftovers, onLeftoversChange, history, today, 
                 >
                   🔄 More options
                 </button>
-                <small className="hint">Tap 🤍 on the ones you like and they'll stay</small>
+                <small className="hint">Tap 🤍 to keep a dish, and More options shows another</small>
               </div>
             </>
           )}

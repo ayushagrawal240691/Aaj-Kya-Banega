@@ -26,7 +26,7 @@ export function LeftoverUsage({ usage }: Props) {
               </span>
               <span className="usage-dish">
                 {expired
-                  ? 'Past its use-by date, so it isn’t suggested'
+                  ? 'Not used'
                   : best
                     ? `→ ${best.dish.name} for ${MEAL_NAMES[best.meal]}`
                     : '→ No dish your family can eat uses this yet'}

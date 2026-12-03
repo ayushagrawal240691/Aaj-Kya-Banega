@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { daysBetween, isoDate } from './dates'
 import { scoreDish } from './suggest'
 import type { Dish, Family, Leftover } from './types'
-import { planDay } from './variety'
+import { planDay, planOnePerMeal } from './variety'
 import type { MealLogEntry } from './variety'
 import sampleFamily from '../../../data/sample-family.json'
 import sampleDishes from '../../../data/sample-dishes.json'
@@ -91,5 +91,43 @@ describe('planDay: hearts and more options', () => {
     const all = planDay(family, dishes, [], WEDNESDAY, [], { top: 99 }).lunch.map((s) => s.dish.id)
     const plan = planDay(family, dishes, [], WEDNESDAY, [], { keep: { lunch: all.slice(0, 4) } })
     expect(plan.lunch).toHaveLength(4)
+  })
+})
+
+describe('planOnePerMeal', () => {
+  const today = isoDate(WEDNESDAY)
+  const left = (...items: string[]): Leftover[] => items.map((item) => ({ item, quantity: '', useBy: today }))
+  const usedItems = (plan: ReturnType<typeof planOnePerMeal>) =>
+    new Set(Object.values(plan).flatMap((list) => list.flatMap((s) => s.leftoversUsed.map((l) => l.item))))
+
+  it('suggests one dish per meal', () => {
+    const plan = planOnePerMeal(family, dishes, [], WEDNESDAY, [])
+    expect([plan.breakfast.length, plan.lunch.length, plan.dinner.length]).toEqual([1, 1, 1])
+  })
+
+  it('picks the three dishes together so they use every leftover', () => {
+    for (const items of [['rice', 'roti', 'bread'], ['dal', 'paneer', 'idli'], ['curd', 'rajma', 'spinach']]) {
+      const plan = planOnePerMeal(family, dishes, left(...items), WEDNESDAY, [])
+      for (const item of items) expect(usedItems(plan).has(item), item).toBe(true)
+    }
+  })
+
+  it('adds a dish when three are not enough for all the leftovers', () => {
+    const items = ['rice', 'roti', 'bread', 'idli', 'paneer', 'rajma']
+    const plan = planOnePerMeal(family, dishes, left(...items), WEDNESDAY, [])
+    for (const item of items) expect(usedItems(plan).has(item), item).toBe(true)
+  })
+
+  it('keeps hearted dishes and adds one fresh dish next to them', () => {
+    const first = planOnePerMeal(family, dishes, [], WEDNESDAY, []).lunch[0].dish.id
+    const plan = planOnePerMeal(family, dishes, [], WEDNESDAY, [], { keep: { lunch: [first] } })
+    expect(plan.lunch.map((s) => s.dish.id)[0]).toBe(first)
+    expect(plan.lunch).toHaveLength(2)
+  })
+
+  it('"More options" shows a different dish for that meal', () => {
+    const first = planOnePerMeal(family, dishes, [], WEDNESDAY, []).dinner[0].dish.id
+    const next = planOnePerMeal(family, dishes, [], WEDNESDAY, [], { skip: { dinner: [first] } }).dinner[0].dish.id
+    expect(next).not.toBe(first)
   })
 })

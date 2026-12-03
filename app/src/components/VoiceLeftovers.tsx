@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import type { Leftover } from '../engine/types'
 import { HeardList } from './HeardList'
-import { dateInDays } from '../leftovers'
+import { isoDate } from '../engine/dates'
 import { parseLeftovers } from '../voice/parseLeftovers'
 import { useSpeech } from '../voice/useSpeech'
 
@@ -27,7 +27,7 @@ export function VoiceLeftovers({ knownItems, today, onAdd }: Props) {
   const heard = parseLeftovers(text, knownItems).filter((h) => !removed.includes(h.item))
 
   function addAll() {
-    onAdd(heard.map((h) => ({ item: h.item, quantity: h.quantity, useBy: dateInDays(today, h.useByDays) })))
+    onAdd(heard.map((h) => ({ item: h.item, quantity: h.quantity, useBy: isoDate(today) })))
     changeText('')
   }
 
@@ -59,7 +59,7 @@ export function VoiceLeftovers({ knownItems, today, onAdd }: Props) {
         onChange={(e) => changeText(e.target.value)}
         rows={2}
         aria-label="What's left, in your own words"
-        placeholder={`${speech.supported ? 'Or type it' : 'Type it'}: 2 bowls rice, half katori dal, 5 rotis, use the rice today`}
+        placeholder={`${speech.supported ? 'Or type it' : 'Type it'}: 2 bowls rice, half katori dal, 5 rotis`}
       />
 
       {heard.length > 0 && (

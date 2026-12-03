@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import type { Leftover } from '../engine/types'
-import { dateInDays } from '../leftovers'
+import { isoDate } from '../engine/dates'
 import { readLeftoversPhoto, toHeard } from '../photo/readPhoto'
 import type { HeardLeftover } from '../voice/parseLeftovers'
 import { HeardList } from './HeardList'
@@ -50,7 +50,7 @@ export function PhotoLeftovers({ knownItems, today, onAdd }: Props) {
 
   function addAll() {
     if (!heard) return
-    onAdd(heard.map((h) => ({ item: h.item, quantity: h.quantity, useBy: dateInDays(today, h.useByDays) })))
+    onAdd(heard.map((h) => ({ item: h.item, quantity: h.quantity, useBy: isoDate(today) })))
     setHeard(null)
   }
 
