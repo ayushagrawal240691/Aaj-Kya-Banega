@@ -1,13 +1,13 @@
 # Setting up photo reading (AI)
 
-Take one photo of the leftover bowls and the app lists what's in them, using AI: **OpenAI**
-(GPT-6) or **Claude** (by Anthropic), whichever key you give it. Each photo costs a little money,
-paid by whoever owns the API key, so it's only on for families you choose.
+Take one photo of the leftover bowls and the app lists what's in them, using OpenAI's
+**GPT-6.2 Sol**. Each photo costs a little money, paid by whoever owns the API key, so it's only on
+for families you choose.
 
 ## How it works
 
 ```
-Phone ──photo──▶ Supabase function ──photo──▶ OpenAI (or Claude)
+Phone ──photo──▶ Supabase function ──photo──▶ OpenAI
   ▲              (checks: signed in?           │
   │               family allowed? under        │
   │               today's limit?)              │
@@ -20,14 +20,8 @@ Phone ──photo──▶ Supabase function ──photo──▶ OpenAI (or Cla
   family, from the Supabase SQL Editor.
 - **20 photos per family per day** (you can change this).
 - Photos aren't saved anywhere. The app shrinks each one to about 1280 pixels before sending it.
-- **Which AI:** OpenAI if the `OPENAI_API_KEY` secret is set, otherwise Claude (`ANTHROPIC_API_KEY`).
-- **Which model:** the cheap one by default. If it gets things wrong too often, switch to the
-  smarter one with the `AI_MODEL` secret (step 3). The most expensive models are blocked.
-
-  | | Cheap (default) | Smarter (if needed) | Blocked |
-  |---|---|---|---|
-  | OpenAI | `gpt-6-luna` | `gpt-6.1-sol` or `gpt-6.2-sol` | GPT-6 Astra |
-  | Claude | `claude-haiku-5-5` | `claude-sonnet-5-5` | Claude Opus |
+- **The model** is `gpt-6.2-sol`, OpenAI's middle GPT-6 model. It's set in the code
+  (`MODEL` in `photo.ts`), so nobody can switch it to a pricier one by accident.
 - The code: [`supabase/functions/read-leftovers-photo/`](../supabase/functions/read-leftovers-photo/)
   (server) and [`app/src/photo/`](../app/src/photo/) (app).
 
@@ -60,16 +54,11 @@ Everyone who joined your family with the family code gets photo reading too.
 4. **API keys** → **Create new secret key**, name it `aaj-kya-banega`, and copy it. You'll only see it
    once. Don't paste it into a chat, an email or a file.
 
-(Prefer Claude? Make a key at [console.anthropic.com](https://console.anthropic.com) instead, and
-use the secret name `ANTHROPIC_API_KEY` in step 3.)
-
 ### 3. Give the key to Supabase
 
 1. In Supabase: **Edge Functions** → **Secrets** (or **Project Settings** → **Edge Functions**).
 2. Add a secret named `OPENAI_API_KEY`, paste the key as its value, and save.
-3. Optional settings, as more secrets:
-   - `AI_MODEL` = a smarter model from the table above, e.g. `gpt-6.1-sol`
-   - `AI_DAILY_LIMIT` = photos per family per day (default 20)
+3. Optional: a secret `AI_DAILY_LIMIT` = photos per family per day (default 20).
 
 ### 4. Let GitHub put the server code on Supabase
 
@@ -97,7 +86,7 @@ and tap **Add**.
 | "isn't set up yet (no API key)" | Step 3: the secret must be named exactly `OPENAI_API_KEY`. |
 | "The AI key is not working" | The key was deleted or mistyped. Make a new one (step 2) and replace the secret. |
 | "busy (or out of credit)" | Add credit on the OpenAI platform, or wait a minute. |
-| "The AI had a problem" | Look at the function's **Logs** (below). If it says the model doesn't exist, set `AI_MODEL` to another one from the table. |
+| "The AI had a problem" | Look at the function's **Logs** (below) and tell Claude what it says. |
 | "Couldn't reach the photo reader" | Step 4 not done yet, or no internet. |
 | "That's all 20 photos for today" | The daily limit. It resets at midnight (India time). |
 

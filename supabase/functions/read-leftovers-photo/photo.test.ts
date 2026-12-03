@@ -1,24 +1,6 @@
 // Run with: deno test supabase/functions/read-leftovers-photo/
 import { assertEquals } from 'jsr:@std/assert@1.0.13'
-import {
-  cleanAnswer, corsHeaders, dailyLimit, MAX_IMAGE_CHARS, pickModel, pickProvider, readRequest, userPrompt,
-} from './photo.ts'
-
-Deno.test('uses OpenAI when its key is set, otherwise Claude', () => {
-  assertEquals(pickProvider({ openai: 'sk-1', anthropic: 'sk-ant' }), 'openai')
-  assertEquals(pickProvider({ openai: ' ', anthropic: 'sk-ant' }), 'anthropic')
-  assertEquals(pickProvider({}), null)
-})
-
-Deno.test('uses the cheap model unless another allowed one is picked', () => {
-  assertEquals(pickModel('openai', undefined), 'gpt-6-luna')
-  assertEquals(pickModel('openai', ' gpt-6.1-sol '), 'gpt-6.1-sol')
-  assertEquals(pickModel('openai', 'gpt-6-astra'), 'gpt-6-luna')
-  assertEquals(pickModel('openai', 'claude-sonnet-5-5'), 'gpt-6-luna')
-  assertEquals(pickModel('anthropic', undefined), 'claude-haiku-5-5')
-  assertEquals(pickModel('anthropic', 'claude-sonnet-5-5'), 'claude-sonnet-5-5')
-  assertEquals(pickModel('anthropic', 'claude-opus-5-5'), 'claude-haiku-5-5')
-})
+import { cleanAnswer, corsHeaders, dailyLimit, MAX_IMAGE_CHARS, readRequest, userPrompt } from './photo.ts'
 
 Deno.test('daily limit defaults to 20 and ignores nonsense', () => {
   assertEquals(dailyLimit(undefined), 20)

@@ -62,8 +62,7 @@ same sentence instead of speaking.
 ## Photo of leftovers (AI)
 
 For families that have it turned on, **📷 Photo of leftovers** sends one shrunk photo to our
-server code on Supabase, which asks an AI (OpenAI's GPT-6 Luna by default, or Claude) what
-leftovers it sees. You
+server code on Supabase, which asks OpenAI's GPT-6.2 Sol what leftovers it sees. You
 check the list (guesses are marked 🤔) before anything is added, just like voice. The API key
 stays on Supabase. Setup: [docs/AI_PHOTOS_SETUP.md](../docs/AI_PHOTOS_SETUP.md).
 
