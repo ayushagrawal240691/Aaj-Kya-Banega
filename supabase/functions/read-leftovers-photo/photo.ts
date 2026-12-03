@@ -4,12 +4,6 @@
 /** The AI model that reads photos: OpenAI's middle GPT-6 model (more accurate than Luna, far cheaper than Astra). */
 export const MODEL = 'gpt-6.2-sol'
 
-/** Photos per family per day, unless the AI_DAILY_LIMIT secret says otherwise. */
-export function dailyLimit(setting: string | undefined): number {
-  const n = Number(setting)
-  return Number.isInteger(n) && n > 0 && n <= 200 ? n : 20
-}
-
 const MEDIA_TYPES = ['image/jpeg', 'image/png', 'image/webp'] as const
 type MediaType = (typeof MEDIA_TYPES)[number]
 
@@ -107,16 +101,4 @@ export function cleanAnswer(text: string): PhotoAnswer {
   }
   const hidden = Number(raw.hidden_containers)
   return { items: items.slice(0, 20), hiddenContainers: Number.isInteger(hidden) && hidden > 0 ? hidden : 0 }
-}
-
-/** Only the app's own addresses may call this from a browser. */
-export const ALLOWED_ORIGINS = ['https://ayushagrawal240691.github.io', 'http://localhost:5173']
-
-export function corsHeaders(origin: string | null): Record<string, string> {
-  return {
-    'Access-Control-Allow-Origin': origin && ALLOWED_ORIGINS.includes(origin) ? origin : ALLOWED_ORIGINS[0],
-    'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
-    'Access-Control-Allow-Methods': 'POST, OPTIONS',
-    Vary: 'Origin',
-  }
 }

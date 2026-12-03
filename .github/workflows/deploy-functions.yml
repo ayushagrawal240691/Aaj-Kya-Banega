@@ -1,4 +1,4 @@
-# Puts the server code in supabase/functions/ (photo reading with AI) on Supabase,
+# Puts the server code in supabase/functions/ (photo reading and meal plans with AI) on Supabase,
 # whenever it changes on main. It needs one GitHub secret, SUPABASE_ACCESS_TOKEN
 # (see docs/AI_PHOTOS_SETUP.md); without it, this only runs the tests.
 name: Deploy Supabase functions
@@ -28,8 +28,8 @@ jobs:
       - run: deno test supabase/functions/
       - name: Deploy
         if: env.SUPABASE_ACCESS_TOKEN != ''
-        # --no-verify-jwt: the function checks who's signed in itself (index.ts, step 1).
-        run: npx --yes supabase@2.122.1 functions deploy read-leftovers-photo --project-ref "$PROJECT_REF" --no-verify-jwt
+        # Deploys every function. --no-verify-jwt: they check who's signed in themselves (_shared/serve.ts).
+        run: npx --yes supabase@2.122.1 functions deploy --project-ref "$PROJECT_REF" --no-verify-jwt
       - name: Not deployed
         if: env.SUPABASE_ACCESS_TOKEN == ''
         run: echo "::notice::Add the SUPABASE_ACCESS_TOKEN secret to deploy (docs/AI_PHOTOS_SETUP.md)."
