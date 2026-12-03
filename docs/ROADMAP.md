@@ -30,5 +30,6 @@
 - [ ] Fasting days and festivals (e.g. Navratri, Ekadashi)
 - [ ] Grocery list from the chosen meals
 - [x] Photo of leftovers: AI lists what's in the bowls (chosen families only)
-- [ ] AI-powered suggestions for new dishes
+- [x] Plan my day with AI: one dish per meal that uses every leftover, with recipes (chosen families only)
+- [x] Leftovers are always for today (no use-by dates)
 - [ ] Share the day's plan on WhatsApp

@@ -1,17 +1,15 @@
 import { useEffect, useRef } from 'react'
-import type { PlannedSuggestion } from '../engine/variety'
+import type { RecipeCard } from '../recipeCard'
 import { emojiFor } from '../leftoverItems'
-import { recipeFor, videoLink } from '../recipes'
+import { videoLink } from '../recipes'
 
 interface Props {
-  suggestion: PlannedSuggestion
+  card: RecipeCard
   onClose: () => void
 }
 
 /** Full-screen recipe for one dish: what you need, the steps, and your family's cooking tips. */
-export function RecipeView({ suggestion, onClose }: Props) {
-  const { dish, tips, notFor, leftoversUsed } = suggestion
-  const recipe = recipeFor(dish.id)
+export function RecipeView({ card, onClose }: Props) {
   const closeRef = useRef<HTMLButtonElement>(null)
 
   // Start at the top, focus the Back button, close on Escape, and stop the page behind from scrolling.
@@ -33,40 +31,37 @@ export function RecipeView({ suggestion, onClose }: Props) {
         <button ref={closeRef} type="button" className="link back" onClick={onClose}>
           ← Back to suggestions
         </button>
-        <h2 id="recipe-title">🍳 {dish.name}</h2>
+        <h2 id="recipe-title">🍳 {card.name}</h2>
         <p className="meta">
-          ⏱️ {dish.minutes} min{recipe && ` · 🍽️ Serves ${recipe.serves}`}
+          ⏱️ {card.minutes} min{card.serves && ` · 🍽️ Serves ${card.serves}`}
+          {card.ai && ' · ✨ Recipe by AI'}
         </p>
 
-        {leftoversUsed.length > 0 && (
+        {card.why && <p className="recipe-why">{card.why}</p>}
+
+        {card.leftovers.length > 0 && (
           <p className="recipe-leftovers">
-            ♻️ Use up your leftover{' '}
-            {leftoversUsed.map((l) => `${emojiFor(l.item)} ${l.item}`).join(', ')}
+            ♻️ Use up your leftover {card.leftovers.map((item) => `${emojiFor(item)} ${item}`).join(', ')}
           </p>
         )}
 
-        {(tips.length > 0 || notFor.length > 0) && (
+        {card.family.length > 0 && (
           <section className="recipe-family">
             <h3>👨‍👩‍👧‍👦 For your family</h3>
             <ul>
-              {tips.map((tip) => (
-                <li key={tip}>💡 {tip}</li>
-              ))}
-              {notFor.map(({ member, reasons }) => (
-                <li key={member.id}>
-                  🚫 Not for {member.name}: {reasons.join(', ').toLowerCase()}
-                </li>
+              {card.family.map((line) => (
+                <li key={line}>{line}</li>
               ))}
             </ul>
           </section>
         )}
 
-        {recipe ? (
+        {card.steps.length > 0 ? (
           <>
             <section>
               <h3>🧺 You'll need</h3>
               <ul className="recipe-ingredients">
-                {recipe.ingredients.map((item) => (
+                {card.ingredients.map((item) => (
                   <li key={item}>{item}</li>
                 ))}
               </ul>
@@ -74,7 +69,7 @@ export function RecipeView({ suggestion, onClose }: Props) {
             <section>
               <h3>👩‍🍳 How to make it</h3>
               <ol className="recipe-steps">
-                {recipe.steps.map((step) => (
+                {card.steps.map((step) => (
                   <li key={step}>{step}</li>
                 ))}
               </ol>
@@ -84,7 +79,9 @@ export function RecipeView({ suggestion, onClose }: Props) {
           <p className="empty">We don't have this recipe written down yet. Try the video below.</p>
         )}
 
-        <a className="video" href={videoLink(dish.name)} target="_blank" rel="noreferrer">
+        {card.ai && <p className="hint">AI-written recipe: check it makes sense before you cook.</p>}
+
+        <a className="video" href={videoLink(card.name)} target="_blank" rel="noreferrer">
           ▶️ Watch how to make it on YouTube
         </a>
       </article>

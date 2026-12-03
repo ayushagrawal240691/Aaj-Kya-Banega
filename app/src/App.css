@@ -187,8 +187,7 @@ h2 {
   padding-top: 14px;
 }
 
-.quick-picks,
-.use-by {
+.quick-picks {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -855,4 +854,55 @@ ul.error {
   justify-self: start;
   color: var(--accent);
   font-weight: 700;
+}
+
+/* Plan my day with AI */
+.ai-plan {
+  display: grid;
+  gap: 8px;
+  background: linear-gradient(135deg, #f3edff, var(--card));
+}
+
+.ai-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+
+.ai-button {
+  background: #6741d9;
+  color: white;
+  border: none;
+  border-radius: 999px;
+  padding: 10px 18px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ai-button:hover {
+  filter: brightness(1.1);
+}
+
+.ai-status {
+  font-weight: 600;
+}
+
+.more:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.ai-badge {
+  background: #6741d9;
+}
+
+.dish-card.ai-dish {
+  border: 2px solid #b197fc;
+}
+
+.dish-card .why,
+.recipe-why {
+  color: var(--muted);
 }

@@ -198,6 +198,7 @@ can't read or change:
 
 The photo reader asks `claim_ai_photo()` ([`004_ai_photo_check.sql`](../supabase/004_ai_photo_check.sql))
 as the signed-in person: it answers `ok` (and counts the photo), `not_enabled` or `limit`.
+AI plans (`plan-meals`) use the same check, so photos and plans share one daily limit of "AI uses".
 
 The AI answers with a list of `{ name, quantity, sure }`. Names go through the same dictionary as
 voice (`leftover-items.json`), so "chawal" becomes `rice`. How to set it up:

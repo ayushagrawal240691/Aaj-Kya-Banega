@@ -1,8 +1,15 @@
-# Setting up photo reading (AI)
+# Setting up the AI features (photo reading and AI plans)
 
-Take one photo of the leftover bowls and the app lists what's in them, using OpenAI's
-**GPT-6.2 Sol**. Each photo costs a little money, paid by whoever owns the API key, so it's only on
-for families you choose.
+Two AI features, for the families you choose:
+
+- **📷 Photo of leftovers**: take one photo of the leftover bowls and the app lists what's in them, using OpenAI's
+**GPT-6.2 Sol**.
+- **✨ Plan my day with AI**: one breakfast, lunch and dinner that suit everyone's food rules and
+  health notes and together use every leftover, with recipes, using OpenAI's **GPT-6 Luna**
+  (smaller and cheaper). Names are never sent, only "Person 1", "Person 2"… with their rules.
+
+Each use costs a little money, paid by whoever owns the API key, so it's only on for families you
+choose. Setting it up once turns on both.
 
 ## How it works
 
@@ -18,12 +25,13 @@ Phone ──photo──▶ Supabase function ──photo──▶ OpenAI
   nobody can copy it.
 - **Only families in `ai_households`** can use it. Others don't see the 📷 button. Only you can add a
   family, from the Supabase SQL Editor.
-- **20 photos per family per day** (you can change this).
+- **20 AI uses per family per day**, photos and plans together (you can change this).
 - Photos aren't saved anywhere. The app shrinks each one to about 1280 pixels before sending it.
-- **The model** is `gpt-6.2-sol`, OpenAI's middle GPT-6 model. It's set in the code
-  (`MODEL` in `photo.ts`), so nobody can switch it to a pricier one by accident.
+- **The models** are set in the code (`MODEL` in `photo.ts` and `plan.ts`), so nobody can switch
+  to a pricier one by accident.
 - The code: [`supabase/functions/read-leftovers-photo/`](../supabase/functions/read-leftovers-photo/)
-  (server) and [`app/src/photo/`](../app/src/photo/) (app).
+  and [`plan-meals/`](../supabase/functions/plan-meals/) (server), [`app/src/photo/`](../app/src/photo/)
+  and [`app/src/ai/`](../app/src/ai/) (app).
 
 ## Setting it up (one time, about 15 minutes)
 
@@ -59,7 +67,7 @@ Everyone who joined your family with the family code gets photo reading too.
 
 1. In Supabase: **Edge Functions** → **Secrets** (or **Project Settings** → **Edge Functions**).
 2. Add a secret named `OPENAI_API_KEY`, paste the key as its value, and save.
-3. Optional: a secret `AI_DAILY_LIMIT` = photos per family per day (default 20).
+3. Optional: a secret `AI_DAILY_LIMIT` = AI uses (photos + plans) per family per day (default 20).
 
 ### 4. Let GitHub put the server code on Supabase
 
@@ -77,7 +85,7 @@ The server code goes onto Supabase automatically whenever it changes (the workfl
 
 Open the app, signed in. Under **Leftovers to use up** you'll see **📷 Photo of leftovers**. Put the
 bowls on the counter with the lids open, and take a photo. Check the list, remove anything wrong,
-and tap **Add**.
+and tap **Add**. Then tap **✨ Plan my day with AI** under the leftovers.
 
 ## If something goes wrong
 
@@ -89,9 +97,9 @@ and tap **Add**.
 | "busy (or out of credit)" | Add credit on the OpenAI platform, or wait a minute. |
 | "The AI had a problem" | Look at the function's **Logs** (below) and tell Claude what it says. |
 | "Couldn't reach the photo reader" | Step 4 not done yet, or no internet. |
-| "That's all 20 photos for today" | The daily limit. It resets at midnight (India time). |
+| "That's all 20 AI uses for today" | The daily limit. It resets at midnight (India time). |
 
-To see each photo's cost: Supabase → **Edge Functions** → `read-leftovers-photo` → **Logs** shows
-the model and tokens per photo, and the OpenAI platform's **Usage** page shows the money.
+To see the cost: Supabase → **Edge Functions** → `read-leftovers-photo` or `plan-meals` → **Logs**
+shows the model and tokens per use, and the OpenAI platform's **Usage** page shows the money.
 
 To turn it off for a family: `delete from public.ai_households where household_id = '...';`

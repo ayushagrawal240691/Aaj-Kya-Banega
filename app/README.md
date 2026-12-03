@@ -66,6 +66,14 @@ server code on Supabase, which asks OpenAI's GPT-6.2 Sol what leftovers it sees.
 check the list (guesses are marked 🤔) before anything is added, just like voice. The API key
 stays on Supabase. Setup: [docs/AI_PHOTOS_SETUP.md](../docs/AI_PHOTOS_SETUP.md).
 
+## Plan my day with AI
+
+For the same families, **✨ Plan my day with AI** sends the leftovers and each person's food rules
+and health notes (as "Person 1", "Person 2"…, never names) to the server function `plan-meals`,
+which asks OpenAI's GPT-6 Luna for one dish per meal that together use every leftover. **More
+options** asks for a different dish for just that meal. Today's plan is kept in the browser, so a
+reload doesn't cost another AI use.
+
 ## What's in here
 
 | Path              | What it is                                                   |
@@ -80,7 +88,8 @@ stays on Supabase. Setup: [docs/AI_PHOTOS_SETUP.md](../docs/AI_PHOTOS_SETUP.md).
 | `src/voice/`      | Voice: `useSpeech.ts` (speech to text) and `parseLeftovers.ts` (sentence to leftovers) |
 | `src/photo/`      | Photo: `shrinkPhoto.ts` (makes it small) and `readPhoto.ts` (sends it, reads the answer) |
 | `src/components/HeardList.tsx` | The "check before adding" list, shared by voice and photo |
-| `../supabase/functions/read-leftovers-photo/` | The server code that talks to the AI (`deno test` runs its tests) |
+| `src/ai/`         | AI plans: `familyRules.ts` (rules as sentences, no names), `aiPlan.ts` (today's plan), `callFunction.ts` (calls the server with a time limit) |
+| `../supabase/functions/` | The server code that talks to the AI: `read-leftovers-photo/`, `plan-meals/`, and `_shared/` (sign-in, family check, daily limit). `deno test supabase/functions/` runs its tests |
 | `src/engine/`     | The suggestion engine (`suggest.ts`), data types and tests   |
 | `src/data.ts`     | Loads the family, dishes and leftovers from `../data/`       |
 | `package.json`    | The app's name, commands and the packages it uses            |

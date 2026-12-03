@@ -43,7 +43,7 @@ function CloudPlanner({ session, today }: { session: Session; today: Date }) {
   const [leftovers, setLeftovers] = useState<Leftover[]>([])
   const [history, setHistory] = useState<MealLogEntry[]>([])
   const [editing, setEditing] = useState(false)
-  const [photoReading, setPhotoReading] = useState(false)
+  const [aiEnabled, setAiEnabled] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const userId = session.user.id
 
@@ -57,7 +57,7 @@ function CloudPlanner({ session, today }: { session: Session; today: Date }) {
 
   // Photo reading (AI) is only for families that have it turned on (supabase/003_ai_photos.sql).
   useEffect(() => {
-    if (household) aiEnabledForMe().then(setPhotoReading)
+    if (household) aiEnabledForMe().then(setAiEnabled)
   }, [household])
 
   const refresh = useCallback(() => {
@@ -101,7 +101,7 @@ function CloudPlanner({ session, today }: { session: Session; today: Date }) {
           onLeftoversChange={changeLeftovers}
           history={history}
           today={today}
-          photoReading={photoReading}
+          aiEnabled={aiEnabled}
           familyPanel={
             editing ? (
               <FamilyEditor

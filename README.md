@@ -47,6 +47,9 @@ That's a lot to juggle, and the easy fallback is cooking 2–3 separate things, 
 - **Photo of leftovers (AI)** — snap the bowls on the counter and the app lists what's in them.
   Only for families the owner turns it on for, because each photo costs a little
   ([setup](docs/AI_PHOTOS_SETUP.md)).
+- **✨ Plan my day with AI** — one breakfast, one lunch and one dinner, made for your family's
+  health rules, that together use up every leftover, each with a recipe. Same families and setup
+  as photo reading.
 - **Daily suggestions** — common options for breakfast, lunch and dinner, with a clear
   "suits everyone" score. Tap 🤍 on the dishes you like and **More options** to swap the rest
   for new ideas.
