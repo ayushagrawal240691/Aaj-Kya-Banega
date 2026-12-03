@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { Leftover } from '../engine/types'
 import { dateInDays } from '../leftovers'
 import { readLeftoversPhoto, toHeard } from '../photo/readPhoto'
@@ -19,14 +19,25 @@ export function PhotoLeftovers({ knownItems, today, onAdd }: Props) {
   const [heard, setHeard] = useState<HeardLeftover[] | null>(null)
   const [hidden, setHidden] = useState(0)
   const [error, setError] = useState<string | null>(null)
+  const [seconds, setSeconds] = useState(0)
+  const cancel = useRef<AbortController | null>(null)
+
+  // Count the seconds while waiting, so it's clear something is happening.
+  useEffect(() => {
+    if (!reading) return
+    const tick = setInterval(() => setSeconds((s) => s + 1), 1000)
+    return () => clearInterval(tick)
+  }, [reading])
 
   async function read(file: File | undefined) {
     if (!file) return
     setReading(true)
+    setSeconds(0)
     setError(null)
     setHeard(null)
+    cancel.current = new AbortController()
     try {
-      const answer = await readLeftoversPhoto(file, knownItems)
+      const answer = await readLeftoversPhoto(file, knownItems, cancel.current.signal)
       setHeard(toHeard(answer, knownItems))
       setHidden(answer.hiddenContainers)
     } catch (e) {
@@ -47,8 +58,13 @@ export function PhotoLeftovers({ knownItems, today, onAdd }: Props) {
     <div className="photo">
       <div className="voice-row">
         <button type="button" className="mic" disabled={reading} onClick={() => input.current?.click()}>
-          {reading ? '👀 Looking at your photo…' : '📷 Photo of leftovers'}
+          {reading ? `👀 Looking at your photo… ${seconds}s` : '📷 Photo of leftovers'}
         </button>
+        {reading && (
+          <button type="button" className="link" onClick={() => cancel.current?.abort()}>
+            Cancel
+          </button>
+        )}
         <input
           ref={input}
           type="file"
@@ -58,6 +74,7 @@ export function PhotoLeftovers({ knownItems, today, onAdd }: Props) {
           aria-label="Photo of your leftovers"
         />
       </div>
+      {reading && seconds >= 20 && <p className="hint">Still looking… this can take up to a minute.</p>}
       {!heard && !reading && !error && (
         <p className="hint">Put the bowls on the counter, open the lids, and take one photo. ✨ Uses AI.</p>
       )}

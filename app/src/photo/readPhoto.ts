@@ -24,13 +24,37 @@ export function toHeard(answer: PhotoAnswer, knownItems: string[]): HeardLeftove
   return [...heard.values()]
 }
 
-/** Shrinks the photo, sends it, and returns what the AI saw. Throws an Error with a friendly message. */
-export async function readLeftoversPhoto(file: File, knownItems: string[]): Promise<PhotoAnswer> {
+/** How long to wait for an answer before giving up. */
+export const WAIT_SECONDS = 90
+
+/**
+ * Shrinks the photo, sends it, and returns what the AI saw. Throws an Error with a friendly message.
+ * `cancel` stops waiting (the Cancel button).
+ */
+export async function readLeftoversPhoto(file: File, knownItems: string[], cancel?: AbortSignal): Promise<PhotoAnswer> {
   if (!supabase) throw new Error('Photo reading needs sign-in')
-  const photo = await shrinkPhoto(file)
-  const { data, error } = await supabase.functions.invoke<PhotoAnswer>('read-leftovers-photo', {
-    body: { ...photo, knownItems },
-  })
+  let photo: Awaited<ReturnType<typeof shrinkPhoto>>
+  try {
+    photo = await shrinkPhoto(file)
+  } catch {
+    throw new Error("Couldn't open that photo. Try taking it again, or pick a JPEG from the gallery.")
+  }
+
+  // Stop waiting after WAIT_SECONDS, or when Cancel is tapped.
+  const stop = new AbortController()
+  const timer = setTimeout(() => stop.abort('timeout'), WAIT_SECONDS * 1000)
+  cancel?.addEventListener('abort', () => stop.abort('cancelled'))
+  const { data, error } = await supabase.functions
+    .invoke<PhotoAnswer>('read-leftovers-photo', { body: { ...photo, knownItems }, signal: stop.signal })
+    .finally(() => clearTimeout(timer))
+
+  if (stop.signal.aborted) {
+    throw new Error(
+      stop.signal.reason === 'cancelled'
+        ? 'Stopped.'
+        : `No answer after ${WAIT_SECONDS} seconds. The AI may be busy. Try again in a minute.`,
+    )
+  }
   if (error) {
     // The server explains what went wrong in a `message`.
     const body = error instanceof FunctionsHttpError ? await error.context.json().catch(() => null) : null

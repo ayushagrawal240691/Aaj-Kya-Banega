@@ -19,13 +19,19 @@ const apiKey = Deno.env.get('OPENAI_API_KEY')?.trim()
 const admin = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, {
   auth: { persistSession: false },
 })
-const openai = apiKey ? new OpenAI({ apiKey, maxRetries: 1, timeout: 60_000 }) : null
+// No retries and at most 70 seconds, so the app (which waits 90) always gets an answer or an error.
+const openai = apiKey ? new OpenAI({ apiKey, maxRetries: 0, timeout: 70_000 }) : null
 
-/** Asks the AI what's in the photo. Its answer must match ANSWER_SCHEMA (strict JSON). */
-async function askAI(client: OpenAI, request: PhotoRequest) {
+/**
+ * Asks the AI what's in the photo. Its answer must match ANSWER_SCHEMA (strict JSON).
+ * `quick` asks it to think less before answering: naming food doesn't need long thought, and
+ * thinking is what makes it slow.
+ */
+async function askAI(client: OpenAI, request: PhotoRequest, quick: boolean) {
   const completion = await client.chat.completions.create({
     model: MODEL,
     max_completion_tokens: 4000,
+    ...(quick ? { reasoning_effort: 'low' as const } : {}),
     response_format: {
       type: 'json_schema',
       json_schema: { name: 'leftovers', strict: true, schema: ANSWER_SCHEMA as unknown as Record<string, unknown> },
@@ -92,15 +98,25 @@ Deno.serve(async (req) => {
   }
 
   // 4. Ask the AI.
+  const started = Date.now()
   try {
-    const answer = await askAI(openai, request)
+    let answer
+    try {
+      answer = await askAI(openai, request, true)
+    } catch (e) {
+      // If this model doesn't take the "think less" setting, ask again without it.
+      if (!(e instanceof OpenAI.BadRequestError && `${e.param} ${e.message}`.includes('reasoning_effort'))) throw e
+      console.log('reasoning_effort not supported; asking again without it')
+      answer = await askAI(openai, request, false)
+    }
     if (answer.refused) {
       return reply(422, { error: 'refused', message: "Couldn't read that photo. Try another one." })
     }
     if (!answer.text || answer.cutOff) {
       return reply(502, { error: 'no_answer', message: "Couldn't read that photo. Try again." })
     }
-    console.log(`photo read: ${MODEL}, ${answer.tokensIn} tokens in, ${answer.tokensOut} out`)
+    const took = ((Date.now() - started) / 1000).toFixed(1)
+    console.log(`photo read: ${MODEL}, ${took}s, ${answer.tokensIn} tokens in, ${answer.tokensOut} out`)
     return reply(200, { ...cleanAnswer(answer.text) })
   } catch (e) {
     if (e instanceof OpenAI.AuthenticationError || e instanceof OpenAI.PermissionDeniedError) {
@@ -110,6 +126,10 @@ Deno.serve(async (req) => {
     if (e instanceof OpenAI.RateLimitError) {
       console.error('Rate limited or out of credit:', e.message)
       return reply(503, { error: 'busy', message: 'The AI is busy (or out of credit). Try again in a minute.' })
+    }
+    if (e instanceof OpenAI.APIConnectionTimeoutError) {
+      console.error(`OpenAI took more than 70s (${((Date.now() - started) / 1000).toFixed(1)}s)`)
+      return reply(504, { error: 'slow', message: 'The AI took too long. Try again in a minute.' })
     }
     if (e instanceof OpenAI.APIError) {
       console.error(`OpenAI error ${e.status}:`, e.message)
