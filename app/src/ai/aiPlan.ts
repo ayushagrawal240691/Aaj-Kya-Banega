@@ -13,6 +13,8 @@ export interface AiDish {
   minutes: number
   serves: number
   usesLeftovers: string[]
+  /** How the leftovers fit in, e.g. "Serve the leftover upma on the side" */
+  leftoverUse: string
   why: string
   familyTip: string
   ingredients: string[]
@@ -25,7 +27,8 @@ export interface AiPlan {
   leftovers: string
   /** Showing the AI plan (true) or the app's own suggestions (false) */
   showing: boolean
-  dishes: Partial<Record<Meal, AiDish>>
+  /** The dishes per meal: 2 options for breakfast (pick one), 1 for lunch and dinner */
+  dishes: Partial<Record<Meal, AiDish[]>>
   /** Dish names already shown per meal, so More options doesn't repeat them */
   seen: Record<Meal, string[]>
 }
@@ -43,7 +46,9 @@ export function leftoversKey(leftovers: Leftover[]): string {
 export function loadAiPlan(storage: Storage, date: string): AiPlan | null {
   try {
     const plan = JSON.parse(storage.getItem(KEY) ?? 'null') as AiPlan | null
-    return plan?.date === date && plan.dishes && plan.seen ? plan : null
+    // Plans saved before breakfast had 2 options kept one dish per meal, not a list: drop those.
+    const fits = plan?.dishes && Object.values(plan.dishes).every(Array.isArray) && plan.seen
+    return plan?.date === date && fits ? plan : null
   } catch {
     return null
   }
@@ -70,20 +75,29 @@ export function newAiPlan(date: string, leftovers: Leftover[], dishes: AiDish[])
   return withDishes(plan, dishes)
 }
 
-/** The plan with some meals' dishes replaced (More options). */
+/** The plan with the meals in `dishes` replaced by them (More options). */
 export function withDishes(plan: AiPlan, dishes: AiDish[]): AiPlan {
   const next = { ...plan, dishes: { ...plan.dishes }, seen: { ...plan.seen } }
-  for (const dish of dishes) {
-    next.dishes[dish.meal] = dish
-    next.seen[dish.meal] = [...next.seen[dish.meal], dish.name].slice(-15)
+  for (const meal of MEALS) {
+    const fresh = dishes.filter((d) => d.meal === meal)
+    if (fresh.length === 0) continue
+    next.dishes[meal] = fresh
+    next.seen[meal] = [...next.seen[meal], ...fresh.map((d) => d.name)].slice(-15)
   }
   return next
 }
 
-/** The leftovers no planned dish uses. */
+/**
+ * The leftovers the day's plan doesn't use up. Breakfast options are alternatives (you cook one),
+ * so a leftover counts at breakfast only if every breakfast option uses it.
+ */
 export function unusedLeftovers(plan: AiPlan, leftovers: Leftover[]): string[] {
-  const used = new Set(Object.values(plan.dishes).flatMap((d) => d?.usesLeftovers ?? []))
-  return leftovers.map((l) => l.item).filter((item) => !used.has(item))
+  const used = (item: string) =>
+    MEALS.some((meal) => {
+      const options = plan.dishes[meal] ?? []
+      return options.length > 0 && options.every((d) => d.usesLeftovers.includes(item))
+    })
+  return leftovers.map((l) => l.item).filter((item) => !used(item))
 }
 
 /** What to send to plan-meals: all meals, or one meal for More options. */
@@ -93,10 +107,9 @@ export function planRequest(family: Family, date: Date, leftovers: Leftover[], m
     ...familyRules(family, date),
     leftovers: leftovers.map(({ item, quantity }) => ({ item, quantity })),
     meals,
-    planned: others.flatMap((meal) => {
-      const dish = plan?.dishes[meal]
-      return dish ? [{ meal, name: dish.name, uses: dish.usesLeftovers }] : []
-    }),
+    planned: others.flatMap((meal) =>
+      (plan?.dishes[meal] ?? []).map((dish) => ({ meal, name: dish.name, uses: dish.usesLeftovers })),
+    ),
     avoid: meals.flatMap((meal) => plan?.seen[meal] ?? []),
   }
 }

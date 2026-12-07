@@ -4,8 +4,8 @@ Two AI features, for the families you choose:
 
 - **📷 Photo of leftovers**: take one photo of the leftover bowls and the app lists what's in them, using OpenAI's
 **GPT-6.2 Sol**.
-- **✨ Plan my day with AI**: one breakfast, lunch and dinner that suit everyone's food rules and
-  health notes and together use every leftover, with recipes, using OpenAI's **GPT-6 Luna**
+- **✨ Plan my day with AI**: two breakfast options, a lunch and a dinner that suit everyone's food
+  rules and health notes and, over the day, use up every leftover (as part of good meals), with recipes, using OpenAI's **GPT-6 Luna**
   (smaller and cheaper). Names are never sent, only "Person 1", "Person 2"… with their rules.
 
 Each use costs a little money, paid by whoever owns the API key, so it's only on for families you

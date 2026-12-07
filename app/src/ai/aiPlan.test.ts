@@ -4,7 +4,7 @@ import type { AiDish } from './aiPlan'
 import { leftoversKey, loadAiPlan, newAiPlan, planRequest, saveAiPlan, unusedLeftovers, withDishes } from './aiPlan'
 
 const dish = (meal: AiDish['meal'], name: string, uses: string[] = []): AiDish => ({
-  meal, name, minutes: 20, serves: 4, usesLeftovers: uses, why: '', familyTip: '', ingredients: [], steps: [],
+  meal, name, minutes: 20, serves: 4, usesLeftovers: uses, leftoverUse: '', why: '', familyTip: '', ingredients: [], steps: [],
 })
 const leftovers: Leftover[] = [
   { item: 'rice', quantity: '1 bowl', useBy: '2026-12-03' },
@@ -29,15 +29,24 @@ class MemoryStorage {
 describe('AI plan', () => {
   it('remembers the dishes and the names shown, per meal', () => {
     let plan = newAiPlan('2026-12-03', leftovers, [dish('breakfast', 'Poha'), dish('lunch', 'Khichdi', ['rice', 'dal'])])
-    plan = withDishes(plan, [dish('breakfast', 'Upma')])
-    expect(plan.dishes.breakfast?.name).toBe('Upma')
-    expect(plan.seen.breakfast).toEqual(['Poha', 'Upma'])
+    plan = withDishes(plan, [dish('breakfast', 'Upma'), dish('breakfast', 'Dosa')])
+    expect(plan.dishes.breakfast?.map((d) => d.name)).toEqual(['Upma', 'Dosa'])
+    expect(plan.dishes.lunch?.map((d) => d.name)).toEqual(['Khichdi'])
+    expect(plan.seen.breakfast).toEqual(['Poha', 'Upma', 'Dosa'])
     expect(plan.showing).toBe(true)
   })
 
   it('finds leftovers no dish uses', () => {
     const plan = newAiPlan('2026-12-03', leftovers, [dish('lunch', 'Fried rice', ['rice'])])
     expect(unusedLeftovers(plan, leftovers)).toEqual(['dal'])
+  })
+
+  it('counts a leftover at breakfast only if both breakfast options use it', () => {
+    const plan = newAiPlan('2026-12-03', leftovers, [
+      dish('breakfast', 'Dal Paratha', ['dal', 'rice']),
+      dish('breakfast', 'Dal Chilla', ['dal']),
+    ])
+    expect(unusedLeftovers(plan, leftovers)).toEqual(['rice'])
   })
 
   it('notices when the leftovers change, whatever the order', () => {
@@ -59,6 +68,13 @@ describe('AI plan', () => {
     const storage = new MemoryStorage() as unknown as Storage
     saveAiPlan(storage, newAiPlan('2026-12-02', leftovers, [dish('lunch', 'Khichdi')]))
     expect(loadAiPlan(storage, '2026-12-03')).toBeNull()
-    expect(loadAiPlan(storage, '2026-12-02')?.dishes.lunch?.name).toBe('Khichdi')
+    expect(loadAiPlan(storage, '2026-12-02')?.dishes.lunch?.[0].name).toBe('Khichdi')
+  })
+
+  it('forgets a plan saved in the old one-dish-per-meal shape', () => {
+    const storage = new MemoryStorage() as unknown as Storage
+    const old = { ...newAiPlan('2026-12-03', leftovers, []), dishes: { lunch: dish('lunch', 'Khichdi') } }
+    storage.setItem('aaj-kya-banega:ai-plan', JSON.stringify(old))
+    expect(loadAiPlan(storage, '2026-12-03')).toBeNull()
   })
 })

@@ -1,5 +1,6 @@
-// Plans today's meals with AI (OpenAI's GPT-6 Luna) so that every leftover gets used, with a recipe
-// for each dish. For families that have AI turned on; one plan counts as one AI use.
+// Plans today's meals with AI (OpenAI's GPT-6 Luna): 2 breakfast options, 1 lunch, 1 dinner, that over the day
+// use up every leftover (as part of good meals, not on their own), with a recipe for each dish.
+// For families that have AI turned on; one plan counts as one AI use.
 // Sign-in, the family check, the daily limit and errors are handled in ../_shared/serve.ts.
 
 import { quickly, serveAI } from '../_shared/serve.ts'
@@ -11,7 +12,7 @@ serveAI({
     const completion = await quickly((quick) =>
       openai.chat.completions.create({
         model: MODEL,
-        max_completion_tokens: 8000,
+        max_completion_tokens: 10000,
         ...(quick ? { reasoning_effort: 'low' as const } : {}),
         response_format: {
           type: 'json_schema',

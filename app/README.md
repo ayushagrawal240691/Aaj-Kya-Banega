@@ -70,8 +70,10 @@ stays on Supabase. Setup: [docs/AI_PHOTOS_SETUP.md](../docs/AI_PHOTOS_SETUP.md).
 
 For the same families, **✨ Plan my day with AI** sends the leftovers and each person's food rules
 and health notes (as "Person 1", "Person 2"…, never names) to the server function `plan-meals`,
-which asks OpenAI's GPT-6 Luna for one dish per meal that together use every leftover. **More
-options** asks for a different dish for just that meal. Today's plan is kept in the browser, so a
+which asks OpenAI's GPT-6 Luna for two breakfast options, a lunch and a dinner. Each is a proper
+meal; leftovers go in as a side or an ingredient, and over the day every leftover gets used (at
+breakfast only if both options use it, since you cook one). **More options** asks for new dishes
+for just that meal. Today's plan is kept in the browser, so a
 reload doesn't cost another AI use.
 
 ## What's in here

@@ -54,7 +54,7 @@ function aiRecipeCard(dish: AiDish): RecipeCard {
     minutes: dish.minutes,
     serves: dish.serves,
     leftovers: dish.usesLeftovers,
-    family: dish.familyTip ? [`💡 ${dish.familyTip}`] : [],
+    family: [dish.leftoverUse && `♻️ ${dish.leftoverUse}`, dish.familyTip && `💡 ${dish.familyTip}`].filter(Boolean),
     why: dish.why,
     ingredients: dish.ingredients,
     steps: dish.steps,
@@ -136,10 +136,11 @@ export function Planner({ family, leftovers, onLeftoversChange, history, today, 
   const usage: UsageRow[] = showingAi
     ? leftovers.map((leftover) => ({
         leftover,
-        usedBy: MEALS.flatMap((meal) => {
-          const dish = aiPlan?.dishes[meal]
-          return dish?.usesLeftovers.includes(leftover.item) ? [{ meal, name: dish.name, top: true }] : []
-        }),
+        usedBy: MEALS.flatMap((meal) =>
+          (aiPlan?.dishes[meal] ?? [])
+            .filter((dish) => dish.usesLeftovers.includes(leftover.item))
+            .map((dish) => ({ meal, name: dish.name, top: true })),
+        ),
       }))
     : leftoverUsage(plan, todays, today).map(({ leftover, usedBy }) => ({
         leftover,
@@ -176,7 +177,7 @@ export function Planner({ family, leftovers, onLeftoversChange, history, today, 
         <section className="panel ai-plan">
           {aiBusy.length > 0 ? (
             <p className="ai-status" role="status">
-              ✨ {aiBusy.length === MEALS.length ? 'Planning your day' : `Finding another ${aiBusy[0]}`}… {seconds}s{' '}
+              ✨ {aiBusy.length === MEALS.length ? 'Planning your day' : `Finding ${aiBusy[0] === 'breakfast' ? 'new breakfast options' : `another ${aiBusy[0]}`}`}… {seconds}s{' '}
               <button type="button" className="link" onClick={() => cancelRef.current?.abort()}>
                 Cancel
               </button>
@@ -209,10 +210,10 @@ export function Planner({ family, leftovers, onLeftoversChange, history, today, 
                 : showingAi && aiPlan && unusedLeftovers(aiPlan, leftovers).length > 0
                   ? `This plan doesn't use: ${unusedLeftovers(aiPlan, leftovers).join(', ')}. Tap Plan again.`
                   : showingAi
-                    ? 'One dish per meal, made for your family, using all your leftovers.'
+                    ? 'Good meals made for your family that, over the day, use up all your leftovers.'
                     : unused > 0
-                      ? 'The AI can plan breakfast, lunch and dinner that use all your leftovers.'
-                      : 'Breakfast, lunch and dinner made for your family by AI, with recipes.'}
+                      ? 'The AI can plan good meals that, over the day, use up all your leftovers.'
+                      : 'Breakfast (2 options), lunch and dinner made for your family by AI, with recipes.'}
             </small>
           )}
           {aiError && <p className="error">{aiError}</p>}
@@ -220,14 +221,22 @@ export function Planner({ family, leftovers, onLeftoversChange, history, today, 
       )}
 
       {MEALS.map((meal) => {
-        const aiDish = showingAi ? aiPlan?.dishes[meal] : undefined
+        const aiDishes = (showingAi && aiPlan?.dishes[meal]) || []
         if (showingAi) {
           return (
             <section key={meal} className="meal">
               <h2>{MEAL_LABELS[meal]}</h2>
-              {aiDish ? (
+              {aiDishes.length > 1 && <p className="hint">Pick one of these</p>}
+              {aiDishes.length > 0 ? (
                 <div className="cards">
-                  <AiDishCard dish={aiDish} onCook={() => openRecipe(aiRecipeCard(aiDish))} />
+                  {aiDishes.map((dish, i) => (
+                    <AiDishCard
+                      key={dish.name}
+                      dish={dish}
+                      option={aiDishes.length > 1 ? i + 1 : undefined}
+                      onCook={() => openRecipe(aiRecipeCard(dish))}
+                    />
+                  ))}
                 </div>
               ) : (
                 <p className="empty">Not planned yet.</p>
@@ -241,7 +250,9 @@ export function Planner({ family, leftovers, onLeftoversChange, history, today, 
                 >
                   {aiBusy.includes(meal) ? '✨ Thinking…' : '🔄 More options'}
                 </button>
-                <small className="hint">Asks the AI for a different {meal}</small>
+                <small className="hint">
+                  Asks the AI for {meal === 'breakfast' ? 'different breakfast options' : `a different ${meal}`}
+                </small>
               </div>
             </section>
           )

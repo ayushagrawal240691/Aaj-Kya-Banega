@@ -906,3 +906,8 @@ ul.error {
 .recipe-why {
   color: var(--muted);
 }
+
+.leftover-use {
+  margin-top: 6px;
+  font-size: 0.9rem;
+}

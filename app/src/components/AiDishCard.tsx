@@ -3,15 +3,17 @@ import { emojiFor } from '../leftoverItems'
 
 interface Props {
   dish: AiDish
+  /** "Option 1" when a meal has more than one */
+  option?: number
   /** Open the recipe */
   onCook: () => void
 }
 
 /** A dish the AI planned: why it suits the family, the leftovers it uses, and "Cook this". */
-export function AiDishCard({ dish, onCook }: Props) {
+export function AiDishCard({ dish, option, onCook }: Props) {
   return (
     <article className="dish-card ai-dish">
-      <span className="badge ai-badge">✨ AI idea</span>
+      <span className="badge ai-badge">✨ {option ? `Option ${option}` : 'AI idea'}</span>
       <h3>{dish.name}</h3>
       <p className="meta">⏱️ {dish.minutes} min</p>
       {dish.why && <p className="why">{dish.why}</p>}
@@ -26,6 +28,7 @@ export function AiDishCard({ dish, onCook }: Props) {
               </li>
             ))}
           </ul>
+          {dish.leftoverUse && <p className="leftover-use">{dish.leftoverUse}</p>}
         </div>
       )}
 
