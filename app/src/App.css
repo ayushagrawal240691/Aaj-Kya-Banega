@@ -911,3 +911,9 @@ ul.error {
   margin-top: 6px;
   font-size: 0.9rem;
 }
+
+.ai-button.big {
+  width: 100%;
+  padding: 16px 20px;
+  font-size: 1.15rem;
+}

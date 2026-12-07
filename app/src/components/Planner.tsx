@@ -84,13 +84,18 @@ export function Planner({ family, leftovers, onLeftoversChange, history, today, 
   const [aiError, setAiError] = useState('')
   const [seconds, setSeconds] = useState(0)
   const cancelRef = useRef<AbortController | null>(null)
+
+  // For AI families the AI plan is the main thing. The app's own "quick ideas" (from its fixed dish
+  // list) are a backup: shown when asked for, or by themselves when there's no plan and the AI failed.
+  const [quickIdeas, setQuickIdeas] = useState(false)
+  const showOwn = !aiEnabled || quickIdeas || (!aiPlan && Boolean(aiError))
+  const showingAi = Boolean(aiEnabled && aiPlan && !showOwn)
   useEffect(() => {
     if (aiBusy.length === 0) return
     const timer = setInterval(() => setSeconds((s) => s + 1), 1000)
     return () => clearInterval(timer)
   }, [aiBusy.length])
 
-  const showingAi = Boolean(aiEnabled && aiPlan?.showing)
   const leftoversChanged = Boolean(aiPlan && aiPlan.leftovers !== leftoversKey(leftovers))
 
   /** Asks the AI to plan `meals` (all three, or one for More options). */
@@ -107,6 +112,7 @@ export function Planner({ family, leftovers, onLeftoversChange, history, today, 
       // A fresh plan still avoids today's earlier dishes, so "Plan again" gives new ideas.
       if (fresh && aiPlan) request.avoid = MEALS.flatMap((m) => aiPlan.seen[m])
       const answer = await askAiForDishes(request, cancel.signal)
+      setQuickIdeas(false)
       setAiPlan((old) =>
         fresh || !old ? { ...newAiPlan(date, leftovers, answer), seen: mergeSeen(old, answer) } : withDishes(old, answer),
       )
@@ -160,7 +166,7 @@ export function Planner({ family, leftovers, onLeftoversChange, history, today, 
         photoReading={aiEnabled}
       />
 
-      {leftovers.length > 0 && (
+      {leftovers.length > 0 && (showingAi || showOwn) && (
         <LeftoverUsage
           rows={usage}
           unusedText={
@@ -182,24 +188,25 @@ export function Planner({ family, leftovers, onLeftoversChange, history, today, 
                 Cancel
               </button>
             </p>
-          ) : showingAi ? (
-            <div className="ai-row">
-              <button type="button" className="ai-button" onClick={() => planWithAi([...MEALS])}>
-                ✨ Plan again
-              </button>
-              <button type="button" className="link" onClick={() => setAiPlan((p) => p && { ...p, showing: false })}>
-                Show the app's own ideas
-              </button>
-            </div>
           ) : (
             <div className="ai-row">
-              <button type="button" className="ai-button" onClick={() => planWithAi([...MEALS])}>
-                ✨ Plan my day with AI
+              <button
+                type="button"
+                className={`ai-button ${aiPlan ? '' : 'big'}`}
+                onClick={() => planWithAi([...MEALS])}
+              >
+                {aiPlan ? '✨ Plan again' : '✨ Plan my day with AI'}
               </button>
-              {aiPlan && (
-                <button type="button" className="link" onClick={() => setAiPlan((p) => p && { ...p, showing: true })}>
-                  Show the AI plan
+              {quickIdeas ? (
+                <button type="button" className="link" onClick={() => setQuickIdeas(false)}>
+                  {aiPlan ? '← Back to the AI plan' : 'Hide quick ideas'}
                 </button>
+              ) : (
+                !showOwn && (
+                  <button type="button" className="link" onClick={() => setQuickIdeas(true)}>
+                    {aiPlan ? "See the app's quick ideas" : 'No AI right now? See quick ideas'}
+                  </button>
+                )
               )}
             </div>
           )}
@@ -217,11 +224,15 @@ export function Planner({ family, leftovers, onLeftoversChange, history, today, 
             </small>
           )}
           {aiError && <p className="error">{aiError}</p>}
+          {aiError && showOwn && !quickIdeas && (
+            <small className="hint">Meanwhile, here are quick ideas from the app's own dish list.</small>
+          )}
         </section>
       )}
 
       {MEALS.map((meal) => {
         const aiDishes = (showingAi && aiPlan?.dishes[meal]) || []
+        if (!showingAi && !showOwn) return null
         if (showingAi) {
           return (
             <section key={meal} className="meal">

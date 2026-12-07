@@ -76,6 +76,10 @@ breakfast only if both options use it, since you cook one). **More options** ask
 for just that meal. Today's plan is kept in the browser, so a
 reload doesn't cost another AI use.
 
+For these families the AI plan is the main screen: the app's own suggestions (from its fixed dish
+list) only show behind **No AI right now? See quick ideas**, or by themselves if the AI fails or
+today's AI uses run out. Families without AI see the app's own suggestions as before.
+
 ## What's in here
 
 | Path              | What it is                                                   |

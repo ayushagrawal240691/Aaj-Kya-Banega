@@ -33,7 +33,6 @@ describe('AI plan', () => {
     expect(plan.dishes.breakfast?.map((d) => d.name)).toEqual(['Upma', 'Dosa'])
     expect(plan.dishes.lunch?.map((d) => d.name)).toEqual(['Khichdi'])
     expect(plan.seen.breakfast).toEqual(['Poha', 'Upma', 'Dosa'])
-    expect(plan.showing).toBe(true)
   })
 
   it('finds leftovers no dish uses', () => {

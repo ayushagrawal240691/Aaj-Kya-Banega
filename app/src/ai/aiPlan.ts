@@ -25,8 +25,6 @@ export interface AiPlan {
   date: string
   /** The leftovers it was planned for, to notice when they change */
   leftovers: string
-  /** Showing the AI plan (true) or the app's own suggestions (false) */
-  showing: boolean
   /** The dishes per meal: 2 options for breakfast (pick one), 1 for lunch and dinner */
   dishes: Partial<Record<Meal, AiDish[]>>
   /** Dish names already shown per meal, so More options doesn't repeat them */
@@ -68,7 +66,6 @@ export function newAiPlan(date: string, leftovers: Leftover[], dishes: AiDish[])
   const plan: AiPlan = {
     date,
     leftovers: leftoversKey(leftovers),
-    showing: true,
     dishes: {},
     seen: { breakfast: [], lunch: [], dinner: [] },
   }
